@@ -1,0 +1,131 @@
+---
+const projects = [
+  {
+    title: "EasyGO: Multi-Modal Accessible Navigation",
+    tag: "Assistive Tech & Ergonomics",
+    desc: "Ambient auditory spatial guidance and high-contrast haptic UI for visually impaired pedestrians.",
+    metrics: "Reduced navigation anxiety & task latency via empirical SUS evaluation."
+  },
+  {
+    title: "MindGarden: Metaphorical AI Journaling",
+    tag: "Human-AI Interaction",
+    desc: "Conversational journaling interface transforming emotional reflection into living botanical metaphors.",
+    metrics: "Designed conversational branching trees and cognitive-load-reducing UI."
+  },
+  {
+    title: "Enterprise Workflow & Efficiency Analytics",
+    tag: "Tech PM & Data UX",
+    desc: "Business process mining & behavioral cockpit for China Merchants Shekou across ERP/BPM ecosystems.",
+    metrics: "Eliminated coordination friction; improved user satisfaction by 8+ points."
+  },
+  {
+    title: "Quantitative UX & A/B Experimentation",
+    tag: "Empirical Research",
+    desc: "Strict hypothesis-driven factorial testing framework measuring task-on-time & error rates.",
+    metrics: "Statistically verified design choices via ANOVA and t-tests."
+  }
+];
+---
+
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Keyu Liu | Tech PM & UX Researcher</title>
+  </head>
+  <body class="bg-neutral-950 text-neutral-100 min-h-screen px-6 py-12 md:py-20 font-sans selection:bg-neutral-800">
+    <main class="max-w-3xl mx-auto space-y-16">
+
+      <!-- Hero Section -->
+      <section class="space-y-4">
+        <h1 class="text-3xl md:text-4xl font-semibold tracking-tight text-neutral-100">
+          Keyu Liu
+        </h1>
+        <p class="text-neutral-400 text-lg leading-relaxed">
+          Technical PM & UX Researcher. EIT Digital HCID Master's candidate (KTH & UPM) with 3 years of enterprise digital transformation delivery experience. Bridging complex technical architectures with human-centered interaction.
+        </p>
+        <div class="flex gap-4 pt-2 text-sm text-neutral-400">
+          <a href="https://linkedin.com" target="_blank" class="hover:text-white transition-colors underline underline-offset-4">LinkedIn</a>
+          <a href="mailto:keyuliu24@gmail.com" class="hover:text-white transition-colors underline underline-offset-4">Email</a>
+          <span class="text-neutral-600">|</span>
+          <span class="text-neutral-500">Stockholm, Sweden</span>
+        </div>
+      </section>
+
+      <!-- Featured Projects -->
+      <section class="space-y-6">
+        <h2 class="text-sm uppercase tracking-widest text-neutral-500 font-mono">Selected Case Studies</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {projects.map((item) => (
+            <div class="group relative rounded-xl border border-neutral-800 bg-neutral-900/50 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-neutral-600 hover:shadow-lg hover:shadow-neutral-900/50 cursor-pointer">
+              <span class="text-xs font-mono text-neutral-400 block mb-2">{item.tag}</span>
+              <h3 class="text-lg font-medium text-neutral-200 group-hover:text-white transition-colors">
+                {item.title}
+              </h3>
+              <p class="text-sm text-neutral-400 mt-2 leading-relaxed">
+                {item.desc}
+              </p>
+              <div class="mt-4 pt-4 border-t border-neutral-800/80 text-xs text-neutral-500">
+                {item.metrics}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- Interactive Micro-Widget -->
+      <section class="rounded-xl border border-neutral-800 bg-neutral-900/30 p-6 space-y-4">
+        <div class="flex justify-between items-center">
+          <h3 class="text-sm font-mono text-neutral-300">⚡ In-Cabin Task Gaze Simulator (HMI Teardown)</h3>
+          <span id="risk-badge" class="text-xs px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800">Safe Gaze Interval</span>
+        </div>
+        <p class="text-xs text-neutral-400">Drag to simulate off-road glance duration. Evaluates compliance with NHTSA Visual-Manual Guidelines (&lt; 2.0s benchmark).</p>
+
+        <div class="space-y-2">
+          <div class="flex justify-between text-xs font-mono">
+            <span class="text-neutral-500">Glance Duration</span>
+            <span id="slider-val" class="text-neutral-200">1.2s</span>
+          </div>
+          <input id="glance-slider" type="range" min="0.5" max="3.5" step="0.1" value="1.2" class="w-full accent-neutral-200 bg-neutral-800 h-1.5 rounded-lg appearance-none cursor-pointer" />
+        </div>
+      </section>
+
+      <!-- Capabilities Matrix -->
+      <section class="space-y-4">
+        <h2 class="text-sm uppercase tracking-widest text-neutral-500 font-mono">Capabilities & Toolchain</h2>
+        <div class="flex flex-wrap gap-2 text-xs font-mono text-neutral-300">
+          <span class="px-3 py-1.5 rounded-md bg-neutral-900 border border-neutral-800">User-Centered Design (UCD)</span>
+          <span class="px-3 py-1.5 rounded-md bg-neutral-900 border border-neutral-800">Agile / Scrum (PMP®)</span>
+          <span class="px-3 py-1.5 rounded-md bg-neutral-900 border border-neutral-800">Usability Testing (SUS, NASA-TLX)</span>
+          <span class="px-3 py-1.5 rounded-md bg-neutral-900 border border-neutral-800">Python</span>
+          <span class="px-3 py-1.5 rounded-md bg-neutral-900 border border-neutral-800">SQL & PostgreSQL</span>
+          <span class="px-3 py-1.5 rounded-md bg-neutral-900 border border-neutral-800">Data Visualization (Tableau/PowerBI)</span>
+          <span class="px-3 py-1.5 rounded-md bg-neutral-900 border border-neutral-800">Automotive HMI & Cockpit OS</span>
+        </div>
+      </section>
+
+    </main>
+
+    <script>
+      const slider = document.getElementById('glance-slider');
+      const val = document.getElementById('slider-val');
+      const badge = document.getElementById('risk-badge');
+
+      slider?.addEventListener('input', (e) => {
+        const target = e.target;
+        const v = parseFloat(target.value);
+        if (val) val.textContent = v.toFixed(1) + 's';
+        if (badge) {
+          if (v <= 2.0) {
+            badge.textContent = "Safe: NHTSA Compliant";
+            badge.className = "text-xs px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800";
+          } else {
+            badge.textContent = "Warning: Driver Distraction Risk";
+            badge.className = "text-xs px-2 py-0.5 rounded bg-rose-950 text-rose-400 border border-rose-800 animate-pulse";
+          }
+        }
+      });
+    </script>
+  </body>
+</html>
