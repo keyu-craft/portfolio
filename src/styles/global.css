@@ -418,24 +418,8 @@ footer a:hover::after {
   left: clamp(1.5rem, 3vw, 2.75rem);
   display: flex;
   align-items: flex-end;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 2rem;
-}
-
-.project-footer p {
-  max-width: 50%;
-  margin: 0;
-  font-size: 0.75rem;
-  line-height: 1.45;
-}
-
-.project-footer p span {
-  display: block;
-  margin-bottom: 0.35rem;
-  font-size: 0.58rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
 }
 
 .project-footer ul {
@@ -763,12 +747,6 @@ input[type="range"]::-moz-range-thumb {
   margin: 1.3rem 0 2rem;
 }
 
-.about-copy h2 span {
-  font-family: Georgia, "Times New Roman", serif;
-  font-style: italic;
-  font-weight: 400;
-}
-
 .about-copy > p:not(.eyebrow) {
   max-width: 720px;
   margin: 0;
@@ -812,12 +790,6 @@ input[type="range"]::-moz-range-thumb {
   z-index: 1;
   margin-top: 1.5rem;
   font-size: clamp(4rem, 9vw, 9rem);
-}
-
-.contact-section h2 span {
-  font-family: Georgia, "Times New Roman", serif;
-  font-style: italic;
-  font-weight: 400;
 }
 
 .contact-links {
@@ -1000,10 +972,6 @@ footer p {
     align-items: flex-start;
     flex-direction: column;
     gap: 1.1rem;
-  }
-
-  .project-footer p {
-    max-width: 100%;
   }
 
   .project-footer ul {

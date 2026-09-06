@@ -1,7 +1,7 @@
 ---
 import "../styles/global.css";
 
-const siteUrl = "https://keyu-liu-portfolio.keyuliu24.chatgpt.site";
+const siteUrl = "https://keyuliu.me";
 
 const projects = [
   {
@@ -10,7 +10,6 @@ const projects = [
     subtitle: "Multi-modal accessible navigation",
     tag: "Assistive tech · Ergonomics",
     desc: "Ambient spatial audio and a high-contrast haptic interface designed to help visually impaired pedestrians move with greater confidence.",
-    outcome: "Reduced navigation anxiety and task latency through empirical SUS evaluation.",
     skills: ["UX research", "Prototyping", "Accessibility"],
     accent: "blue",
   },
@@ -20,7 +19,6 @@ const projects = [
     subtitle: "Metaphorical AI journaling",
     tag: "Human–AI interaction",
     desc: "A conversational journaling experience that turns emotional reflection into a growing botanical metaphor—without adding cognitive load.",
-    outcome: "Designed branching conversations and a calm, low-friction reflection loop.",
     skills: ["Conversational UX", "AI interaction", "Product design"],
     accent: "green",
   },
@@ -30,7 +28,6 @@ const projects = [
     subtitle: "Enterprise efficiency analytics",
     tag: "Tech PM · Data UX",
     desc: "A behavioral cockpit for complex ERP and BPM ecosystems at China Merchants Shekou, making invisible coordination friction actionable.",
-    outcome: "Improved user satisfaction by 8+ points while reducing coordination friction.",
     skills: ["Product strategy", "Data UX", "Delivery"],
     accent: "orange",
   },
@@ -40,7 +37,6 @@ const projects = [
     subtitle: "Quantitative UX experimentation",
     tag: "Empirical research",
     desc: "A hypothesis-driven factorial testing framework for measuring task time, error rate and the real-world effect of interface decisions.",
-    outcome: "Validated design choices through ANOVA and t-tests.",
     skills: ["Experiment design", "Statistics", "Synthesis"],
     accent: "violet",
   },
@@ -147,7 +143,6 @@ const projects = [
                 <p class="project-description">{project.desc}</p>
               </div>
               <div class="project-footer">
-                <p><span>Outcome</span>{project.outcome}</p>
                 <ul aria-label="Project capabilities">
                   {project.skills.map((skill) => <li>{skill}</li>)}
                 </ul>
@@ -181,13 +176,15 @@ const projects = [
         <h2 id="contact-heading">Let’s make the complex<br /><span>click.</span></h2>
         <div class="contact-links">
           <a href="mailto:keyuliu24@gmail.com">Start a conversation <span aria-hidden="true">↗</span></a>
+          <a href="https://www.linkedin.com/in/keyuliu-hci" target="_blank" rel="noreferrer">
+            LinkedIn <span aria-hidden="true">↗</span>
+          </a>
         </div>
       </section>
     </main>
 
     <footer>
       <p>© {new Date().getFullYear()} Keyu Liu</p>
-      <p>Designed with curiosity · Built with Astro</p>
       <a href="#top">Back to top ↑</a>
     </footer>
 
