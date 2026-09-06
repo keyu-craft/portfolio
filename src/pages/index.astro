@@ -46,12 +46,6 @@ const projects = [
   },
 ];
 
-const capabilities = [
-  ["Discover", "Interviews · usability tests · journey mapping"],
-  ["Define", "Product strategy · requirements · experiment design"],
-  ["Make", "Prototyping · data visualization · interaction design"],
-  ["Deliver", "Agile delivery · stakeholder alignment · measurement"],
-];
 ---
 
 <!doctype html>
@@ -61,22 +55,22 @@ const capabilities = [
     <meta name="viewport" content="width=device-width" />
     <meta
       name="description"
-      content="Keyu Liu is a technical product manager and UX researcher designing evidence-led, human-centered digital products."
+      content="Keyu Liu is a technical product manager, UX researcher and interaction designer creating evidence-led, human-centered digital products."
     />
     <meta name="theme-color" content="#f2f0e9" />
     <link rel="canonical" href={siteUrl} />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Keyu Liu — Product, Research & Human–AI Interaction" />
+    <meta property="og:title" content="Keyu Liu — Product, Research & Interaction Design" />
     <meta property="og:description" content="Making complex systems feel decidedly human." />
     <meta property="og:url" content={siteUrl} />
-    <meta property="og:image" content={`${siteUrl}/og.png`} />
+    <meta property="og:image" content={`${siteUrl}/og-v2.png`} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Keyu Liu — Product, Research & Human–AI Interaction" />
+    <meta name="twitter:title" content="Keyu Liu — Product, Research & Interaction Design" />
     <meta name="twitter:description" content="Making complex systems feel decidedly human." />
-    <meta name="twitter:image" content={`${siteUrl}/og.png`} />
+    <meta name="twitter:image" content={`${siteUrl}/og-v2.png`} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
-    <title>Keyu Liu — Product, Research & Human–AI Interaction</title>
+    <title>Keyu Liu — Product, Research & Interaction Design</title>
   </head>
   <body>
     <a class="skip-link" href="#work">Skip to selected work</a>
@@ -88,7 +82,6 @@ const capabilities = [
       </a>
       <nav>
         <a href="#work">Work</a>
-        <a href="#approach">Approach</a>
         <a href="#about">About</a>
       </nav>
       <a class="availability" href="mailto:keyuliu24@gmail.com">
@@ -102,13 +95,13 @@ const capabilities = [
         <div class="hero-kicker reveal">
           <span>Technical product manager</span>
           <span>UX researcher</span>
-          <span>Stockholm, Sweden</span>
+          <span>Interaction designer</span>
         </div>
 
         <div class="hero-grid">
           <h1 id="hero-heading" class="reveal">
             I make complex
-            <span class="serif">systems feel</span>
+            <span>systems feel</span>
             <span class="accent-line">decidedly human.</span>
           </h1>
 
@@ -127,11 +120,7 @@ const capabilities = [
         <div class="hero-meta reveal">
           <div class="hero-note">
             <span class="note-index">NOW</span>
-            <p>EIT Digital HCID Master’s candidate at KTH & UPM, exploring responsible Human–AI interaction.</p>
-          </div>
-          <div class="hero-stat" aria-label="Three years of experience">
-            <strong>03</strong>
-            <span>years turning ambiguity<br />into shipped outcomes</span>
+            <p>EIT Digital HCID Master’s candidate at KTH & UPM.</p>
           </div>
         </div>
       </section>
@@ -166,61 +155,6 @@ const capabilities = [
             </article>
           ))}
         </div>
-      </section>
-
-      <section class="lab-section" id="approach" aria-labelledby="lab-heading">
-        <div class="lab-intro reveal">
-          <p class="eyebrow">Interaction lab · 001</p>
-          <h2 id="lab-heading">Design is a measurable hypothesis.</h2>
-          <p>
-            A tiny example from my HMI work: adjust the time a driver looks away from the road and watch the interface translate research guidance into an immediate design signal.
-          </p>
-        </div>
-
-        <div class="simulator reveal" data-simulator>
-          <div class="simulator-header">
-            <div>
-              <p class="sim-label">Off-road glance</p>
-              <p class="sim-value"><output id="slider-val" for="glance-slider">1.2</output><span>s</span></p>
-            </div>
-            <p id="risk-badge" class="risk-badge is-safe" aria-live="polite">
-              <span aria-hidden="true"></span> Within guideline
-            </p>
-          </div>
-
-          <div class="road-view" aria-hidden="true">
-            <div class="road-horizon"></div>
-            <div class="road-line road-line-left"></div>
-            <div class="road-line road-line-right"></div>
-            <div class="gaze-marker" id="gaze-marker"><span>eyes off road</span></div>
-          </div>
-
-          <div class="slider-wrap">
-            <label for="glance-slider">Glance duration</label>
-            <span>0.5s</span>
-            <input id="glance-slider" type="range" min="0.5" max="3.5" step="0.1" value="1.2" />
-            <span>3.5s</span>
-          </div>
-          <p class="sim-footnote">
-            Reference threshold: individual glances should remain under 2.0 seconds.
-          </p>
-        </div>
-      </section>
-
-      <section class="approach-section" aria-labelledby="approach-heading">
-        <div class="section-heading reveal">
-          <p class="eyebrow">How I work</p>
-          <h2 id="approach-heading">Rigorous where it matters.<br />Fluid where it helps.</h2>
-        </div>
-        <ol class="capability-list">
-          {capabilities.map(([title, detail], index) => (
-            <li class="reveal">
-              <span class="capability-number">0{index + 1}</span>
-              <h3>{title}</h3>
-              <p>{detail}</p>
-            </li>
-          ))}
-        </ol>
       </section>
 
       <section class="about-section" id="about" aria-labelledby="about-heading">
@@ -258,27 +192,6 @@ const capabilities = [
     </footer>
 
     <script>
-      const slider = document.querySelector<HTMLInputElement>("#glance-slider");
-      const valueOutput = document.querySelector<HTMLOutputElement>("#slider-val");
-      const badge = document.querySelector<HTMLElement>("#risk-badge");
-      const marker = document.querySelector<HTMLElement>("#gaze-marker");
-
-      function updateSimulator() {
-        if (!slider || !valueOutput || !badge || !marker) return;
-        const value = Number(slider.value);
-        const progress = ((value - 0.5) / 3) * 100;
-        const isSafe = value <= 2;
-
-        valueOutput.value = value.toFixed(1);
-        slider.style.setProperty("--progress", `${progress}%`);
-        marker.style.setProperty("--gaze", `${Math.min(progress, 92)}%`);
-        badge.className = `risk-badge ${isSafe ? "is-safe" : "is-risk"}`;
-        badge.innerHTML = `<span aria-hidden="true"></span> ${isSafe ? "Within guideline" : "Distraction risk"}`;
-      }
-
-      slider?.addEventListener("input", updateSimulator);
-      updateSimulator();
-
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const reveals = document.querySelectorAll<HTMLElement>(".reveal");
 
