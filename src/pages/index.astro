@@ -1,130 +1,315 @@
 ---
+import "../styles/global.css";
+
+const siteUrl = "https://keyu-liu-portfolio.wiry-kid-9085.chatgpt.site";
+
 const projects = [
   {
-    title: "EasyGO: Multi-Modal Accessible Navigation",
-    tag: "Assistive Tech & Ergonomics",
-    desc: "Ambient auditory spatial guidance and high-contrast haptic UI for visually impaired pedestrians.",
-    metrics: "Reduced navigation anxiety & task latency via empirical SUS evaluation."
+    number: "01",
+    year: "2026",
+    title: "EasyGO",
+    subtitle: "Multi-modal accessible navigation",
+    tag: "Assistive tech · Ergonomics",
+    desc: "Ambient spatial audio and a high-contrast haptic interface designed to help visually impaired pedestrians move with greater confidence.",
+    outcome: "Reduced navigation anxiety and task latency through empirical SUS evaluation.",
+    skills: ["UX research", "Prototyping", "Accessibility"],
+    accent: "blue",
   },
   {
-    title: "MindGarden: Metaphorical AI Journaling",
-    tag: "Human-AI Interaction",
-    desc: "Conversational journaling interface transforming emotional reflection into living botanical metaphors.",
-    metrics: "Designed conversational branching trees and cognitive-load-reducing UI."
+    number: "02",
+    year: "2026",
+    title: "MindGarden",
+    subtitle: "Metaphorical AI journaling",
+    tag: "Human–AI interaction",
+    desc: "A conversational journaling experience that turns emotional reflection into a growing botanical metaphor—without adding cognitive load.",
+    outcome: "Designed branching conversations and a calm, low-friction reflection loop.",
+    skills: ["Conversational UX", "AI interaction", "Product design"],
+    accent: "green",
   },
   {
-    title: "Enterprise Workflow & Efficiency Analytics",
-    tag: "Tech PM & Data UX",
-    desc: "Business process mining & behavioral cockpit for China Merchants Shekou across ERP/BPM ecosystems.",
-    metrics: "Eliminated coordination friction; improved user satisfaction by 8+ points."
+    number: "03",
+    year: "2024",
+    title: "Workflow Intelligence",
+    subtitle: "Enterprise efficiency analytics",
+    tag: "Tech PM · Data UX",
+    desc: "A behavioral cockpit for complex ERP and BPM ecosystems at China Merchants Shekou, making invisible coordination friction actionable.",
+    outcome: "Improved user satisfaction by 8+ points while reducing coordination friction.",
+    skills: ["Product strategy", "Data UX", "Delivery"],
+    accent: "orange",
   },
   {
-    title: "Quantitative UX & A/B Experimentation",
-    tag: "Empirical Research",
-    desc: "Strict hypothesis-driven factorial testing framework measuring task-on-time & error rates.",
-    metrics: "Statistically verified design choices via ANOVA and t-tests."
-  }
+    number: "04",
+    year: "2025",
+    title: "Evidence over instinct",
+    subtitle: "Quantitative UX experimentation",
+    tag: "Empirical research",
+    desc: "A hypothesis-driven factorial testing framework for measuring task time, error rate and the real-world effect of interface decisions.",
+    outcome: "Validated design choices through ANOVA and t-tests.",
+    skills: ["Experiment design", "Statistics", "Synthesis"],
+    accent: "violet",
+  },
+];
+
+const capabilities = [
+  ["Discover", "Interviews · usability tests · journey mapping"],
+  ["Define", "Product strategy · requirements · experiment design"],
+  ["Make", "Prototyping · data visualization · interaction design"],
+  ["Deliver", "Agile delivery · stakeholder alignment · measurement"],
 ];
 ---
 
-<html lang="en" class="dark">
+<!doctype html>
+<html lang="en">
   <head>
-    <meta charset="utf-8" />
+    <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
-    <title>Keyu Liu | Tech PM & UX Researcher</title>
+    <meta
+      name="description"
+      content="Keyu Liu is a technical product manager and UX researcher designing evidence-led, human-centered digital products."
+    />
+    <meta name="theme-color" content="#f2f0e9" />
+    <link rel="canonical" href={siteUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Keyu Liu — Product, Research & Human–AI Interaction" />
+    <meta property="og:description" content="Making complex systems feel decidedly human." />
+    <meta property="og:url" content={siteUrl} />
+    <meta property="og:image" content={`${siteUrl}/og.png`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Keyu Liu — Product, Research & Human–AI Interaction" />
+    <meta name="twitter:description" content="Making complex systems feel decidedly human." />
+    <meta name="twitter:image" content={`${siteUrl}/og.png`} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <title>Keyu Liu — Product, Research & Human–AI Interaction</title>
   </head>
-  <body class="bg-neutral-950 text-neutral-100 min-h-screen px-6 py-12 md:py-20 font-sans selection:bg-neutral-800">
-    <main class="max-w-3xl mx-auto space-y-16">
+  <body>
+    <a class="skip-link" href="#work">Skip to selected work</a>
 
-      <!-- Hero Section -->
-      <section class="space-y-4">
-        <h1 class="text-3xl md:text-4xl font-semibold tracking-tight text-neutral-100">
-          Keyu Liu
-        </h1>
-        <p class="text-neutral-400 text-lg leading-relaxed">
-          Technical PM & UX Researcher. EIT Digital HCID Master's candidate (KTH & UPM) with 3 years of enterprise digital transformation delivery experience. Bridging complex technical architectures with human-centered interaction.
-        </p>
-        <div class="flex gap-4 pt-2 text-sm text-neutral-400">
-          <a href="https://linkedin.com" target="_blank" class="hover:text-white transition-colors underline underline-offset-4">LinkedIn</a>
-          <a href="mailto:keyuliu24@gmail.com" class="hover:text-white transition-colors underline underline-offset-4">Email</a>
-          <span class="text-neutral-600">|</span>
-          <span class="text-neutral-500">Stockholm, Sweden</span>
+    <header class="site-header" aria-label="Primary navigation">
+      <a class="wordmark" href="#top" aria-label="Keyu Liu, back to top">
+        <span class="wordmark-mark">KL</span>
+        <span class="wordmark-name">Keyu Liu</span>
+      </a>
+      <nav>
+        <a href="#work">Work</a>
+        <a href="#approach">Approach</a>
+        <a href="#about">About</a>
+      </nav>
+      <a class="availability" href="mailto:keyuliu24@gmail.com">
+        <span aria-hidden="true"></span>
+        Open to conversations
+      </a>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="hero-kicker reveal">
+          <span>Technical product manager</span>
+          <span>UX researcher</span>
+          <span>Stockholm, Sweden</span>
+        </div>
+
+        <div class="hero-grid">
+          <h1 id="hero-heading" class="reveal">
+            I make complex
+            <span class="serif">systems feel</span>
+            <span class="accent-line">decidedly human.</span>
+          </h1>
+
+          <div class="hero-side reveal">
+            <p>
+              I bridge product strategy, empirical research and interaction design to turn
+              technical possibility into experiences people can trust.
+            </p>
+            <a class="text-link" href="#work">
+              Explore selected work
+              <span aria-hidden="true">↘</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-meta reveal">
+          <div class="hero-note">
+            <span class="note-index">NOW</span>
+            <p>EIT Digital HCID Master’s candidate at KTH & UPM, exploring responsible Human–AI interaction.</p>
+          </div>
+          <div class="hero-stat" aria-label="Three years of experience">
+            <strong>03</strong>
+            <span>years turning ambiguity<br />into shipped outcomes</span>
+          </div>
         </div>
       </section>
 
-      <!-- Featured Projects -->
-      <section class="space-y-6">
-        <h2 class="text-sm uppercase tracking-widest text-neutral-500 font-mono">Selected Case Studies</h2>
+      <section class="work-section" id="work" aria-labelledby="work-heading">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Selected case studies · 01—04</p>
+          <h2 id="work-heading">Work with a point of view.</h2>
+        </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {projects.map((item) => (
-            <div class="group relative rounded-xl border border-neutral-800 bg-neutral-900/50 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-neutral-600 hover:shadow-lg hover:shadow-neutral-900/50 cursor-pointer">
-              <span class="text-xs font-mono text-neutral-400 block mb-2">{item.tag}</span>
-              <h3 class="text-lg font-medium text-neutral-200 group-hover:text-white transition-colors">
-                {item.title}
-              </h3>
-              <p class="text-sm text-neutral-400 mt-2 leading-relaxed">
-                {item.desc}
-              </p>
-              <div class="mt-4 pt-4 border-t border-neutral-800/80 text-xs text-neutral-500">
-                {item.metrics}
+        <div class="project-list">
+          {projects.map((project) => (
+            <article class={`project-card project-${project.accent} reveal`} data-spotlight>
+              <div class="project-topline">
+                <span>{project.number}</span>
+                <span>{project.tag}</span>
+                <span>{project.year}</span>
               </div>
-            </div>
+              <div class="project-body">
+                <div>
+                  <h3>{project.title}</h3>
+                  <p class="project-subtitle">{project.subtitle}</p>
+                </div>
+                <p class="project-description">{project.desc}</p>
+              </div>
+              <div class="project-footer">
+                <p><span>Outcome</span>{project.outcome}</p>
+                <ul aria-label="Project capabilities">
+                  {project.skills.map((skill) => <li>{skill}</li>)}
+                </ul>
+              </div>
+            </article>
           ))}
         </div>
       </section>
 
-      <!-- Interactive Micro-Widget -->
-      <section class="rounded-xl border border-neutral-800 bg-neutral-900/30 p-6 space-y-4">
-        <div class="flex justify-between items-center">
-          <h3 class="text-sm font-mono text-neutral-300">⚡ In-Cabin Task Gaze Simulator (HMI Teardown)</h3>
-          <span id="risk-badge" class="text-xs px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800">Safe Gaze Interval</span>
+      <section class="lab-section" id="approach" aria-labelledby="lab-heading">
+        <div class="lab-intro reveal">
+          <p class="eyebrow">Interaction lab · 001</p>
+          <h2 id="lab-heading">Design is a measurable hypothesis.</h2>
+          <p>
+            A tiny example from my HMI work: adjust the time a driver looks away from the road and watch the interface translate research guidance into an immediate design signal.
+          </p>
         </div>
-        <p class="text-xs text-neutral-400">Drag to simulate off-road glance duration. Evaluates compliance with NHTSA Visual-Manual Guidelines (&lt; 2.0s benchmark).</p>
 
-        <div class="space-y-2">
-          <div class="flex justify-between text-xs font-mono">
-            <span class="text-neutral-500">Glance Duration</span>
-            <span id="slider-val" class="text-neutral-200">1.2s</span>
+        <div class="simulator reveal" data-simulator>
+          <div class="simulator-header">
+            <div>
+              <p class="sim-label">Off-road glance</p>
+              <p class="sim-value"><output id="slider-val" for="glance-slider">1.2</output><span>s</span></p>
+            </div>
+            <p id="risk-badge" class="risk-badge is-safe" aria-live="polite">
+              <span aria-hidden="true"></span> Within guideline
+            </p>
           </div>
-          <input id="glance-slider" type="range" min="0.5" max="3.5" step="0.1" value="1.2" class="w-full accent-neutral-200 bg-neutral-800 h-1.5 rounded-lg appearance-none cursor-pointer" />
+
+          <div class="road-view" aria-hidden="true">
+            <div class="road-horizon"></div>
+            <div class="road-line road-line-left"></div>
+            <div class="road-line road-line-right"></div>
+            <div class="gaze-marker" id="gaze-marker"><span>eyes off road</span></div>
+          </div>
+
+          <div class="slider-wrap">
+            <label for="glance-slider">Glance duration</label>
+            <span>0.5s</span>
+            <input id="glance-slider" type="range" min="0.5" max="3.5" step="0.1" value="1.2" />
+            <span>3.5s</span>
+          </div>
+          <p class="sim-footnote">
+            Reference threshold: individual glances should remain under 2.0 seconds.
+          </p>
         </div>
       </section>
 
-      <!-- Capabilities Matrix -->
-      <section class="space-y-4">
-        <h2 class="text-sm uppercase tracking-widest text-neutral-500 font-mono">Capabilities & Toolchain</h2>
-        <div class="flex flex-wrap gap-2 text-xs font-mono text-neutral-300">
-          <span class="px-3 py-1.5 rounded-md bg-neutral-900 border border-neutral-800">User-Centered Design (UCD)</span>
-          <span class="px-3 py-1.5 rounded-md bg-neutral-900 border border-neutral-800">Agile / Scrum (PMP®)</span>
-          <span class="px-3 py-1.5 rounded-md bg-neutral-900 border border-neutral-800">Usability Testing (SUS, NASA-TLX)</span>
-          <span class="px-3 py-1.5 rounded-md bg-neutral-900 border border-neutral-800">Python</span>
-          <span class="px-3 py-1.5 rounded-md bg-neutral-900 border border-neutral-800">SQL & PostgreSQL</span>
-          <span class="px-3 py-1.5 rounded-md bg-neutral-900 border border-neutral-800">Data Visualization (Tableau/PowerBI)</span>
-          <span class="px-3 py-1.5 rounded-md bg-neutral-900 border border-neutral-800">Automotive HMI & Cockpit OS</span>
+      <section class="approach-section" aria-labelledby="approach-heading">
+        <div class="section-heading reveal">
+          <p class="eyebrow">How I work</p>
+          <h2 id="approach-heading">Rigorous where it matters.<br />Fluid where it helps.</h2>
+        </div>
+        <ol class="capability-list">
+          {capabilities.map(([title, detail], index) => (
+            <li class="reveal">
+              <span class="capability-number">0{index + 1}</span>
+              <h3>{title}</h3>
+              <p>{detail}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="about-section" id="about" aria-labelledby="about-heading">
+        <div class="about-orbit reveal" aria-hidden="true">
+          <span class="orbit-ring"></span>
+          <span class="orbit-dot"></span>
+          <span class="orbit-label">TECH × PEOPLE</span>
+        </div>
+        <div class="about-copy reveal">
+          <p class="eyebrow">About</p>
+          <h2 id="about-heading">Part systems thinker.<br /><span>Part human advocate.</span></h2>
+          <p>
+            My background spans enterprise digital transformation, product delivery and human-computer interaction. I’m most useful in the space between disciplines—where technical constraints, business intent and human behavior need to become one clear product direction.
+          </p>
+          <div class="toolkit" aria-label="Methods and tools">
+            <span>UCD</span><span>Agile / Scrum</span><span>SUS</span><span>NASA-TLX</span>
+            <span>Python</span><span>SQL</span><span>Tableau</span><span>Power BI</span>
+          </div>
         </div>
       </section>
 
+      <section class="contact-section reveal" aria-labelledby="contact-heading">
+        <p class="eyebrow">Have an interesting problem?</p>
+        <h2 id="contact-heading">Let’s make the complex<br /><span>click.</span></h2>
+        <div class="contact-links">
+          <a href="mailto:keyuliu24@gmail.com">Start a conversation <span aria-hidden="true">↗</span></a>
+          <a href="https://linkedin.com" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
     </main>
 
-    <script>
-      const slider = document.getElementById('glance-slider');
-      const val = document.getElementById('slider-val');
-      const badge = document.getElementById('risk-badge');
+    <footer>
+      <p>© {new Date().getFullYear()} Keyu Liu</p>
+      <p>Designed with curiosity · Built with Astro</p>
+      <a href="#top">Back to top ↑</a>
+    </footer>
 
-      slider?.addEventListener('input', (e) => {
-        const target = e.target;
-        const v = parseFloat(target.value);
-        if (val) val.textContent = v.toFixed(1) + 's';
-        if (badge) {
-          if (v <= 2.0) {
-            badge.textContent = "Safe: NHTSA Compliant";
-            badge.className = "text-xs px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800";
-          } else {
-            badge.textContent = "Warning: Driver Distraction Risk";
-            badge.className = "text-xs px-2 py-0.5 rounded bg-rose-950 text-rose-400 border border-rose-800 animate-pulse";
-          }
-        }
+    <script>
+      const slider = document.querySelector<HTMLInputElement>("#glance-slider");
+      const valueOutput = document.querySelector<HTMLOutputElement>("#slider-val");
+      const badge = document.querySelector<HTMLElement>("#risk-badge");
+      const marker = document.querySelector<HTMLElement>("#gaze-marker");
+
+      function updateSimulator() {
+        if (!slider || !valueOutput || !badge || !marker) return;
+        const value = Number(slider.value);
+        const progress = ((value - 0.5) / 3) * 100;
+        const isSafe = value <= 2;
+
+        valueOutput.value = value.toFixed(1);
+        slider.style.setProperty("--progress", `${progress}%`);
+        marker.style.setProperty("--gaze", `${Math.min(progress, 92)}%`);
+        badge.className = `risk-badge ${isSafe ? "is-safe" : "is-risk"}`;
+        badge.innerHTML = `<span aria-hidden="true"></span> ${isSafe ? "Within guideline" : "Distraction risk"}`;
+      }
+
+      slider?.addEventListener("input", updateSimulator);
+      updateSimulator();
+
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const reveals = document.querySelectorAll<HTMLElement>(".reveal");
+
+      if (reducedMotion || !("IntersectionObserver" in window)) {
+        reveals.forEach((element) => element.classList.add("is-visible"));
+      } else {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 },
+        );
+        reveals.forEach((element) => observer.observe(element));
+      }
+
+      document.querySelectorAll<HTMLElement>("[data-spotlight]").forEach((card) => {
+        card.addEventListener("pointermove", (event) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--x", `${event.clientX - rect.left}px`);
+          card.style.setProperty("--y", `${event.clientY - rect.top}px`);
+        });
       });
     </script>
   </body>
