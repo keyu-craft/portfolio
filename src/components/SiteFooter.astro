@@ -1,0 +1,11 @@
+---
+import type { Locale } from "../i18n/content";
+
+interface Props { locale?: Locale }
+const { locale = "en" } = Astro.props;
+---
+
+<footer>
+  <p>© {new Date().getFullYear()} Keyu Liu</p>
+  <a href="#top">{locale === "zh" ? "返回顶部 ↑" : "Back to top ↑"}</a>
+</footer>

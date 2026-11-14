@@ -1,0 +1,38 @@
+---
+import type { ProjectData } from "../../i18n/content";
+import MediaFigure from "./MediaFigure.astro";
+
+type Section = ProjectData["sections"][number];
+
+interface Props {
+  section: Section;
+  media: ProjectData["media"];
+  index: number;
+}
+
+const { section, media, index } = Astro.props;
+const relatedMedia = section.media
+  .map((id) => media.find((item) => item.id === id))
+  .filter((item): item is ProjectData["media"][number] => Boolean(item) && item.status === "ready");
+---
+
+<section class="case-story-section reveal" id={section.id}>
+  <div class="case-story-heading">
+    <span>{String(index + 1).padStart(2, "0")}</span>
+    <div>
+      {section.eyebrow && <p class="eyebrow">{section.eyebrow}</p>}
+      <h2>{section.title}</h2>
+    </div>
+  </div>
+  <div class="case-story-content">
+    <p class="case-story-summary">{section.summary}</p>
+    {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+  </div>
+  {
+    relatedMedia.length > 0 && (
+      <div class={`case-media-grid ${relatedMedia.length === 1 ? "is-single" : ""}`}>
+        {relatedMedia.map((item) => <MediaFigure item={item} />)}
+      </div>
+    )
+  }
+</section>

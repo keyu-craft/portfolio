@@ -20,5 +20,12 @@ pnpm-debug.log*
 # macOS-specific files
 .DS_Store
 
+# private source references (never deploy or commit)
+private/
+
+# local handoff packages and reusable authoring skills
+output/
+skills/
+
 # jetbrains setting folder
 .idea/

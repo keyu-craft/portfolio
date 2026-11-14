@@ -1,5 +1,11 @@
 # Astro Starter Kit: Minimal
 
+## Portfolio project management
+
+- [项目跟踪文档](docs/portfolio-progress.md)
+
+---
+
 ```sh
 npm create astro@latest -- --template minimal
 ```

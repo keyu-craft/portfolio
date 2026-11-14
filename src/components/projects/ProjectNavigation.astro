@@ -1,0 +1,52 @@
+---
+interface ProjectLink {
+  id: string;
+  title: string;
+  eyebrow: string;
+}
+
+interface Props {
+  previous?: ProjectLink;
+  next?: ProjectLink;
+  locale?: "en" | "zh";
+  labels: {
+    previous: string;
+    nextCase: string;
+    allProjects: string;
+    returnOverview: string;
+  };
+}
+
+const { previous, next, locale = "en", labels } = Astro.props;
+const projectHref = (id: string) => locale === "zh" ? `/zh/work/${id}/` : `/work/${id}/`;
+const homeHref = locale === "zh" ? "/zh/#work" : "/#work";
+---
+
+<nav class="project-navigation reveal" aria-label={locale === "zh" ? "案例导航" : "Case study navigation"}>
+  {
+    previous ? (
+      <a href={projectHref(previous.id)} rel="prev">
+        <span>← {labels.previous}</span>
+        <strong>{previous.title}</strong>
+        <small>{previous.eyebrow}</small>
+      </a>
+    ) : (
+      <span aria-hidden="true" />
+    )
+  }
+  {
+    next ? (
+      <a href={projectHref(next.id)} rel="next" class="is-next">
+        <span>{labels.nextCase} →</span>
+        <strong>{next.title}</strong>
+        <small>{next.eyebrow}</small>
+      </a>
+    ) : (
+      <a href={homeHref} class="is-next">
+        <span>{labels.returnOverview} →</span>
+        <strong>{labels.allProjects}</strong>
+        <small>{labels.returnOverview}</small>
+      </a>
+    )
+  }
+</nav>

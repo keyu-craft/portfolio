@@ -1,0 +1,110 @@
+order: 3
+featured: true
+status: ready
+accent: orange
+title: Workflow Intelligence
+subtitle: Enterprise workflow analytics
+eyebrow: Product Strategy · Data UX
+summary: An analytics platform that made workflow timing visible across fragmented business systems and connected executive trends to operational causes.
+capabilities:
+  - Requirements research
+  - Data product design
+  - Delivery leadership
+period: 2021–2022
+context: Enterprise client delivery
+team: Client business and digital teams with data, reporting, design and testing contributors
+role: Requirements research, solution design, delivery coordination, data validation and rollout support
+contribution:
+  - Interviewed users across headquarters, regions and local companies.
+  - Defined metrics, dimensions, drill-down paths and permission requirements.
+  - Coordinated delivery and validated interface results against source systems and offline reports.
+methods:
+  - Stakeholder interviews
+  - Metric definition
+  - Data exploration
+  - Prototype iteration
+  - Functional and data validation
+  - Pilot rollout
+tools:
+  - FineBI and FineReport
+  - SQL and data warehouse modelling
+  - Issue and delivery management
+challenge: Approval data was fragmented across multiple systems, definitions were inconsistent and static reports could show delay without revealing its workflow, step or organisational cause.
+approach: The team aligned metric semantics before designing dashboards, created progressive drill-down across organisational levels and separated changing organisation mappings and permissions from analytical queries.
+outcome: A production analytics platform spanning overview, workflow detail, individual analysis, configuration and monthly information delivery.
+narrative:
+  hidden: Process timing, coordination friction and metric inconsistencies distributed across systems and organisational levels.
+  madeVisible: Shared metrics and progressive drill-down from group trends to workflow and approval-step detail.
+  decision: Move management from disconnected reporting toward traceable diagnosis and targeted action.
+evidence:
+  - id: metric-system
+    label: Metric specification
+    value: 28 analytical measures
+    interpretation: Shared definitions made later interface and data validation decisions traceable.
+  - id: release-scope
+    label: Rollout scope
+    value: 16 analytical and configuration items
+    interpretation: The platform combined dashboards, detail views, configuration tools and information delivery.
+  - id: validation
+    label: Archived test evidence
+    value: 52/52 cases passed · 13/13 defects verified fixed
+    interpretation: Functional, data, usability and compatibility checks supported rollout readiness.
+sections:
+  - id: metrics
+    eyebrow: First principle
+    title: Define the metric language before the dashboard
+    summary: A polished interface could not resolve conflicting start dates, organisational boundaries or calculation logic.
+    paragraphs:
+      - >-
+        Stakeholder interviews revealed that teams were using different start times, organisational mappings and calculation rules for the same workflow question. The project therefore treated the 28-measure specification as a product decision: definitions had to be agreed and traceable before any visual comparison could be trusted.
+    evidence:
+      - metric-system
+    media:
+      - overview
+  - id: diagnosis
+    eyebrow: Information architecture
+    title: Connect overview to operational diagnosis
+    summary: Progressive drill-down let each role move from trends to the workflow, step or person contributing to delay.
+    paragraphs:
+      - >-
+        The information architecture balanced two needs that often conflict: an executive scan of overall performance and an operational path to the cause. Permission-aware drill-down connected group trends to workflows, approval steps and individual analysis without exposing every level to every role.
+    evidence:
+      - release-scope
+    media:
+      - individual-analysis
+  - id: validation
+    eyebrow: Delivery
+    title: Close the loop between data and use
+    summary: Issues were closed only after fixes were verified against source data and deployed through the pilot process.
+    paragraphs:
+      - Interface acceptance alone was not enough. Results were compared with source systems and offline reports, and defects stayed open until the corrected data and behaviour were rechecked; the archived 52 passing cases and 13 verified fixes document rollout readiness rather than individual authorship.
+    evidence:
+      - validation
+    media: []
+media:
+  - id: overview
+    type: image
+    src: /images/projects/workflow-intelligence/performance-overview.png
+    alt: An anonymised workflow performance overview with synthetic labels and values.
+    caption: Public reconstruction preserving the analytical structure while replacing client information.
+    role: hero
+  - id: individual-analysis
+    type: image
+    src: /images/projects/workflow-intelligence/individual-efficiency.png
+    alt: An anonymised individual workflow efficiency analysis with synthetic labels and values.
+    caption: Public reconstruction of the original analytical relationships.
+    role: outcome
+limitations:
+  - Client names, operational labels and values must remain anonymised.
+  - The project was delivered by a cross-functional team and should not be presented as an individual build.
+nextSteps:
+  - Add a compact system map connecting data sources, measures, analytical views and management decisions.
+  - Continue to use reconstructed interfaces and synthetic data in public materials.
+publication:
+  visibility: anonymised
+  permission: confirmed
+  notes:
+    - Use only reconstructed visuals with synthetic labels and values.
+seo:
+  title: Workflow Intelligence — Enterprise Data UX Case Study
+  description: An enterprise analytics case study connecting fragmented workflow data to traceable management decisions.

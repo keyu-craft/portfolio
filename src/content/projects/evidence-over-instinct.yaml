@@ -1,0 +1,138 @@
+order: 4
+featured: true
+status: draft
+accent: violet
+title: Evidence over Instinct
+subtitle: What a non-significant result really means
+eyebrow: Quantitative UX · Experiment Design
+summary: A randomised mobile checkout experiment that showed why an easy task, extreme observations and low power can make “no difference” an unsafe design conclusion.
+capabilities:
+  - Question framing
+  - Experiment design
+  - Data analysis
+period: April–June 2026
+context: Evaluation of Interactive Systems course project
+team: Three-person graduate team
+role: Research question framing, experiment design and data analysis
+contribution:
+  - Turned a layout preference into a testable research question.
+  - Defined the randomised between-subjects design, conditions, controls and measures.
+  - Analysed completion, time and click data, including sensitivity and power analysis.
+methods:
+  - Randomised between-subjects experiment
+  - Wilcoxon rank-sum test
+  - Welch t-test
+  - Effect-size and sensitivity analysis
+  - Statistical power analysis
+tools:
+  - R
+  - Node.js and Express
+  - SQLite
+  - HTML, CSS and JavaScript
+challenge: Product teams often treat a non-significant test as proof that two interfaces are equivalent, even when the task and sample cannot detect meaningful differences.
+approach: The team held fields, product, visual design and auto-fill constant, randomly assigned sessions to one-page or three-step checkout, and examined completion, time and clicks with robust and sensitivity analyses.
+outcome: The pilot was inconclusive on the product question but successfully exposed weaknesses in the task, sample and planned metrics while validating the experiment pipeline.
+narrative:
+  hidden: The uncertainty behind a simple p-value and the influence of ceiling effects, outliers and limited power.
+  madeVisible: Medians, extreme sessions, effect-size reversal and achieved power shown as one evidence chain.
+  decision: Do not declare a winner or equivalence; redesign and adequately power the next study.
+evidence:
+  - id: sample
+    label: Valid sessions
+    value: 38 total · 18 one-page · 20 three-step
+    interpretation: The study had only 18–20 sessions per condition.
+  - id: completion
+    label: Completion
+    value: 100% in both conditions
+    interpretation: A ceiling effect made the planned completion-rate comparison impossible.
+  - id: time
+    label: Completion time
+    value: Median 26.41 s vs 22.68 s · Wilcoxon p=.965
+    interpretation: Typical performance was close, while two long sessions strongly distorted the mean.
+  - id: power
+    label: Achieved power
+    value: Approximately 0.27
+    interpretation: The pilot could not establish equivalence and would need roughly 64 participants per group for a medium effect at 80% power.
+sections:
+  - id: experiment
+    eyebrow: Experiment
+    title: Turn preference into a controlled comparison
+    summary: Random assignment and matched content isolated the effect of one-page versus three-step information architecture.
+    paragraphs:
+      - The team held products, fields, visual styling and auto-fill constant, then assigned sessions on the server so the comparison focused on information architecture. My responsibility was framing the question, defining the controls and measures, and planning the analysis; teammates implemented the experimental website.
+    evidence:
+      - sample
+    media:
+      - experiment-design
+      - one-page
+      - three-step-contact
+      - three-step-payment
+  - id: interpretation
+    eyebrow: Interpretation
+    title: Absence of evidence is not evidence of equivalence
+    summary: Completion ceilings, outlier-sensitive effects and low power narrowed the conclusion the data could support.
+    paragraphs:
+      - Both conditions reached 100% completion, two unusually long sessions changed the direction of the mean effect, and achieved power was only about 0.27. A Wilcoxon p-value of .965 therefore says the pilot did not detect a difference; it does not establish that the two designs are equivalent.
+    evidence:
+      - completion
+      - time
+      - power
+    media:
+      - evidence-ladder
+  - id: decision
+    eyebrow: Decision
+    title: Treat the study as a pilot
+    summary: The next experiment needs a more realistic task, pre-registered rules and a larger sample.
+    paragraphs:
+      - The defensible product decision was to declare no winner and use the run to improve the research design. A follow-up should add meaningful decision cost, pre-register exclusions and outlier handling, and recruit the sample indicated by an a priori power analysis.
+    evidence: []
+    media:
+      - three-step-review
+media:
+  - id: experiment-design
+    type: diagram
+    src: /images/projects/evidence-over-instinct/experiment-design.svg
+    alt: Randomised checkout experiment with matched content and two interface conditions.
+    role: process
+  - id: evidence-ladder
+    type: diagram
+    src: /images/projects/evidence-over-instinct/evidence-ladder.svg
+    alt: Ceiling effect, outlier sensitivity and low power leading to an inconclusive result.
+    role: evidence
+  - id: one-page
+    type: image
+    src: /images/projects/evidence-over-instinct/one-page.png
+    alt: One-page mobile checkout condition rendered from the experiment source.
+    role: supporting
+  - id: three-step-contact
+    type: image
+    src: /images/projects/evidence-over-instinct/three-step-contact.png
+    alt: Contact and shipping step in the three-step mobile checkout condition.
+    role: supporting
+  - id: three-step-payment
+    type: image
+    src: /images/projects/evidence-over-instinct/three-step-payment.png
+    alt: Payment step in the three-step mobile checkout condition.
+    role: supporting
+  - id: three-step-review
+    type: image
+    src: /images/projects/evidence-over-instinct/three-step-review.png
+    alt: Review and confirmation step in the three-step mobile checkout condition.
+    role: outcome
+limitations:
+  - The task was too easy to test completion differences.
+  - The small convenience sample was underpowered and not representative of broader shoppers.
+  - The remote unmonitored setting allowed interruptions that could inflate completion time.
+nextSteps:
+  - Run an a priori power analysis and increase the sample.
+  - Add realistic decision cost and engagement checks.
+  - Pre-register exclusion and outlier-handling rules.
+publication:
+  visibility: public
+  permission: pending
+  notes:
+    - Confirm team attribution and permission for shared experiment assets.
+    - Confirm whether source code, deployment, CSV and R scripts can be shared.
+seo:
+  title: Evidence over Instinct — Quantitative UX Experiment
+  description: A checkout A/B test showing why non-significant findings do not establish interface equivalence.

@@ -1,0 +1,87 @@
+order: 1
+featured: true
+status: draft
+accent: blue
+title: EasyGO
+subtitle: Accessible public transit planning
+eyebrow: Accessibility · Mobility
+summary: A route-planning concept that makes stairs, slopes, elevators, ramps and vehicle accessibility visible before a journey begins.
+capabilities:
+  - User needs analysis
+  - Accessible interaction
+  - Evaluation analysis
+period: 2025–2026
+context: Graduate team design project
+team: Four-person graduate team
+role: Core team member leading user needs analysis and evaluation analysis
+contribution:
+  - Led the synthesis from mobility constraints to route-planning requirements.
+  - Connected the persona, journey and scenarios to filters, comparison and navigation alerts.
+  - Analysed the five-second test and 21 UEQ responses to guide iteration.
+methods:
+  - Value proposition canvas
+  - Persona and journey mapping
+  - Storyboarding
+  - Low- and high-fidelity prototyping
+  - Five-second test
+  - UEQ
+tools:
+  - Figma
+  - Statistical analysis
+challenge: Conventional route planners optimise time and distance while underrepresenting barriers that determine whether a route is usable for people with limited mobility.
+approach: The team mapped the complete transit journey, translated hidden access constraints into comparable route attributes, prototyped the experience and used recall and UEQ data to refine hierarchy and discoverability.
+outcome: A high-fidelity Figma prototype and evidence-led iteration plan. The concept was not connected to live transport or accessibility data.
+narrative:
+  hidden: Accessibility barriers distributed across stops, vehicles, transfers and the final walking segment.
+  madeVisible: Route filters, accessibility ratings, elevation information and advance stop alerts.
+  decision: Improve filter discoverability and information hierarchy while validating the concept with intended users.
+evidence:
+  - id: five-second-test
+    label: Five-second test
+    value: Purpose understood; filter details weakly recalled
+    interpretation: The screen communicated its overall function, but individual accessibility options needed stronger hierarchy.
+  - id: ueq
+    label: UEQ
+    value: 21 responses
+    interpretation: Participants rated the concept positively, but they were not members of the intended user group.
+sections:
+  - id: framing
+    eyebrow: Discover and define
+    title: Make route feasibility visible
+    summary: The fastest route can still be impossible to use when critical accessibility conditions are missing.
+    paragraphs:
+      - The team used a persona, journey map and storyboard to trace barriers across the whole trip rather than treating accessibility as one filter. That synthesis turned hidden constraints—stairs, gradients, lifts, transfers and the final walking segment—into requirements people could compare before leaving.
+    evidence: []
+    media:
+      - research-trail
+  - id: evaluation
+    eyebrow: Deliver and learn
+    title: Separate recognition from recall
+    summary: Testing showed that people understood the screen's purpose without reliably remembering its individual filters.
+    paragraphs:
+      - The five-second test separated recognition of the route-planning purpose from recall of individual accessibility controls. Twenty-one UEQ responses supported the concept's appeal, but because the sample was not the intended user group, the responsible decision was to improve hierarchy first and validate terminology and priorities with people who face these barriers.
+    evidence:
+      - five-second-test
+      - ueq
+    media: []
+media:
+  - id: research-trail
+    type: diagram
+    src: /images/projects/easygo/research-trail.svg
+    alt: EasyGO design trail connecting a persona, journey map and storyboard to accessible route comparison.
+    caption: A public reconstruction of the team's research-to-prototype logic; shared source artefacts remain private pending permission.
+    role: hero
+limitations:
+  - The source materials do not document primary research with wheelchair users or people with limited mobility.
+  - The prototype does not establish sources for live accessibility or capacity data.
+nextSteps:
+  - Validate needs and terminology with intended users.
+  - Test route comparison under realistic disruptions and changing accessibility conditions.
+publication:
+  visibility: public
+  permission: pending
+  notes:
+    - Confirm team attribution and permission before publishing shared prototype assets.
+seo:
+  title: EasyGO — Accessible Public Transit Planning
+  description: A UX case study about making route barriers and accessibility conditions visible before travel.

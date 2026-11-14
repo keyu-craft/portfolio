@@ -1,0 +1,24 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+type Media = CollectionEntry<"projects">["data"]["media"][number];
+
+interface Props {
+  item: Media;
+}
+
+const { item } = Astro.props;
+---
+
+<figure class={`case-media case-media-${item.type}`}>
+  {
+    item.type === "video" ? (
+      <video controls preload="metadata" aria-label={item.alt}>
+        <source src={item.src} />
+      </video>
+    ) : (
+      <img src={item.src} alt={item.alt} loading="lazy" />
+    )
+  }
+  {item.caption && <figcaption>{item.caption}</figcaption>}
+</figure>

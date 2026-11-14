@@ -1,0 +1,91 @@
+---
+import type { CollectionEntry } from "astro:content";
+import BaseLayout from "./BaseLayout.astro";
+import EvidenceGrid from "../components/projects/EvidenceGrid.astro";
+import ProjectHero from "../components/projects/ProjectHero.astro";
+import { homePath, projectPath, ui, type Locale, type ProjectData } from "../i18n/content";
+import "../styles/project.css";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+  data: ProjectData;
+  locale?: Locale;
+}
+
+const { project, data, locale = "en" } = Astro.props;
+const copy = ui[locale].case;
+const canonicalPath = projectPath(project.id, locale);
+const alternateLocale: Locale = locale === "zh" ? "en" : "zh";
+---
+
+<BaseLayout
+  title={data.seo.title}
+  description={data.seo.description}
+  canonicalPath={canonicalPath}
+  alternatePath={projectPath(project.id, alternateLocale)}
+  image={data.media.find(({ role }) => role === "hero")?.src}
+  projectTitle={data.title}
+  locale={locale}
+>
+  <main id="main-content" class="case-page" data-accent={data.accent}>
+    <div class="case-ocean-rail" aria-hidden="true"><span></span></div>
+    <a class="case-back" href={`${homePath(locale)}#work`}>← {copy.back}</a>
+    <ProjectHero data={data} />
+
+    <section class="case-brief reveal" aria-labelledby="brief-heading">
+      <div class="case-section-label">
+        <p class="eyebrow">{copy.brief}</p>
+        <h2 id="brief-heading">{copy.briefTitle}</h2>
+      </div>
+      <div class="case-brief-grid">
+        <dl class="case-facts">
+          <div><dt>{copy.context}</dt><dd>{data.context}</dd></div>
+          <div><dt>{copy.period}</dt><dd>{data.period}</dd></div>
+          <div><dt>{copy.team}</dt><dd>{data.team}</dd></div>
+          <div><dt>{copy.role}</dt><dd>{data.role}</dd></div>
+          <div><dt>{copy.methods}</dt><dd>{data.methods.join(" · ")}</dd></div>
+        </dl>
+        <div class="case-narrative" aria-label={copy.briefTitle}>
+          <article><span>01 · {copy.hidden}</span><p>{data.narrative.hidden}</p></article>
+          <article><span>02 · {copy.visible}</span><p>{data.narrative.madeVisible}</p></article>
+          <article><span>03 · {copy.decision}</span><p>{data.narrative.decision}</p></article>
+        </div>
+      </div>
+    </section>
+
+    <EvidenceGrid items={data.evidence} eyebrow={copy.signals} title={locale === "zh" ? "证据支持了哪些判断。" : "What the evidence can support."} />
+
+    <nav class="case-toc reveal" aria-label={copy.readingPath}>
+      <p class="eyebrow">{copy.investigation}</p>
+      <ol>
+        {data.sections.map((section, index) => (
+          <li><a href={`#${section.id}`}><span>{String(index + 1).padStart(2, "0")}</span>{section.title}</a></li>
+        ))}
+      </ol>
+    </nav>
+
+    <slot />
+
+    <section class="case-debrief reveal" aria-label={locale === "zh" ? "项目复盘" : "Project debrief"}>
+      <div class="case-ownership" aria-labelledby="role-heading">
+        <p class="eyebrow">{copy.contribution}</p>
+        <h2 id="role-heading">{copy.contributionTitle}</h2>
+        <ol>{data.contribution.map((item) => <li>{item}</li>)}</ol>
+      </div>
+      <div class="case-boundaries">
+        <div>
+          <p class="eyebrow">{copy.boundaries}</p>
+          <h2>{copy.boundariesTitle}</h2>
+          <ul>{data.limitations.map((item) => <li>{item}</li>)}</ul>
+        </div>
+        <div>
+          <p class="eyebrow">{copy.next}</p>
+          <h2>{copy.nextTitle}</h2>
+          <ul>{data.nextSteps.map((item) => <li>{item}</li>)}</ul>
+        </div>
+      </div>
+    </section>
+
+    <slot name="navigation" />
+  </main>
+</BaseLayout>

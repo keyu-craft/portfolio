@@ -1,0 +1,99 @@
+---
+import "../styles/global.css";
+import "@fontsource/patrick-hand/400.css";
+import "@fontsource-variable/nunito/wght.css";
+import "@fontsource-variable/noto-sans-sc/wght.css";
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import type { Locale } from "../i18n/content";
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  image?: string;
+  projectTitle?: string;
+  locale?: Locale;
+  alternatePath?: string;
+}
+
+const siteUrl = "https://keyuliu.me";
+const {
+  title,
+  description,
+  canonicalPath = "/",
+  image = "/og-ocean.png",
+  projectTitle,
+  locale = "en",
+  alternatePath,
+} = Astro.props;
+const canonicalUrl = new URL(canonicalPath, siteUrl).toString();
+const imageUrl = new URL(image, siteUrl).toString();
+const languageTag = locale === "zh" ? "zh-CN" : "en";
+const alternateLocale = locale === "zh" ? "en" : "zh-CN";
+const alternateUrl = alternatePath ? new URL(alternatePath, siteUrl).toString() : undefined;
+---
+
+<!doctype html>
+<html lang={languageTag} data-locale={locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#eef7f7" />
+    <link rel="canonical" href={canonicalUrl} />
+    {alternateUrl && <link rel="alternate" hreflang={alternateLocale} href={alternateUrl} />}
+    <link rel="alternate" hreflang={languageTag} href={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={imageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <title>{title}</title>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main-content">{locale === "zh" ? "跳至主要内容" : "Skip to content"}</a>
+    <SiteHeader projectTitle={projectTitle} locale={locale} currentPath={canonicalPath} alternatePath={alternatePath} />
+    <slot />
+    <SiteFooter locale={locale} />
+
+    <script>
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const reveals = document.querySelectorAll<HTMLElement>(".reveal");
+
+      if (reducedMotion || !("IntersectionObserver" in window)) {
+        reveals.forEach((element) => element.classList.add("is-visible"));
+      } else {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 },
+        );
+        reveals.forEach((element) => observer.observe(element));
+      }
+
+      const precisePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      if (!reducedMotion && precisePointer) {
+        document.querySelectorAll<HTMLElement>("[data-spotlight]").forEach((card) => {
+          card.addEventListener("pointermove", (event) => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty("--x", `${event.clientX - rect.left}px`);
+            card.style.setProperty("--y", `${event.clientY - rect.top}px`);
+          });
+        });
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,436 @@
+---
+import { getCollection } from "astro:content";
+import "@fontsource-variable/nunito/wght.css";
+import "@fontsource/patrick-hand/400.css";
+import "@fontsource-variable/noto-sans-sc/wght.css";
+import { getLocalizedProject, projectPath, ui, type Locale } from "../i18n/content";
+
+interface Props { locale?: Locale; noindex?: boolean }
+const { locale = "en", noindex = false } = Astro.props;
+const copy = ui[locale];
+const siteUrl = "https://keyuliu.me";
+const canonicalPath = locale === "zh" ? "/zh/" : "/";
+const alternatePath = locale === "zh" ? "/" : "/zh/";
+const canonicalUrl = new URL(canonicalPath, siteUrl).toString();
+const alternateUrl = new URL(alternatePath, siteUrl).toString();
+const ogImage = new URL("/og-ocean.png", siteUrl).toString();
+
+const projects = (await getCollection("projects", ({ data }) => data.featured))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((project) => ({ ...project, data: getLocalizedProject(project, locale) }));
+
+const visualByProject: Record<string, { src: string; alt: string }> = {
+  easygo: { src: "/images/projects/easygo/research-trail.svg", alt: "EasyGO design trail from persona and journey mapping to accessible route comparison." },
+  "mind-garden": { src: "/images/projects/mind-garden/garden-with-entries.webp", alt: "Mind Garden interface showing flower entries in a wooden garden bed." },
+  "workflow-intelligence": { src: "/images/projects/workflow-intelligence/performance-overview.png", alt: "Anonymised workflow performance overview with synthetic labels and values." },
+  "evidence-over-instinct": { src: "/images/projects/evidence-over-instinct/evidence-ladder.svg", alt: "Evidence ladder showing ceiling effects, outliers and low statistical power." },
+};
+
+const projectMeta: Record<string, { label: string; tone: "ink" | "light"; creature: string; creatureClass: string }> = {
+  easygo: { label: "EasyGO", tone: "ink", creature: "/images/ocean/openmoji/tropical-fish.svg", creatureClass: "fish-shallow" },
+  "mind-garden": { label: "Mind Garden", tone: "light", creature: "/images/ocean/openmoji/octopus.svg", creatureClass: "octopus-mid" },
+  "workflow-intelligence": { label: "Workflow", tone: "light", creature: "/images/ocean/openmoji/shark.svg", creatureClass: "shark-mid" },
+  "evidence-over-instinct": { label: "Evidence", tone: "light", creature: "/images/ocean/openmoji/squid.svg", creatureClass: "squid-deep" },
+};
+---
+
+<!doctype html>
+<html lang={copy.lang} data-locale={locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="robots" content={noindex ? "noindex,nofollow" : "index,follow"} />
+    <meta name="description" content={copy.home.description} />
+    <meta name="theme-color" content="#89e2ee" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang={locale === "zh" ? "zh-CN" : "en"} href={canonicalUrl} />
+    <link rel="alternate" hreflang={locale === "zh" ? "en" : "zh-CN"} href={alternateUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={copy.home.title} />
+    <meta property="og:description" content={copy.home.description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={copy.home.title} />
+    <meta name="twitter:description" content={copy.home.description} />
+    <meta name="twitter:image" content={ogImage} />
+    <title>{copy.home.title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">{locale === "zh" ? "跳至主要内容" : "Skip to content"}</a>
+
+    <header class="topbar">
+      <a class="wordmark" href="#surface" aria-label={locale === "zh" ? "刘可钰，返回水面" : "Keyu Liu, back to the surface"}>KEYU LIU</a>
+      <nav class="topbar-nav" aria-label={locale === "zh" ? "主页章节" : "Homepage sections"}>
+        <a href="#work">{copy.nav.work}</a>
+        <a href="#about">{copy.nav.about}</a>
+        <a href="#contact">{copy.nav.contact}</a>
+      </nav>
+      <div class="header-actions">
+        <a class="language-switch" href={locale === "zh" ? "/" : "/zh/"} hreflang={locale === "zh" ? "en" : "zh-CN"}>{copy.switchLabel}</a>
+        <button class="motion-toggle" type="button" data-motion-toggle aria-pressed="false"><span data-motion-text>{copy.home.pause}</span></button>
+      </div>
+    </header>
+
+    <nav class="route-nav" aria-label={locale === "zh" ? "作品集章节" : "Portfolio sections"}>
+      <p class="route-readout"><span>{copy.home.nowViewing}</span><strong data-route-label>{copy.home.surface}</strong></p>
+      <div class="route-track" aria-hidden="true"><span data-route-progress></span></div>
+      <ol>
+        <li><a href="#surface" data-section-link="surface" aria-current="location"><span aria-hidden="true">○</span><strong>{copy.home.surface}</strong></a></li>
+        {projects.map((project) => {
+          const meta = projectMeta[project.id];
+          return <li><a href={`#project-${project.id}`} data-section-link={`project-${project.id}`}><span aria-hidden="true">○</span><span><strong>{meta.label}</strong><small>{project.data.capabilities[0]}</small></span></a></li>;
+        })}
+        <li><a href="#about" data-section-link="about"><span aria-hidden="true">○</span><strong>{copy.home.about}</strong></a></li>
+        <li><a href="#contact" data-section-link="contact"><span aria-hidden="true">○</span><strong>{copy.home.contact}</strong></a></li>
+      </ol>
+    </nav>
+
+    <div class="dive-guide" aria-hidden="true">
+      <span class="guide-bubble guide-bubble-one"></span>
+      <span class="guide-bubble guide-bubble-two"></span>
+      <img src="/images/ocean/diver-descend-crayon-v1-960.png" alt="" />
+    </div>
+
+    <main class="ocean-column" id="main-content">
+      <div class="sun-caustics" aria-hidden="true"><i></i><i></i><i></i></div>
+
+      <section class="surface scene tone-ink" id="surface" data-tone="ink" data-nav-label={copy.home.surface} aria-labelledby="surface-title">
+        <img class="creature coral-surface" src="/images/ocean/openmoji/coral.svg" alt="" aria-hidden="true" />
+        <img class="creature fish-surface" src="/images/ocean/openmoji/fish.svg" alt="" aria-hidden="true" />
+        <img class="creature dolphin-surface ambient-swimmer" src="/images/ocean/openmoji/dolphin.svg" alt="" aria-hidden="true" />
+        <div class="surface-copy">
+          <p class="eyebrow">{copy.home.eyebrow}</p>
+          <h1 id="surface-title">{copy.home.statement}</h1>
+          <ol class="credential-path" aria-label={locale === "zh" ? "经历" : "Background"}>
+            {copy.home.credentials.map((credential) => <li>{credential}</li>)}
+          </ol>
+          <a class="dive-link" href="#project-easygo">{copy.home.dive} <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="waterline-label" aria-hidden="true">{copy.home.surface}</p>
+      </section>
+
+      <span class="section-anchor" id="work" aria-hidden="true"></span>
+
+      {projects.map((project) => {
+        const { data } = project;
+        const visual = visualByProject[project.id];
+        const meta = projectMeta[project.id];
+        const number = String(data.order).padStart(2, "0");
+
+        return (
+          <section class:list={["project-scene", "scene", meta.tone === "ink" ? "tone-ink" : "tone-light"]} id={`project-${project.id}`} data-tone={meta.tone} data-nav-label={data.title} aria-labelledby={`project-title-${project.id}`}>
+            <img class:list={["creature", meta.creatureClass, project.id === "workflow-intelligence" && "ambient-swimmer"]} src={meta.creature} alt="" aria-hidden="true" loading="lazy" />
+            <div class="project-layout">
+              <a class="project-visual" href={projectPath(project.id, locale)} aria-label={locale === "zh" ? `查看 ${data.title} 完整案例` : `Read ${data.title} case study`}>
+                <img src={visual.src} alt={data.media.find((item) => item.src === visual.src)?.alt ?? visual.alt} loading="lazy" />
+              </a>
+
+              <article class="project-copy">
+                <p class="eyebrow">{copy.home.diveSite} {number}</p>
+                <h2 id={`project-title-${project.id}`}>{data.title}</h2>
+                <p class="project-subtitle">{data.subtitle}</p>
+                <dl class="project-facts">
+                  <div><dt>{copy.home.question}</dt><dd>{data.narrative.hidden}</dd></div>
+                  <div><dt>{copy.home.contribution}</dt><dd>{data.role}</dd></div>
+                  <div><dt>{copy.home.decision}</dt><dd>{data.narrative.decision}</dd></div>
+                </dl>
+                <a class="case-link" href={projectPath(project.id, locale)}>{copy.home.explore} <span aria-hidden="true">↗</span></a>
+              </article>
+            </div>
+          </section>
+        );
+      })}
+
+      <section class="about scene tone-light" id="about" data-tone="light" data-nav-label={copy.home.about} aria-labelledby="about-title">
+        <img class="creature jellyfish-about" src="/images/ocean/openmoji/jellyfish.svg" alt="" aria-hidden="true" loading="lazy" />
+        <img class="creature crab-deep ambient-swimmer" src="/images/ocean/openmoji/crab.svg" alt="" aria-hidden="true" loading="lazy" />
+        <div class="about-inner">
+          <p class="eyebrow">{copy.home.about}</p>
+          <h2 id="about-title">{copy.home.aboutTitle}</h2>
+          <p class="about-note">{copy.home.aboutNote}</p>
+          <ol class="about-framework" aria-label={locale === "zh" ? "关于我主题" : "Planned About Me topics"}>
+            {copy.home.aboutItems.map((item, index) => <li><span>{String(index + 1).padStart(2, "0")}</span><div><strong>{item.title}</strong><p>{item.body}</p></div></li>)}
+          </ol>
+          <p class="asset-credit">{copy.home.credit}</p>
+        </div>
+      </section>
+
+      <section class="contact scene tone-light" id="contact" data-tone="light" data-nav-label={copy.home.contact} aria-labelledby="contact-title">
+        <img class="creature jellyfish-contact" src="/images/ocean/openmoji/jellyfish.svg" alt="" aria-hidden="true" loading="lazy" />
+        <div class="contact-inner">
+          <p class="eyebrow">{copy.home.contact}</p>
+          <h2 id="contact-title">{copy.home.contactTitle}</h2>
+          <nav aria-label={locale === "zh" ? "联系方式" : "Contact links"}>
+            <a href="mailto:keyuliu24@gmail.com">{copy.home.contactMe} <span aria-hidden="true">↗</span></a>
+            <a href="https://www.linkedin.com/in/keyuliu-hci" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+          </nav>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const root = document.documentElement;
+      const routeLabel = document.querySelector<HTMLElement>("[data-route-label]");
+      const routeProgress = document.querySelector<HTMLElement>("[data-route-progress]");
+      const motionToggle = document.querySelector<HTMLButtonElement>("[data-motion-toggle]");
+      const motionText = document.querySelector<HTMLElement>("[data-motion-text]");
+      const links = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-section-link]"));
+      const scenes = Array.from(document.querySelectorAll<HTMLElement>(".scene"));
+      let frame = 0;
+      let activeId = "surface";
+
+      const setActive = (scene: HTMLElement) => {
+        activeId = scene.id;
+        root.dataset.section = scene.id;
+        root.dataset.tone = scene.dataset.tone ?? "light";
+        links.forEach((link) => {
+          if (link.dataset.sectionLink === scene.id) link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
+        });
+        if (routeLabel) routeLabel.textContent = scene.dataset.navLabel ?? "";
+      };
+
+      const updateScroll = () => {
+        frame = 0;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pageProgress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+        root.style.setProperty("--page-progress", pageProgress.toFixed(4));
+        if (routeProgress) routeProgress.style.transform = "scaleY(" + pageProgress.toFixed(4) + ")";
+
+        const probe = window.innerHeight * 0.55;
+        const atPageEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 8;
+        const visibleScene = atPageEnd ? scenes[scenes.length - 1] : scenes.find((scene) => {
+          const rect = scene.getBoundingClientRect();
+          return rect.top <= probe && rect.bottom > probe;
+        });
+        if (visibleScene && visibleScene.id !== activeId) setActive(visibleScene);
+      };
+
+      const requestUpdate = () => {
+        if (frame) return;
+        frame = window.requestAnimationFrame(updateScroll);
+      };
+
+      window.addEventListener("scroll", requestUpdate, { passive: true });
+      window.addEventListener("resize", requestUpdate, { passive: true });
+      motionToggle?.addEventListener("click", () => {
+        const isPaused = root.dataset.motion === "paused";
+        root.dataset.motion = isPaused ? "playing" : "paused";
+        motionToggle.setAttribute("aria-pressed", String(!isPaused));
+        if (motionText) motionText.textContent = isPaused ? copyPause : copyPlay;
+      });
+      const copyPause = document.documentElement.lang.startsWith("zh") ? "暂停动画" : "Pause motion";
+      const copyPlay = document.documentElement.lang.startsWith("zh") ? "播放动画" : "Play motion";
+      if (scenes[0]) setActive(scenes[0]);
+      updateScroll();
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --ink:#073149; --ink-soft:#164b61; --foam:#f8fbf4; --foam-muted:#d7eef0; --signal:#ffe17a; --coral:#ff8b78;
+    --line-dark:rgba(7,49,73,.24); --line-light:rgba(248,251,244,.32); --gutter:clamp(1.25rem,5vw,5rem);
+    --nav-clearance:clamp(5.25rem,11vw,10rem); --max:1440px; --page-progress:0;
+    --heading:"Patrick Hand",cursive; --body:"Nunito Variable","Nunito",Arial,sans-serif;
+    color:var(--ink); background:#020d26; font-family:var(--body); font-synthesis:none;
+  }
+  :root[data-locale="zh"] {
+    --heading:"Noto Sans SC Variable","Source Han Sans SC","Microsoft YaHei",sans-serif;
+    --body:"Noto Sans SC Variable","Source Han Sans SC","Microsoft YaHei",sans-serif;
+    --text-body:1rem;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; background:#020d26; }
+  body { margin:0; min-width:320px; overflow-x:hidden; color:var(--ink); background:#020d26; }
+  a { color:inherit; text-decoration:none; }
+  img { display:block; max-width:100%; }
+  h1,h2,h3,p,dd { overflow-wrap:break-word; }
+  h1,h2,h3,.eyebrow,.wordmark,.motion-toggle,.credential-path,.dive-link,.case-link,.skip-link,
+  .project-subtitle,.project-facts dt,.about-framework,.contact nav a,.route-nav,.waterline-label {
+    font-family:var(--heading); font-weight:400;
+  }
+  :focus-visible { outline:3px solid var(--signal); outline-offset:5px; }
+  @media (hover:hover) and (pointer:fine) {
+    body { cursor:url('/images/ocean/openmoji/diving-mask.svg') 16 16, auto; }
+    a,button { cursor:url('/images/ocean/openmoji/diving-mask.svg') 16 16, pointer; }
+  }
+  .skip-link { position:fixed; z-index:500; top:1rem; left:1rem; padding:.75rem 1rem; color:var(--ink); background:var(--foam); transform:translateY(-200%); }
+  .skip-link:focus { transform:translateY(0); }
+  .topbar { position:absolute; z-index:80; top:0; right:0; left:0; display:grid; grid-template-columns:1fr auto 1fr; gap:1.5rem; align-items:center; width:min(100%,var(--max)); min-height:72px; margin-inline:auto; padding:0 var(--nav-clearance) 0 var(--gutter); color:var(--ink); }
+  .topbar-nav { display:flex; gap:clamp(1rem,2.4vw,2rem); align-items:center; }
+  .topbar-nav a { display:grid; min-height:44px; place-items:center; font-family:var(--heading); font-size:.95rem; }
+  .header-actions { display:flex; gap:1.25rem; align-items:center; }
+  .wordmark { display:flex; align-items:center; min-height:44px; font-size:.875rem; font-weight:760; letter-spacing:.09em; text-transform:uppercase; }
+  .motion-toggle { position:fixed; z-index:110; top:.75rem; right:max(7.5rem,calc((100vw - var(--max))/2 + 8rem)); min-height:44px; padding:.45rem .75rem; border:1px solid rgba(248,251,244,.38); border-radius:999px; color:#031b3b; background:rgba(248,251,244,.92); font-size:1rem; box-shadow:0 6px 20px rgba(1,20,44,.12); }
+  .language-switch { display:grid; min-width:44px; min-height:44px; place-items:center; padding:.35rem .65rem; border:1px solid currentColor; border-radius:999px; font-family:var(--heading); }
+  :root[data-tone="ink"] .motion-toggle { color:var(--foam); border-color:rgba(7,49,73,.25); background:rgba(7,49,73,.92); }
+
+  .ocean-column { position:relative; z-index:1; width:min(100%,var(--max)); margin-inline:auto; overflow:hidden; background:linear-gradient(180deg,#89e2ee 0%,#54c5dc 11%,#2395ba 27%,#126d96 42%,#0b4c76 59%,#07345d 75%,#031b3b 89%,#020d26 100%); isolation:isolate; }
+  .ocean-column::before { content:""; position:absolute; z-index:-2; inset:0; pointer-events:none; background:radial-gradient(circle at 18% 5%,rgba(255,255,255,.54),transparent 15%),radial-gradient(circle at 82% 23%,rgba(99,219,237,.18),transparent 16%),linear-gradient(96deg,transparent 28%,rgba(255,255,255,.05) 44%,transparent 58%); }
+  .ocean-column::after { content:""; position:absolute; z-index:-1; inset:0; pointer-events:none; opacity:.36; background-image:radial-gradient(circle,rgba(255,255,255,.7) 0 1px,transparent 1.5px); background-size:71px 83px; mask-image:linear-gradient(to bottom,transparent 2%,#000 16%,#000 96%,transparent); }
+  .sun-caustics { position:absolute; z-index:0; top:-2rem; right:0; left:0; height:28rem; overflow:hidden; pointer-events:none; opacity:.45; }
+  .sun-caustics i { position:absolute; top:-28%; width:18vw; height:120%; background:linear-gradient(to bottom,rgba(255,255,255,.62),transparent); filter:blur(14px); transform:rotate(10deg); transform-origin:top; }
+  .sun-caustics i:nth-child(1) { left:9%; }
+  .sun-caustics i:nth-child(2) { left:44%; width:11vw; opacity:.6; }
+  .sun-caustics i:nth-child(3) { right:7%; width:15vw; opacity:.42; }
+
+  .scene { position:relative; display:flex; min-height:100svh; align-items:center; padding:clamp(6.5rem,12vh,9rem) var(--nav-clearance) clamp(4rem,9vh,7rem) var(--gutter); scroll-margin-top:0; }
+  .section-anchor { position:absolute; width:1px; height:1px; margin-top:-1px; overflow:hidden; }
+  .tone-ink { color:var(--ink); }
+  .tone-light { color:var(--foam); }
+  .eyebrow { margin:0 0 .8rem; color:inherit; font-size:1rem; letter-spacing:.08em; line-height:1.2; text-transform:uppercase; }
+  .surface { align-items:center; }
+  .surface::before { content:""; position:absolute; top:0; right:0; left:0; height:9rem; opacity:.55; background:repeating-radial-gradient(ellipse at 50% -20%,transparent 0 36px,rgba(255,255,255,.42) 38px 40px,transparent 42px 74px); transform:scaleX(1.25); }
+  .surface-copy { position:relative; z-index:5; width:min(100%,690px); margin-top:-6vh; }
+  .surface h1 { max-width:620px; margin:.6rem 0 2rem; font-size:clamp(2.8rem,4.5vw,4.25rem); letter-spacing:.005em; line-height:1; text-wrap:balance; }
+  :root[data-locale="zh"] .surface h1 { max-width:680px; font-size:clamp(2.5rem,4.2vw,4rem); line-height:1.16; }
+  :root[data-locale="zh"] .project-copy h2,
+  :root[data-locale="zh"] .about h2,
+  :root[data-locale="zh"] .contact h2 { line-height:1.14; }
+  :root[data-locale="zh"] .project-subtitle,
+  :root[data-locale="zh"] .project-facts dd,
+  :root[data-locale="zh"] .about-note,
+  :root[data-locale="zh"] .asset-credit { font-size:var(--text-body); }
+  .credential-path { display:flex; flex-wrap:wrap; gap:.7rem; margin:0 0 2rem; padding:0; list-style:none; }
+  .credential-path li { padding:.58rem .82rem; border:1px solid rgba(7,49,73,.28); border-radius:999px; background:rgba(248,251,244,.25); font-size:clamp(1rem,1.25vw,1.12rem); backdrop-filter:blur(5px); }
+  .dive-link,.case-link { display:inline-flex; gap:.7rem; align-items:center; min-height:44px; padding:.7rem 0; border-bottom:2px solid currentColor; font-weight:760; }
+  .waterline-label { position:absolute; right:var(--nav-clearance); bottom:2rem; margin:0; font-family:var(--heading); font-size:1.15rem; opacity:.58; }
+
+  .dive-guide { position:fixed; z-index:4; top:0; right:max(1rem,calc((100vw - var(--max))/2 + 1.5rem)); width:clamp(135px,12vw,190px); pointer-events:none; transform:translate3d(calc(var(--page-progress) * -1.5vw),calc(10vh + var(--page-progress) * 52vh),0) rotate(calc(-3deg - var(--page-progress) * 5deg)); transform-origin:50% 35%; filter:drop-shadow(0 12px 18px rgba(1,20,44,.22)); will-change:transform; }
+  .dive-guide img { width:100%; height:auto; }
+  .guide-bubble { position:absolute; z-index:-1; width:10px; height:10px; border:1.5px solid rgba(255,255,255,.72); border-radius:50%; }
+  .guide-bubble-one { top:18%; right:10%; }
+  .guide-bubble-two { top:7%; right:26%; width:6px; height:6px; }
+
+  .project-layout { position:relative; z-index:5; display:grid; grid-template-columns:minmax(260px,.9fr) minmax(340px,1.1fr); gap:clamp(2rem,5vw,5rem); align-items:center; width:min(100%,960px); margin-inline:auto; }
+  .project-visual { position:relative; display:flex; min-height:clamp(280px,48vh,520px); align-items:center; justify-content:center; padding:clamp(1rem,2.2vw,2rem); border:1px solid rgba(248,251,244,.3); border-radius:clamp(1rem,2vw,1.75rem); background:rgba(245,252,247,.13); box-shadow:0 28px 80px rgba(1,25,52,.18); backdrop-filter:blur(9px); }
+  .project-scene.tone-ink .project-visual { border-color:rgba(7,49,73,.22); background:rgba(248,251,244,.22); }
+  .project-visual > img { max-height:clamp(240px,42vh,460px); object-fit:contain; border-radius:.75rem; }
+  .project-copy { max-width:540px; }
+  #project-mind-garden .project-copy { padding:clamp(1rem,2.2vw,1.5rem); border:1px solid rgba(248,251,244,.2); border-radius:1rem; background:rgba(2,13,38,.68); box-shadow:0 18px 50px rgba(1,20,44,.14); backdrop-filter:blur(9px); }
+  .project-copy h2 { margin:0; font-size:clamp(2.45rem,4.4vw,4.25rem); line-height:1; }
+  .project-subtitle { max-width:34rem; margin:.45rem 0 1.55rem; font-size:clamp(1rem,1.4vw,1.18rem); line-height:1.5; }
+  .project-facts { display:grid; gap:0; margin:0 0 1.1rem; }
+  .project-facts div { display:grid; grid-template-columns:8.4rem 1fr; gap:1rem; padding:.8rem 0; border-top:1px solid var(--line-light); }
+  .tone-ink .project-facts div { border-color:var(--line-dark); }
+  .project-facts dt { font-size:1rem; letter-spacing:.04em; text-transform:uppercase; }
+  .project-facts dd { margin:0; font-size:1rem; line-height:1.45; }
+  .case-link { font-size:1rem; }
+  .creature { position:absolute; z-index:2; width:clamp(58px,8vw,116px); pointer-events:none; opacity:.72; filter:saturate(.78) drop-shadow(0 10px 14px rgba(1,25,52,.18)); }
+  .coral-surface { right:16%; bottom:3%; width:clamp(86px,11vw,150px); transform:rotate(4deg); }
+  .fish-surface { top:23%; right:27%; width:clamp(48px,6vw,82px); transform:rotate(-6deg); }
+  .dolphin-surface { top:15%; left:-12%; width:clamp(70px,9vw,126px); opacity:.58; animation:dolphin-glide 18s linear infinite; }
+  .fish-shallow { top:20%; right:17%; transform:rotate(4deg); }
+  .octopus-mid { right:18%; bottom:7%; transform:rotate(-8deg); }
+  .shark-mid { top:15%; left:-16%; width:clamp(100px,15vw,205px); opacity:.5; animation:shark-glide 24s linear infinite; }
+  .squid-deep { right:16%; bottom:7%; width:clamp(75px,10vw,135px); opacity:.62; transform:rotate(13deg); }
+  .jellyfish-about { top:13%; right:20%; opacity:.6; }
+  .jellyfish-contact { right:18%; bottom:12%; width:clamp(72px,10vw,140px); opacity:.5; }
+  .crab-deep { left:7%; bottom:6%; width:clamp(64px,8vw,108px); opacity:.55; animation:crab-crawl 13s ease-in-out infinite alternate; }
+  .ambient-swimmer { animation-play-state:paused; }
+  :root[data-section="surface"] .dolphin-surface,
+  :root[data-section="project-workflow-intelligence"] .shark-mid,
+  :root[data-section="about"] .crab-deep { animation-play-state:running; }
+  :root[data-motion="paused"] .ambient-swimmer { animation-play-state:paused !important; }
+
+  @keyframes dolphin-glide {
+    0% { opacity:.48; transform:translate3d(0,12px,0) rotate(-8deg); }
+    12%,88% { opacity:.58; }
+    48% { transform:translate3d(52vw,-16px,0) rotate(2deg); }
+    100% { opacity:0; transform:translate3d(116vw,8px,0) rotate(-3deg); }
+  }
+  @keyframes shark-glide {
+    0% { opacity:.36; transform:translate3d(0,0,0) scaleX(-1) rotate(-2deg); }
+    10%,90% { opacity:.48; }
+    100% { opacity:0; transform:translate3d(120vw,20px,0) scaleX(-1) rotate(2deg); }
+  }
+  @keyframes crab-crawl {
+    0% { transform:translate3d(0,0,0) rotate(-2deg); }
+    45% { transform:translate3d(14vw,-3px,0) rotate(2deg); }
+    100% { transform:translate3d(26vw,1px,0) rotate(-1deg); }
+  }
+
+  .about-inner,.contact-inner { position:relative; z-index:5; width:min(100%,760px); margin-inline:auto; }
+  .about h2,.contact h2 { margin:0; font-size:clamp(3rem,5.6vw,5rem); line-height:1; }
+  .about-note { margin:.65rem 0 2rem; color:var(--foam-muted); font-size:1.08rem; }
+  .about-framework { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin:0; padding:0; list-style:none; }
+  .about-framework li { min-height:190px; padding:1.2rem; border-top:1px solid var(--line-light); background:linear-gradient(to bottom,rgba(255,255,255,.06),transparent); }
+  .about-framework span { display:block; margin-bottom:2.6rem; font-size:.8125rem; letter-spacing:.1em; opacity:.9; }
+  .about-framework strong { font-size:1.55rem; }
+  .about-framework p { margin:.7rem 0 0; color:var(--foam-muted); font-family:var(--body); font-size:1rem; line-height:1.55; }
+  .asset-credit { margin:2rem 0 0; color:var(--foam-muted); font-size:.8125rem; }
+  .asset-credit a { text-decoration:underline; text-underline-offset:3px; }
+  .contact-inner { display:grid; grid-template-columns:1fr auto; gap:3rem; align-items:end; }
+  .contact nav { display:flex; gap:1rem; }
+  .contact nav a { display:flex; gap:1rem; align-items:center; justify-content:space-between; min-width:150px; min-height:52px; padding:.75rem 0; border-bottom:1px solid var(--line-light); font-weight:720; }
+
+  .route-nav { position:fixed; z-index:100; top:50%; right:max(.8rem,calc((100vw - var(--max))/2 + 1rem)); display:grid; grid-template-columns:1px auto; gap:.65rem; align-items:stretch; color:var(--foam); transform:translateY(-50%); filter:drop-shadow(0 2px 10px rgba(0,20,44,.24)); transition:color .2s ease; }
+  .route-readout { position:absolute; right:0; bottom:calc(100% + .5rem); display:grid; gap:.05rem; min-width:7rem; margin:0; padding:.35rem .5rem; border-radius:.65rem; color:#031b3b; background:var(--foam); text-align:left; }
+  .route-readout span { font-size:.8125rem; letter-spacing:.05em; text-transform:uppercase; }
+  .route-readout strong { overflow:hidden; max-width:6.5rem; font-size:.9rem; font-weight:400; text-overflow:ellipsis; white-space:nowrap; }
+  .route-track { position:relative; width:1px; min-height:292px; background:rgba(248,251,244,.36); }
+  .route-track span { position:absolute; inset:0; background:var(--signal); transform:scaleY(0); transform-origin:top; }
+  .route-nav ol { display:grid; align-content:space-between; gap:.08rem; margin:0; padding:0; list-style:none; }
+  .route-nav a { display:grid; grid-template-columns:1.2rem auto; gap:.4rem; align-items:center; min-height:44px; padding:.3rem .5rem; border-radius:.5rem; color:inherit; background:rgba(2,13,38,.5); font-size:.9rem; }
+  .route-nav a strong { font-weight:400; }
+  .route-nav a small { display:block; max-width:8.5rem; margin-top:.1rem; font-family:var(--body); font-size:.8125rem; line-height:1.15; }
+  .route-nav a[aria-current="location"] { color:#031b3b; background:var(--foam); opacity:1; }
+  :root[data-tone="ink"] .route-nav { color:var(--ink); filter:none; }
+  :root[data-tone="ink"] .route-readout { color:var(--foam); background:var(--ink); }
+  :root[data-tone="ink"] .route-track { background:rgba(7,49,73,.28); }
+  :root[data-tone="ink"] .route-nav a { background:rgba(248,251,244,.48); }
+  :root[data-tone="ink"] .route-nav a[aria-current="location"] { color:var(--foam); background:var(--ink); }
+
+  @media (max-width:980px) {
+    .project-layout { grid-template-columns:minmax(220px,.82fr) minmax(300px,1.18fr); gap:2rem; }
+    .project-facts div { grid-template-columns:7rem 1fr; gap:.75rem; }
+    .dive-guide { right:.5rem; width:145px; opacity:.72; }
+  }
+  @media (max-width:760px) {
+    :root { --nav-clearance:4.1rem; --gutter:1.15rem; }
+    .topbar { grid-template-columns:1fr auto; min-height:62px; padding-right:1rem; padding-left:var(--gutter); }
+    .header-actions { gap:.5rem; }
+    .topbar-nav { position:fixed; z-index:120; right:.75rem; bottom:.75rem; left:.75rem; display:grid; grid-template-columns:repeat(3,1fr); gap:.25rem; padding:.35rem; border:1px solid rgba(248,251,244,.32); border-radius:999px; color:var(--foam); background:rgba(2,13,38,.88); box-shadow:0 10px 32px rgba(1,20,44,.28); backdrop-filter:blur(12px); }
+    .topbar-nav a { min-height:44px; border-radius:999px; font-size:.9rem; }
+    .motion-toggle { top:4.1rem; right:1rem; font-size:.9rem; }
+    .scene { min-height:100svh; height:auto; padding-top:6rem; padding-bottom:4rem; }
+    .surface-copy { margin-top:0; }
+    .surface h1 { max-width:30rem; font-size:clamp(2.55rem,9.5vw,3.6rem); line-height:1.02; }
+    .credential-path { display:grid; gap:.45rem; justify-items:start; }
+    .project-layout { grid-template-columns:1fr; gap:1.3rem; }
+    .project-visual { width:min(100%,440px); min-height:240px; max-height:34vh; justify-self:center; padding:1rem; }
+    .project-visual > img { max-height:29vh; }
+    .project-copy { max-width:none; }
+    .project-copy h2 { font-size:clamp(2.3rem,11vw,3.3rem); }
+    .project-subtitle { margin-bottom:.8rem; }
+    .project-facts div { grid-template-columns:6.8rem 1fr; padding:.55rem 0; }
+    .project-facts dd { line-height:1.35; }
+    .dive-guide { right:2.8rem; width:105px; opacity:.58; }
+    .route-nav { top:8rem; right:.35rem; grid-template-columns:auto 1px; gap:.35rem; transform:none; }
+    .route-nav ol { display:none; }
+    .route-track { min-height:180px; }
+    .route-readout { position:static; align-self:start; min-width:4.8rem; padding:.38rem .5rem; }
+    .route-readout strong { max-width:6.2rem; font-size:.82rem; }
+    .about-framework { grid-template-columns:1fr; gap:0; }
+    .about-framework li { min-height:auto; display:grid; grid-template-columns:2rem 1fr; align-items:start; gap:1rem; padding:1rem 0; }
+    .about-framework span { margin:0; }
+    .contact-inner { grid-template-columns:1fr; align-items:start; }
+    .contact nav { display:grid; width:min(100%,340px); }
+    .contact { padding-bottom:7rem; }
+    .coral-surface { right:18%; opacity:.4; }
+    .fish-surface,.fish-shallow,.octopus-mid,.squid-deep,.jellyfish-about { right:13%; opacity:.35; }
+    .shark-mid { opacity:.3; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    html { scroll-behavior:auto; }
+    *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+    .dive-guide { position:absolute; top:13rem; transform:rotate(-4deg); will-change:auto; }
+    .ambient-swimmer { animation:none !important; }
+    .dolphin-surface { left:68%; opacity:.42; transform:rotate(-5deg); }
+    .shark-mid { left:22%; opacity:.32; transform:scaleX(-1) rotate(-2deg); }
+    .crab-deep { left:9%; opacity:.42; transform:none; }
+    .motion-toggle { display:none; }
+  }
+</style>

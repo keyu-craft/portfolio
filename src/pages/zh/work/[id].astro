@@ -1,0 +1,48 @@
+---
+import { getCollection, type CollectionEntry } from "astro:content";
+import type { GetStaticPaths } from "astro";
+import ProjectLayout from "../../../layouts/ProjectLayout.astro";
+import ProjectNavigation from "../../../components/projects/ProjectNavigation.astro";
+import ProjectSection from "../../../components/projects/ProjectSection.astro";
+import { getLocalizedProject, ui } from "../../../i18n/content";
+
+type Project = CollectionEntry<"projects">;
+type ProjectLink = Pick<Project, "id"> & { title: string; eyebrow: string };
+
+interface Props {
+  project: Project;
+  previous?: ProjectLink;
+  next?: ProjectLink;
+}
+
+export const getStaticPaths = (async () => {
+  const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+  const toLink = (entry: Project | undefined): ProjectLink | undefined => {
+    if (!entry) return undefined;
+    const data = getLocalizedProject(entry, "zh");
+    return { id: entry.id, title: data.title, eyebrow: data.eyebrow };
+  };
+
+  return projects.map((project, index) => ({
+    params: { id: project.id },
+    props: {
+      project,
+      previous: toLink(projects[index - 1]),
+      next: toLink(projects[index + 1]),
+    },
+  }));
+}) satisfies GetStaticPaths;
+
+const { project, previous, next } = Astro.props;
+const data = getLocalizedProject(project, "zh");
+const labels = ui.zh.case;
+---
+
+<ProjectLayout project={project} data={data} locale="zh">
+  {
+    data.sections.map((section, index) => (
+      <ProjectSection section={section} media={data.media} index={index} />
+    ))
+  }
+  <ProjectNavigation slot="navigation" previous={previous} next={next} locale="zh" labels={labels} />
+</ProjectLayout>

@@ -1,0 +1,33 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+type Evidence = CollectionEntry<"projects">["data"]["evidence"];
+
+interface Props {
+  items: Evidence;
+  eyebrow: string;
+  title: string;
+}
+
+const { items, eyebrow, title } = Astro.props;
+---
+
+{
+  items.length > 0 && (
+    <section class="case-evidence reveal" aria-labelledby="evidence-heading">
+      <div class="case-section-label">
+        <p class="eyebrow">{eyebrow}</p>
+        <h2 id="evidence-heading">{title}</h2>
+      </div>
+      <div class="evidence-grid">
+        {items.slice(0, 3).map((item) => (
+          <article class="evidence-card">
+            <p>{item.label}</p>
+            <strong>{item.value}</strong>
+            <span>{item.interpretation}</span>
+          </article>
+        ))}
+      </div>
+    </section>
+  )
+}

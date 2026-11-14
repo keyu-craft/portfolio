@@ -1,0 +1,71 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+}
+
+const { project } = Astro.props;
+const { data } = project;
+const number = String(data.order).padStart(2, "0");
+---
+
+<a
+  class={`project-card project-${data.accent} reveal`}
+  href={`/work/${project.id}/`}
+  aria-label={`Read case study: ${data.title}`}
+>
+  <div class="project-summary">
+    <div class="project-identity">
+      <div class="project-topline">
+        <span>{number}</span>
+        <span>{data.context}</span>
+        <span>{data.period}</span>
+      </div>
+      <h3>{data.title}</h3>
+      <p class="project-subtitle">{data.subtitle}</p>
+      <ul class="project-capabilities" aria-label="Project capabilities">
+        {data.capabilities.map((capability) => <li>{capability}</li>)}
+      </ul>
+    </div>
+
+    <dl class="project-facts">
+      <div>
+        <dt>Problem</dt>
+        <dd>{data.narrative.hidden}</dd>
+      </div>
+      <div>
+        <dt>My role</dt>
+        <dd>{data.role}</dd>
+      </div>
+      <div class="project-decision">
+        <dt>Key decision</dt>
+        <dd>{data.narrative.decision}</dd>
+      </div>
+    </dl>
+  </div>
+
+  <div class="project-footer">
+    <span>Explore the full case study</span>
+    <span class="project-arrow" aria-hidden="true">↗</span>
+  </div>
+</a>
+
+<style>
+  .project-arrow {
+    display: grid;
+    width: 2.5rem;
+    height: 2.5rem;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    font-size: 1rem;
+    transition: transform 220ms ease;
+  }
+
+  .project-card:hover .project-arrow,
+  .project-card:focus-visible .project-arrow {
+    transform: translate(0.2rem, -0.2rem);
+  }
+</style>

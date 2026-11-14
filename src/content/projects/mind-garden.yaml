@@ -1,0 +1,124 @@
+order: 2
+featured: true
+status: draft
+accent: green
+title: Mind Garden
+subtitle: A gentler way to capture and revisit reflection
+eyebrow: UX Research · Interaction Design
+summary: A mobile journal that turns text, voice and photo entries into a navigable garden while keeping interpretation and emotional control with the user.
+capabilities:
+  - Research synthesis
+  - Task modelling
+  - Usability evaluation
+period: February–June 2026
+context: Master's HCI course project at UPM
+team: Three-person graduate team
+role: Core team member focused on research synthesis, task modelling and evaluation analysis
+contribution:
+  - Synthesised nine contextual sessions into three behavioural personas and two task models.
+  - Contributed to competing concepts and the functional high-fidelity prototype.
+  - Designed and analysed two usability studies using task measures, SUS, UEQ and qualitative evidence.
+methods:
+  - Semi-structured interviews
+  - Retrospective contextual walkthroughs
+  - Personas and task analysis
+  - Comparative usability testing
+  - Think-aloud
+  - SUS and UEQ
+tools:
+  - Figma
+  - React and TypeScript
+  - Dexie and IndexedDB
+  - Vite PWA
+challenge: Reflection is private and emotionally sensitive; people need low-friction capture but may stop because of disrupted routines, privacy concerns or discomfort revisiting raw negative thoughts.
+approach: The team studied real reflection habits, compared a mobile garden with a tablet archive, selected the better-fitting mental model and evaluated a functional mobile PWA in a second study.
+outcome: A runnable offline-first prototype with strong short-task usability evidence, plus a prioritised backlog for privacy, save feedback, retrieval and technical reliability.
+narrative:
+  hidden: Fragmented emotional notes, interrupted habits and the burden of revisiting raw negative entries.
+  madeVisible: Each entry becomes a plant connected to its original text, voice or photo and organised by date.
+  decision: Keep the garden metaphor, but avoid automated interpretation claims and strengthen privacy, retrieval and save feedback.
+evidence:
+  - id: contextual-research
+    label: Contextual research
+    value: 9 sessions
+    interpretation: Privacy, habit fragility and emotional review mattered more than blank-page anxiety.
+  - id: lofi-study
+    label: Comparative LoFi study
+    value: 7 participants · 100% task completion
+    interpretation: The mobile garden better matched expectations for immediate capture and lightweight feedback.
+  - id: hifi-study
+    label: HiFi usability study
+    value: 8 participants · SUS 90.94
+    interpretation: Both tasks were completed, while privacy language, save feedback and reliability still needed work.
+sections:
+  - id: research
+    eyebrow: Research decision
+    title: Study private behaviour without intruding on it
+    summary: Retrospective walkthroughs captured context while respecting participants' emotional and privacy boundaries.
+    paragraphs:
+      - Instead of observing people while they wrote sensitive entries, the team asked them to reconstruct recent reflection moments. Across nine sessions, the recurring tension was not a lack of prompts but the combination of privacy, fragile routines and the emotional cost of reopening unprocessed notes; those findings shaped the capture and review model.
+    evidence:
+      - contextual-research
+    media:
+      - research-to-design
+  - id: concepts
+    eyebrow: Competing models
+    title: Immediate release or structured archive?
+    summary: Two prototypes tested different assumptions instead of only comparing visual treatments.
+    paragraphs:
+      - The mobile garden prioritised immediate capture and lightweight emotional feedback, while the tablet archive prioritised structured multimedia review. Seven participants completed both concepts' tasks; the garden better matched the need to record in the moment, so the team carried that mental model forward rather than merging two incompatible experiences.
+    evidence:
+      - lofi-study
+    media:
+      - lofi-comparison
+  - id: validation
+    eyebrow: Functional prototype
+    title: Validate the metaphor without overstating the outcome
+    summary: The second study supported usability and appeal, not mental-health impact or automated emotion understanding.
+    paragraphs:
+      - A functional offline-first PWA let eight participants test the actual save and retrieval flow. The SUS score and task completion supported short-task usability, while privacy language, save confirmation and reliability remained concrete design risks; the findings did not justify claims about long-term wellbeing or AI interpretation.
+    evidence:
+      - hifi-study
+    media:
+      - garden
+      - validation
+media:
+  - id: garden
+    type: image
+    src: /images/projects/mind-garden/garden-with-entries.webp
+    alt: Mind Garden interface showing three flower entries growing in a wooden garden bed.
+    role: hero
+  - id: research-to-design
+    type: diagram
+    src: /images/projects/mind-garden/research-to-design.svg
+    alt: Research findings mapped to design responses for capture, privacy and later review.
+    role: process
+  - id: lofi-comparison
+    type: diagram
+    src: /images/projects/mind-garden/lofi-comparison.svg
+    alt: Comparison of the mobile garden and tablet multimedia archive concepts.
+    role: evidence
+  - id: validation
+    type: diagram
+    src: /images/projects/mind-garden/validation.svg
+    alt: Summary of the high-fidelity usability results and remaining issues.
+    role: evidence
+limitations:
+  - The studies were short and did not measure long-term habit formation or wellbeing.
+  - AI emotion analysis is scaffolded but inactive; plants are currently assigned randomly.
+  - Seeded emotion labels are interface fixtures, not automated inference results.
+nextSteps:
+  - Run a two-to-four-week diary study with intended users.
+  - Strengthen privacy communication, save confirmation and content retrieval.
+  - Evaluate any future AI interpretation separately for error, overreach and user control.
+links:
+  demo: https://mindgardenjournal.up.railway.app
+publication:
+  visibility: public
+  permission: pending
+  notes:
+    - Confirm team attribution and shared-asset permission.
+    - Confirm whether the Railway demo should remain public.
+seo:
+  title: Mind Garden — Reflection and Journaling UX Case Study
+  description: A research-led mobile journaling concept that turns entries into a garden people can revisit.

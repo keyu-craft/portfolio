@@ -1,0 +1,32 @@
+---
+import type { ProjectData } from "../../i18n/content";
+
+interface Props {
+  data: ProjectData;
+}
+
+const { data } = Astro.props;
+const hero = data.media.find(({ role, status }) => role === "hero" && status === "ready");
+---
+
+<header class="case-hero">
+  <div class="case-hero-meta">
+    <p class="eyebrow">{data.eyebrow}</p>
+    <p>{String(data.order).padStart(2, "0")} / {data.period}</p>
+  </div>
+  <div class="case-hero-grid">
+    <div>
+      <h1>{data.title}</h1>
+      <p class="case-hero-subtitle">{data.subtitle}</p>
+    </div>
+    <p class="case-hero-summary">{data.summary}</p>
+  </div>
+  {
+    hero && (
+      <figure class="case-hero-media">
+        <img src={hero.src} alt={hero.alt} />
+        {hero.caption && <figcaption>{hero.caption}</figcaption>}
+      </figure>
+    )
+  }
+</header>
