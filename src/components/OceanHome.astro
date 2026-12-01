@@ -53,6 +53,7 @@ const projectMeta: Record<
     tone: "ink",
     creature: "tropical-fish",
     creatureClass: "fish-shallow",
+    swimmer: true,
   },
   "incentive-sensitivity": {
     label: "Sensitivity",
@@ -67,6 +68,7 @@ const projectMeta: Record<
     tone: "light",
     creature: "octopus",
     creatureClass: "octopus-mid",
+    swimmer: true,
   },
   "evidence-over-instinct": {
     label: "ShopLab",
@@ -176,6 +178,9 @@ const projectMeta: Record<
         return (
           <section class:list={["project-scene", "scene", meta.tone === "ink" ? "tone-ink" : "tone-light"]} id={`project-${project.id}`} data-tone={meta.tone} data-nav-label={data.title} aria-labelledby={`project-title-${project.id}`}>
             <OceanCreature kind={meta.creature} class:list={[meta.creatureClass, meta.swimmer && "ambient-swimmer"]} />
+            {project.id === "workflow-intelligence" && (
+              <OceanCreature kind="turtle" class="turtle-shallow ambient-swimmer" />
+            )}
             <div class="project-layout">
               <a class="project-visual" data-bubble-variant={data.order} href={projectPath(project.id, locale)} aria-label={locale === "zh" ? `查看 ${data.title} 完整案例` : `Read ${data.title} case study`}>
                 <span class="bubble-dot bubble-dot-a" aria-hidden="true"></span>
@@ -777,9 +782,10 @@ const projectMeta: Record<
   .coral-surface { right:15%; bottom:2%; width:clamp(108px,13vw,176px); opacity:.86; }
   .fish-surface { top:22%; right:27%; width:clamp(64px,7.5vw,106px); opacity:.86; }
   .dolphin-surface { top:13%; left:-14%; width:clamp(112px,13vw,186px); opacity:.74; animation:dolphin-glide 19s linear infinite; }
-  .fish-shallow { top:16%; right:16%; width:clamp(84px,10vw,138px); opacity:.84; }
+  .fish-shallow { top:16%; right:16%; width:clamp(84px,10vw,138px); opacity:.84; animation:fish-wander 21s ease-in-out infinite; }
+  .turtle-shallow { left:-14%; bottom:10%; width:clamp(118px,13.5vw,196px); opacity:.82; animation:turtle-diagonal 28s ease-in-out infinite; }
   .manta-mid { top:13%; right:-18%; width:clamp(130px,16vw,230px); opacity:.68; animation:manta-cruise 22s linear infinite; }
-  .octopus-mid { right:16%; bottom:5%; width:clamp(94px,11vw,152px); opacity:.78; }
+  .octopus-mid { right:16%; bottom:5%; width:clamp(94px,11vw,152px); opacity:.78; animation:octopus-drift 23s ease-in-out infinite; }
   .shark-mid { top:14%; left:-18%; width:clamp(140px,17vw,248px); opacity:.62; animation:shark-glide 24s linear infinite; }
   .squid-deep { right:15%; bottom:6%; width:clamp(86px,10.5vw,144px); opacity:.74; }
   .jellyfish-about { top:12%; right:18%; width:clamp(88px,10.5vw,146px); opacity:.72; }
@@ -788,12 +794,41 @@ const projectMeta: Record<
 
   .ambient-swimmer { animation-play-state:paused; }
   :root[data-section="surface"] .dolphin-surface,
+  :root[data-section="project-workflow-intelligence"] .fish-shallow,
+  :root[data-section="project-workflow-intelligence"] .turtle-shallow,
   :root[data-section="project-incentive-sensitivity"] .manta-mid,
+  :root[data-section="project-mind-garden"] .octopus-mid,
   :root[data-section="project-evidence-over-instinct"] .shark-mid,
   :root[data-section="about"] .crab-deep { animation-play-state:running; }
   :root[data-motion="paused"] .ambient-swimmer,
   :root[data-motion="paused"] .dive-guide img,
   :root[data-motion="paused"] .guide-bubble { animation-play-state:paused !important; }
+
+  @keyframes fish-wander {
+    0% { transform:translate3d(0,0,0) rotate(-3deg); }
+    22% { transform:translate3d(-9vw,-9vh,0) rotate(-10deg); }
+    46% { transform:translate3d(-15vw,4vh,0) rotate(9deg); }
+    72% { transform:translate3d(-5vw,8vh,0) rotate(3deg); }
+    88% { transform:translate3d(2vw,-4vh,0) rotate(-6deg); }
+    100% { transform:translate3d(0,0,0) rotate(-3deg); }
+  }
+  @keyframes turtle-diagonal {
+    0% { opacity:0; transform:translate3d(0,6vh,0) rotate(-14deg); }
+    8% { opacity:.84; }
+    28% { transform:translate3d(34vw,-18vh,0) rotate(-16deg); }
+    52% { transform:translate3d(66vw,-8vh,0) rotate(8deg); }
+    78% { transform:translate3d(96vw,-34vh,0) rotate(-15deg); }
+    90% { opacity:.82; }
+    100% { opacity:0; transform:translate3d(122vw,-46vh,0) rotate(-12deg); }
+  }
+  @keyframes octopus-drift {
+    0% { transform:translate3d(0,0,0) rotate(-2deg); }
+    24% { transform:translate3d(-9vw,-18vh,0) rotate(-11deg); }
+    48% { transform:translate3d(-17vw,-7vh,0) rotate(5deg); }
+    72% { transform:translate3d(-6vw,-24vh,0) rotate(9deg); }
+    88% { transform:translate3d(2vw,-9vh,0) rotate(3deg); }
+    100% { transform:translate3d(0,0,0) rotate(-2deg); }
+  }
 
   @keyframes dolphin-glide {
     0% { opacity:0; transform:translate3d(0,16px,0) rotate(-6deg); }
@@ -886,7 +921,7 @@ const projectMeta: Record<
     .contact { padding-bottom:7rem; }
     .coral-surface { right:18%; opacity:.45; }
     .fish-surface,.fish-shallow,.octopus-mid,.squid-deep,.jellyfish-about { right:13%; opacity:.42; }
-    .shark-mid,.manta-mid { opacity:.35; }
+    .shark-mid,.manta-mid,.turtle-shallow { opacity:.35; }
   }
   @media (prefers-reduced-motion:reduce) {
     html { scroll-behavior:auto; }
@@ -896,6 +931,7 @@ const projectMeta: Record<
     .dive-guide img, .guide-bubble { animation:none !important; }
     .ambient-swimmer { animation:none !important; }
     .dolphin-surface { left:68%; opacity:.48; transform:rotate(-5deg); }
+    .turtle-shallow { left:12%; bottom:12%; opacity:.52; transform:rotate(-10deg); }
     .manta-mid { right:18%; opacity:.42; transform:scaleX(-1) rotate(-3deg); }
     .shark-mid { left:20%; opacity:.38; transform:rotate(-2deg); }
     .crab-deep { left:9%; opacity:.48; transform:none; }

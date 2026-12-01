@@ -4,6 +4,7 @@ export type CreatureKind =
   | "fish"
   | "dolphin"
   | "tropical-fish"
+  | "turtle"
   | "manta"
   | "octopus"
   | "shark"
@@ -87,6 +88,41 @@ const { kind, class: className = "" } = Astro.props;
         </g>
         <circle cx="42" cy="54" r="5" fill="#073149"/>
         <circle cx="40.5" cy="52.5" r="1.7" fill="#f8fbf4"/>
+      </g>
+    </svg>
+  )}
+
+  {kind === "turtle" && (
+    <svg viewBox="0 0 220 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="c-turtle-glide">
+        <!-- Rear flipper -->
+        <g class="c-turtle-flipper-back">
+          <path d="M58 84C36 90 22 98 16 108C28 110 44 104 64 94Z" fill="#77c695" stroke="#073149" stroke-width="2.8" stroke-linejoin="round"/>
+        </g>
+        <!-- Far front flipper -->
+        <g class="c-turtle-flipper-far">
+          <path d="M134 62C150 40 166 26 178 26C174 42 162 56 146 68Z" fill="#5da97b" stroke="#073149" stroke-width="2.6" stroke-linejoin="round"/>
+        </g>
+        <!-- Underbelly / plastron -->
+        <path d="M54 84C78 96 122 96 150 82C132 76 76 76 54 84Z" fill="#f4e7c5" stroke="#073149" stroke-width="2.8" stroke-linejoin="round"/>
+        <!-- Head & neck -->
+        <path d="M148 72C162 66 178 60 194 64C204 66 208 75 202 82C194 90 176 90 156 84Z" fill="#81cfa0" stroke="#073149" stroke-width="2.8" stroke-linejoin="round"/>
+        <circle cx="187" cy="72" r="4" fill="#073149"/>
+        <circle cx="188.3" cy="70.8" r="1.4" fill="#f8fbf4"/>
+        <path d="M190 81C194 82 198 81 200 79" stroke="#073149" stroke-width="2.2" stroke-linecap="round"/>
+        <!-- Domed patterned carapace (shell) -->
+        <path d="M46 80C50 44 82 28 116 32C142 35 160 52 160 76C136 86 72 88 46 80Z" fill="#4aa678" stroke="#073149" stroke-width="3" stroke-linejoin="round"/>
+        <!-- Shell rim highlight -->
+        <path d="M49 78C76 84 132 82 157 74" stroke="#f4e7c5" stroke-width="4" stroke-linecap="round" stroke-opacity="0.72"/>
+        <!-- Geometric scute pattern -->
+        <path d="M86 38L108 36L122 52L112 68L86 68L76 52Z" fill="#3a8a62" fill-opacity="0.55" stroke="#073149" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M122 52L144 48M112 68L136 74M86 68L68 74M76 52L56 58" stroke="#073149" stroke-width="2" stroke-opacity="0.55" stroke-linecap="round"/>
+        <!-- Near front flipper -->
+        <g class="c-turtle-flipper-front">
+          <path d="M132 82C144 102 154 118 164 126C146 126 126 112 114 88Z" fill="#81cfa0" stroke="#073149" stroke-width="2.8" stroke-linejoin="round"/>
+        </g>
+        <!-- Tiny rising bubble -->
+        <circle class="c-bubble c-b1" cx="204" cy="52" r="3.4" stroke="#f8fbf4" stroke-width="1.8" fill="#f8fbf4" fill-opacity="0.35"/>
       </g>
     </svg>
   )}
@@ -278,6 +314,10 @@ const { kind, class: className = "" } = Astro.props;
   .c-dolphin-tail { transform-origin: 95% 55%; animation: dolphin-fluke 1.1s ease-in-out infinite alternate; }
 
   .c-manta-glide { transform-origin: 50% 50%; animation: gentle-bob 4.4s ease-in-out infinite alternate; }
+  .c-turtle-glide { transform-origin: 50% 50%; animation: gentle-bob 4.6s ease-in-out infinite alternate; }
+  .c-turtle-flipper-front { transform-origin: 60% 10%; animation: turtle-paddle-front 2.4s ease-in-out infinite alternate; }
+  .c-turtle-flipper-far { transform-origin: 15% 85%; animation: turtle-paddle-far 2.4s ease-in-out -0.6s infinite alternate; }
+  .c-turtle-flipper-back { transform-origin: 85% 20%; animation: turtle-paddle-back 2.8s ease-in-out infinite alternate; }
   .c-manta-wing-top { transform-origin: 65% 100%; animation: manta-flap-top 2.6s ease-in-out infinite alternate; }
   .c-manta-wing-bottom { transform-origin: 65% 0%; animation: manta-flap-bottom 2.6s ease-in-out infinite alternate; }
   .c-manta-tail { transform-origin: 100% 30%; animation: tail-wag 2.2s ease-in-out infinite alternate; }
@@ -341,6 +381,18 @@ const { kind, class: className = "" } = Astro.props;
   @keyframes manta-flap-bottom {
     from { transform: scaleY(0.84) rotate(5deg); }
     to { transform: scaleY(1.06) rotate(-4deg); }
+  }
+  @keyframes turtle-paddle-front {
+    from { transform: rotate(-18deg) scaleY(0.92); }
+    to { transform: rotate(16deg) scaleY(1.04); }
+  }
+  @keyframes turtle-paddle-far {
+    from { transform: rotate(-12deg); }
+    to { transform: rotate(14deg); }
+  }
+  @keyframes turtle-paddle-back {
+    from { transform: rotate(-10deg); }
+    to { transform: rotate(10deg); }
   }
   @keyframes octo-breathe {
     from { transform: translateY(-5px) scale(0.98, 1.02); }
