@@ -85,7 +85,7 @@ const projectMeta: Record<
 ---
 
 <!doctype html>
-<html lang={copy.lang} data-locale={locale}>
+<html lang={copy.lang} data-locale={locale} data-tone="ink">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
@@ -163,7 +163,6 @@ const projectMeta: Record<
           </ol>
           <a class="dive-link" href="#work">{copy.home.dive} <span aria-hidden="true">↓</span></a>
         </div>
-        <p class="waterline-label" aria-hidden="true">{copy.home.surface}</p>
       </section>
 
       <span class="section-anchor" id="work" aria-hidden="true"></span>
@@ -510,7 +509,7 @@ const projectMeta: Record<
   img { display:block; max-width:100%; }
   h1,h2,h3,p,dd { overflow-wrap:break-word; }
   h1,h2,h3,.eyebrow,.wordmark,.motion-toggle,.credential-path,.dive-link,.case-link,.skip-link,
-  .project-subtitle,.project-facts dt,.about-framework,.contact nav a,.route-nav,.waterline-label {
+  .project-subtitle,.project-facts dt,.about-framework,.contact nav a,.route-nav {
     font-family:var(--heading); font-weight:400;
   }
   :focus-visible { outline:3px solid var(--signal); outline-offset:5px; }
@@ -553,7 +552,7 @@ const projectMeta: Record<
   .eyebrow { margin:0 0 .85rem; color:inherit; font-size:var(--type-label); letter-spacing:.07em; line-height:1.25; text-transform:uppercase; }
   .surface { align-items:center; }
   .surface::before { content:""; position:absolute; top:0; right:0; left:0; height:9rem; opacity:.55; background:repeating-radial-gradient(ellipse at 50% -20%,transparent 0 36px,rgba(255,255,255,.42) 38px 40px,transparent 42px 74px); transform:scaleX(1.25); }
-  .surface-copy { position:relative; z-index:5; width:min(100%,690px); margin-top:-5vh; margin-left:max(0px,calc((100% - 1040px) / 2)); }
+  .surface-copy { position:relative; z-index:5; width:min(100%,1040px); margin-top:-5vh; margin-inline:auto; }
   .surface h1 { max-width:620px; margin:.6rem 0 1.15rem; font-size:var(--type-display); letter-spacing:.005em; line-height:1.04; text-wrap:balance; }
   .surface-lead { max-width:600px; margin:0 0 1.65rem; color:var(--ink-soft); font-size:var(--type-body); line-height:1.65; }
   :root[data-locale="zh"] .surface h1 { max-width:680px; line-height:1.18; }
@@ -561,10 +560,10 @@ const projectMeta: Record<
   :root[data-locale="zh"] .project-copy h2,
   :root[data-locale="zh"] .about h2,
   :root[data-locale="zh"] .contact h2 { line-height:1.16; }
-  .credential-path { display:flex; flex-wrap:wrap; gap:.7rem; margin:0 0 1.8rem; padding:0; list-style:none; }
-  .credential-path li { padding:.5rem .9rem; border:1px solid rgba(7,49,73,.28); border-radius:999px; background:rgba(248,251,244,.34); font-size:var(--type-label); line-height:1.3; backdrop-filter:blur(5px); }
+  .credential-path { display:flex; flex-wrap:nowrap; gap:.65rem; align-items:center; margin:0 0 1.8rem; padding:0; list-style:none; }
+  .credential-path li { padding:.46rem .82rem; border:1px solid rgba(7,49,73,.28); border-radius:999px; background:rgba(248,251,244,.38); font-size:clamp(.95rem,1.05vw,1.08rem); line-height:1.3; white-space:nowrap; backdrop-filter:blur(5px); }
+  :root[data-locale="zh"] .credential-path li { font-size:clamp(.86rem,.95vw,.96rem); }
   .dive-link,.case-link { display:inline-flex; gap:.7rem; align-items:center; min-height:44px; padding:.65rem 0; border-bottom:2px solid currentColor; font-size:var(--type-subhead); font-weight:760; line-height:1.25; }
-  .waterline-label { position:absolute; right:var(--nav-clearance); bottom:2rem; margin:0; font-family:var(--heading); font-size:var(--type-label); opacity:.62; }
 
   .dive-guide { position:fixed; z-index:4; top:0; right:clamp(6.8rem,10vw,9.5rem); width:clamp(124px,11vw,168px); pointer-events:none; transform:translate3d(calc(var(--page-progress) * -1.2vw),calc(10vh + var(--page-progress) * 52vh),0) rotate(calc(-3deg - var(--page-progress) * 5deg)); transform-origin:50% 35%; filter:drop-shadow(0 12px 18px rgba(1,20,44,.2)); will-change:transform; }
 
@@ -846,6 +845,9 @@ const projectMeta: Record<
   :root[data-tone="ink"] .route-nav a { background:rgba(248,251,244,.38); }
   :root[data-tone="ink"] .route-nav a[aria-current="location"] { color:var(--foam); background:var(--ink); }
 
+  @media (max-width:1120px) {
+    .credential-path { flex-wrap:wrap; }
+  }
   @media (max-width:980px) {
     .project-layout { grid-template-columns:minmax(220px,.82fr) minmax(300px,1.18fr); gap:2rem; }
     .project-facts div { grid-template-columns:7rem 1fr; gap:.75rem; }
