@@ -1,0 +1,158 @@
+---
+---
+
+<div class="dive-guide" aria-hidden="true">
+  <svg class="diver-svg" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Rising bubbles from regulator -->
+    <circle class="diver-b diver-b1" cx="62" cy="116" r="5" fill="#f8fbf4" fill-opacity="0.45" stroke="#f8fbf4" stroke-width="1.8"/>
+    <circle class="diver-b diver-b2" cx="48" cy="96" r="3.5" fill="#f8fbf4" fill-opacity="0.4" stroke="#f8fbf4" stroke-width="1.6"/>
+    <circle class="diver-b diver-b3" cx="56" cy="76" r="6" fill="#f8fbf4" fill-opacity="0.35" stroke="#f8fbf4" stroke-width="1.8"/>
+
+    <g class="diver-float">
+      <!-- Back leg + kicking flipper -->
+      <g class="diver-leg-back">
+        <path d="M138 96L164 76" stroke="#0b3b58" stroke-width="13" stroke-linecap="round"/>
+        <path d="M162 76C174 62 192 50 202 56C208 60 198 76 184 82C174 86 166 84 162 76Z" fill="#ff8b78" stroke="#073149" stroke-width="2.6" stroke-linejoin="round"/>
+      </g>
+
+      <!-- Scuba air tank -->
+      <g transform="rotate(-30 124 88)">
+        <rect x="104" y="64" width="44" height="22" rx="11" fill="#ffe17a" stroke="#073149" stroke-width="2.8"/>
+        <rect x="115" y="64" width="8" height="22" fill="#073149" fill-opacity="0.25"/>
+        <rect x="96" y="71" width="9" height="8" rx="3" fill="#b7dce6" stroke="#073149" stroke-width="2.4"/>
+      </g>
+      <!-- Air hose -->
+      <path d="M98 88C84 86 72 98 70 118" stroke="#073149" stroke-width="3.2" stroke-linecap="round"/>
+
+      <!-- Back arm -->
+      <g class="diver-arm-back">
+        <path d="M104 128L82 146" stroke="#0c4465" stroke-width="11" stroke-linecap="round"/>
+        <circle cx="80" cy="148" r="5.5" fill="#ffd4b8" stroke="#073149" stroke-width="2.2"/>
+      </g>
+
+      <!-- Torso (cartoon wetsuit) -->
+      <path d="M92 122C102 104 126 94 146 98C152 108 144 124 126 132C112 138 98 134 92 122Z" fill="#125c82" stroke="#073149" stroke-width="2.8" stroke-linejoin="round"/>
+      <!-- Wetsuit stripe -->
+      <path d="M110 108C118 114 124 120 128 130" stroke="#54d1df" stroke-width="5" stroke-linecap="round"/>
+
+      <!-- Front leg + kicking flipper -->
+      <g class="diver-leg-front">
+        <path d="M142 106L172 98" stroke="#125c82" stroke-width="13.5" stroke-linecap="round"/>
+        <path d="M170 98C186 90 206 86 212 96C216 104 202 114 186 112C176 110 170 106 170 98Z" fill="#ffe17a" stroke="#073149" stroke-width="2.6" stroke-linejoin="round"/>
+      </g>
+
+      <!-- Front arm -->
+      <g class="diver-arm-front">
+        <path d="M108 116L96 144" stroke="#186d96" stroke-width="11" stroke-linecap="round"/>
+        <circle cx="95" cy="146" r="5.8" fill="#ffd4b8" stroke="#073149" stroke-width="2.2"/>
+      </g>
+
+      <!-- Cartoon Head -->
+      <g class="diver-head">
+        <!-- Hair / hood back -->
+        <circle cx="84" cy="126" r="22" fill="#073149"/>
+        <!-- Face -->
+        <circle cx="80" cy="129" r="18" fill="#ffd4b8" stroke="#073149" stroke-width="2.6"/>
+        <!-- Rosy cheek -->
+        <circle cx="76" cy="138" r="3.5" fill="#ff9e8e" fill-opacity="0.65"/>
+        <!-- Diving mask strap -->
+        <path d="M84 114L99 124" stroke="#073149" stroke-width="4" stroke-linecap="round"/>
+        <!-- Mask frame -->
+        <rect x="57" y="117" width="24" height="16" rx="7" transform="rotate(-12 57 117)" fill="#89ebfa" stroke="#073149" stroke-width="2.8"/>
+        <!-- Mask glass shine -->
+        <path d="M62 121L71 119" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+        <!-- Cute eye inside mask -->
+        <circle cx="68" cy="125" r="2.6" fill="#073149"/>
+        <!-- Regulator mouthpiece -->
+        <circle cx="67" cy="138" r="5" fill="#ffe17a" stroke="#073149" stroke-width="2.4"/>
+        <circle cx="67" cy="138" r="1.8" fill="#073149"/>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<style is:global>
+  .diver-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .diver-float,
+  .diver-leg-front,
+  .diver-leg-back,
+  .diver-arm-front,
+  .diver-arm-back,
+  .diver-b {
+    transform-box: fill-box;
+  }
+
+  .diver-float {
+    transform-origin: 50% 50%;
+    animation: diver-bob 3.8s ease-in-out infinite alternate;
+  }
+
+  /* Alternating realistic scuba flutter kick */
+  .diver-leg-front {
+    transform-origin: 8% 35%;
+    animation: diver-kick-front 1.05s ease-in-out infinite alternate;
+  }
+
+  .diver-leg-back {
+    transform-origin: 8% 72%;
+    animation: diver-kick-back 1.05s ease-in-out infinite alternate;
+  }
+
+  .diver-arm-front {
+    transform-origin: 60% 10%;
+    animation: diver-arm-sway 2.4s ease-in-out infinite alternate;
+  }
+
+  .diver-arm-back {
+    transform-origin: 85% 15%;
+    animation: diver-arm-sway 2.4s ease-in-out -1.2s infinite alternate;
+  }
+
+  .diver-b {
+    animation: diver-bubble-up 3.6s ease-in infinite;
+  }
+  .diver-b2 { animation-delay: -1.2s; animation-duration: 4.1s; }
+  .diver-b3 { animation-delay: -2.4s; animation-duration: 3.3s; }
+
+  @keyframes diver-bob {
+    from { transform: translateY(-5px) rotate(-2deg); }
+    to { transform: translateY(6px) rotate(2deg); }
+  }
+
+  @keyframes diver-kick-front {
+    from { transform: rotate(-16deg); }
+    to { transform: rotate(18deg); }
+  }
+
+  @keyframes diver-kick-back {
+    from { transform: rotate(18deg); }
+    to { transform: rotate(-16deg); }
+  }
+
+  @keyframes diver-arm-sway {
+    from { transform: rotate(-7deg); }
+    to { transform: rotate(8deg); }
+  }
+
+  @keyframes diver-bubble-up {
+    0% { opacity: 0; transform: translate3d(0, 8px, 0) scale(0.7); }
+    20% { opacity: 0.85; }
+    100% { opacity: 0; transform: translate3d(-10px, -48px, 0) scale(1.15); }
+  }
+
+  :root[data-motion="paused"] .dive-guide * {
+    animation-play-state: paused !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dive-guide * {
+      animation: none !important;
+    }
+  }
+</style>

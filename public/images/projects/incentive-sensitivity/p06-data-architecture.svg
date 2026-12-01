@@ -1,0 +1,200 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 940" role="img" aria-labelledby="title desc">
+  <title id="title">Incentive Sensitivity Analytics — End-to-End Data and System Architecture</title>
+  <desc id="desc">Five-layer enterprise analytics architecture combining seven operational source systems, seven data asset views, four Informatica ETL workflows, a Greenplum data mart, MySQL application storage, a parallel admin parameter and opening-baseline track, and dual mobile plus desktop delivery.</desc>
+  <defs>
+    <linearGradient id="p6Bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4fafb"/>
+      <stop offset="1" stop-color="#e5f2f6"/>
+    </linearGradient>
+    <filter id="p6Sh" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#073149" flood-opacity=".08"/>
+    </filter>
+    <marker id="arrBlue6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 1L10 5L0 9Z" fill="#126d96"/>
+    </marker>
+    <marker id="arrWarm6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 1L10 5L0 9Z" fill="#c76655"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="940" rx="36" fill="url(#p6Bg)"/>
+
+  <!-- Header -->
+  <text x="56" y="62" fill="#073149" font-family="Arial, sans-serif" font-size="30" font-weight="700">System &amp; Data Architecture · Automated ETL + Configurable Rule Engine</text>
+  <text x="56" y="94" fill="#3f6673" font-family="Arial, sans-serif" font-size="18">Connecting 7 enterprise systems via Informatica ETL and Greenplum alongside a decoupled admin parameter track for changing payout rules</text>
+
+  <!-- ==================== TOP LAYER: FRONT-END DELIVERY ==================== -->
+  <g transform="translate(56 124)" filter="url(#p6Sh)">
+    <rect width="224" height="126" rx="20" fill="#1b8bb5"/>
+    <text x="24" y="46" fill="#d7f3f9" font-family="Arial, sans-serif" font-size="13.5" font-weight="700" letter-spacing="1.2">LAYER 05</text>
+    <text x="24" y="78" fill="#ffffff" font-family="Arial, sans-serif" font-size="23" font-weight="700">Front-End</text>
+    <text x="24" y="106" fill="#d7f3f9" font-family="Arial, sans-serif" font-size="14.5">Mobile &amp; Desktop</text>
+
+    <rect x="242" y="0" width="1246" height="126" rx="20" fill="#ffffff" stroke="#b9dce6" stroke-width="2"/>
+
+    <rect x="266" y="22" width="284" height="82" rx="14" fill="#eef9f6" stroke="#85cbbd" stroke-width="1.8"/>
+    <text x="408" y="54" fill="#1f6d63" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle">Mobile Executive App</text>
+    <text x="408" y="78" fill="#3f6673" font-family="Arial, sans-serif" font-size="13.5" text-anchor="middle">6 attainment views + 3 What-If</text>
+    <text x="408" y="95" fill="#1f6d63" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Enterprise Mobile SSO</text>
+
+    <rect x="572" y="22" width="284" height="82" rx="14" fill="#f3f9fb" stroke="#9bcad9" stroke-width="1.6"/>
+    <text x="714" y="54" fill="#0e5b7d" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle">Desktop Audit Reports</text>
+    <text x="714" y="78" fill="#3f6673" font-family="Arial, sans-serif" font-size="13.5" text-anchor="middle">4 detail + 3 ranking tables</text>
+    <text x="714" y="95" fill="#0e5b7d" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Filter &amp; Excel export</text>
+
+    <rect x="878" y="22" width="284" height="82" rx="14" fill="#fff5ee" stroke="#efb481" stroke-width="1.8"/>
+    <text x="1020" y="54" fill="#8f3f2a" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle">Admin Config Console</text>
+    <text x="1020" y="78" fill="#3f6673" font-family="Arial, sans-serif" font-size="13.5" text-anchor="middle">HQ payout coefficients</text>
+    <text x="1020" y="95" fill="#8f3f2a" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">&amp; project scope rules</text>
+
+    <rect x="1184" y="22" width="280" height="82" rx="14" fill="#fff5ee" stroke="#efb481" stroke-width="1.8"/>
+    <text x="1324" y="54" fill="#8f3f2a" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle">Data Entry Forms</text>
+    <text x="1324" y="78" fill="#3f6673" font-family="Arial, sans-serif" font-size="13.5" text-anchor="middle">Historical opening baselines</text>
+    <text x="1324" y="95" fill="#8f3f2a" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">&amp; role access setup</text>
+  </g>
+
+  <!-- Upward Arrows App DB -> Front-End -->
+  <line x1="600" y1="284" x2="600" y2="257" stroke="#126d96" stroke-width="3" marker-end="url(#arrBlue6)"/>
+  <line x1="1150" y1="284" x2="1150" y2="257" stroke="#c76655" stroke-width="3" marker-end="url(#arrWarm6)"/>
+
+  <!-- ==================== LAYER 04: APPLICATION DATABASE ==================== -->
+  <g transform="translate(56 288)" filter="url(#p6Sh)">
+    <rect width="224" height="94" rx="20" fill="#126d96"/>
+    <text x="24" y="38" fill="#c7eaf4" font-family="Arial, sans-serif" font-size="13.5" font-weight="700" letter-spacing="1.2">LAYER 04</text>
+    <text x="24" y="68" fill="#ffffff" font-family="Arial, sans-serif" font-size="22" font-weight="700">App Database</text>
+
+    <rect x="242" y="0" width="1246" height="94" rx="20" fill="#073149"/>
+    <text x="865" y="42" fill="#ffffff" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">MySQL Application Layer (FineBI / FineReport Serving Store)</text>
+    <text x="865" y="70" fill="#bce3ee" font-family="Arial, sans-serif" font-size="14.5" text-anchor="middle">Joins automated warehouse marts with live HQ coefficients, opening baselines and region → city → project permissions</text>
+  </g>
+
+  <!-- Upward Arrows DM + Governance Track -> App DB -->
+  <line x1="680" y1="416" x2="680" y2="389" stroke="#126d96" stroke-width="3" marker-end="url(#arrBlue6)"/>
+  <line x1="1380" y1="416" x2="1380" y2="389" stroke="#c76655" stroke-width="3" marker-end="url(#arrWarm6)"/>
+
+  <!-- ==================== MIDDLE & LOWER LEFT: DM -> DATA ASSETS -> SOURCES ==================== -->
+  <!-- LAYER 03: DATA MART (Left) -->
+  <g transform="translate(56 420)" filter="url(#p6Sh)">
+    <rect width="224" height="134" rx="20" fill="#0b4c76"/>
+    <text x="24" y="46" fill="#b7dfed" font-family="Arial, sans-serif" font-size="13.5" font-weight="700" letter-spacing="1.2">LAYER 03</text>
+    <text x="24" y="78" fill="#ffffff" font-family="Arial, sans-serif" font-size="22" font-weight="700">Data Mart</text>
+    <text x="24" y="106" fill="#b7dfed" font-family="Arial, sans-serif" font-size="14">Greenplum · INFA</text>
+
+    <rect x="242" y="0" width="930" height="134" rx="20" fill="#ffffff" stroke="#b9dce6" stroke-width="2"/>
+    <text x="266" y="34" fill="#0b4c76" font-family="Arial, sans-serif" font-size="15" font-weight="700">4 Informatica ETL Workflows · Automated Scheduling</text>
+
+    <g transform="translate(266 48)">
+      <rect x="0" y="0" width="212" height="68" rx="12" fill="#f3f9fb" stroke="#9bcad9" stroke-width="1.5"/>
+      <text x="106" y="28" fill="#073149" font-family="Arial, sans-serif" font-size="14.5" font-weight="700" text-anchor="middle">Sales Performance</text>
+      <text x="106" y="50" fill="#126d96" font-family="Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Every 1 hour</text>
+
+      <rect x="224" y="0" width="212" height="68" rx="12" fill="#f3f9fb" stroke="#9bcad9" stroke-width="1.5"/>
+      <text x="330" y="28" fill="#073149" font-family="Arial, sans-serif" font-size="14.5" font-weight="700" text-anchor="middle">Investment Perf.</text>
+      <text x="330" y="50" fill="#126d96" font-family="Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Every 1 hour</text>
+
+      <rect x="448" y="0" width="212" height="68" rx="12" fill="#f3f9fb" stroke="#9bcad9" stroke-width="1.5"/>
+      <text x="554" y="28" fill="#073149" font-family="Arial, sans-serif" font-size="14.5" font-weight="700" text-anchor="middle">Sales Profit &amp; Cash</text>
+      <text x="554" y="50" fill="#3f6673" font-family="Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Daily refresh</text>
+
+      <rect x="672" y="0" width="212" height="68" rx="12" fill="#f3f9fb" stroke="#9bcad9" stroke-width="1.5"/>
+      <text x="778" y="28" fill="#073149" font-family="Arial, sans-serif" font-size="14.5" font-weight="700" text-anchor="middle">Project Master</text>
+      <text x="778" y="50" fill="#3f6673" font-family="Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Daily refresh</text>
+    </g>
+  </g>
+
+  <!-- Upward Arrows Layer 02 -> Layer 03 -->
+  <line x1="560" y1="588" x2="560" y2="561" stroke="#126d96" stroke-width="3" marker-end="url(#arrBlue6)"/>
+  <line x1="940" y1="588" x2="940" y2="561" stroke="#126d96" stroke-width="3" marker-end="url(#arrBlue6)"/>
+
+  <!-- LAYER 02: DATA ASSET VIEWS (Left) -->
+  <g transform="translate(56 592)" filter="url(#p6Sh)">
+    <rect width="224" height="148" rx="20" fill="#093d68"/>
+    <text x="24" y="50" fill="#a8d5e5" font-family="Arial, sans-serif" font-size="13.5" font-weight="700" letter-spacing="1.2">LAYER 02</text>
+    <text x="24" y="82" fill="#ffffff" font-family="Arial, sans-serif" font-size="22" font-weight="700">Data Assets</text>
+    <text x="24" y="110" fill="#a8d5e5" font-family="Arial, sans-serif" font-size="14">Standardised Views</text>
+
+    <rect x="242" y="0" width="930" height="148" rx="20" fill="#ffffff" stroke="#b9dce6" stroke-width="2"/>
+    <text x="266" y="34" fill="#093d68" font-family="Arial, sans-serif" font-size="15" font-weight="700">7 Curated Enterprise Data Asset Views</text>
+
+    <g transform="translate(266 50)">
+      <rect x="0" y="0" width="212" height="78" rx="10" fill="#eef6f9" stroke="#c3dbe4" stroke-width="1.4"/>
+      <text x="106" y="32" fill="#073149" font-family="Arial, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle">Cost &amp; Equity</text>
+      <text x="106" y="54" fill="#3f6673" font-family="Arial, sans-serif" font-size="12" text-anchor="middle">Target vs. dynamic cost</text>
+      <text x="106" y="69" fill="#3f6673" font-family="Arial, sans-serif" font-size="12" text-anchor="middle">&amp; operating equity share</text>
+
+      <rect x="224" y="0" width="212" height="78" rx="10" fill="#eef6f9" stroke="#c3dbe4" stroke-width="1.4"/>
+      <text x="330" y="32" fill="#073149" font-family="Arial, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle">Sales &amp; Milestones</text>
+      <text x="330" y="54" fill="#3f6673" font-family="Arial, sans-serif" font-size="12" text-anchor="middle">Contracted sales, area</text>
+      <text x="330" y="69" fill="#3f6673" font-family="Arial, sans-serif" font-size="12" text-anchor="middle">&amp; 8 delivery milestones</text>
+
+      <rect x="448" y="0" width="212" height="78" rx="10" fill="#eef6f9" stroke="#c3dbe4" stroke-width="1.4"/>
+      <text x="554" y="32" fill="#073149" font-family="Arial, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle">NOI &amp; EBITDA</text>
+      <text x="554" y="54" fill="#3f6673" font-family="Arial, sans-serif" font-size="12" text-anchor="middle">YTD realised &amp; full-year</text>
+      <text x="554" y="69" fill="#3f6673" font-family="Arial, sans-serif" font-size="12" text-anchor="middle">projected profit pools</text>
+
+      <rect x="672" y="0" width="212" height="78" rx="10" fill="#eef6f9" stroke="#c3dbe4" stroke-width="1.4"/>
+      <text x="778" y="32" fill="#073149" font-family="Arial, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle">Lifecycle Stages</text>
+      <text x="778" y="54" fill="#3f6673" font-family="Arial, sans-serif" font-size="12" text-anchor="middle">Cash-flow breakeven,</text>
+      <text x="778" y="69" fill="#3f6673" font-family="Arial, sans-serif" font-size="12" text-anchor="middle">handover &amp; settlement</text>
+    </g>
+  </g>
+
+  <!-- Upward Arrows Layer 01 -> Layer 02 -->
+  <line x1="440" y1="774" x2="440" y2="747" stroke="#126d96" stroke-width="3" marker-end="url(#arrBlue6)"/>
+  <line x1="740" y1="774" x2="740" y2="747" stroke="#126d96" stroke-width="3" marker-end="url(#arrBlue6)"/>
+  <line x1="1040" y1="774" x2="1040" y2="747" stroke="#126d96" stroke-width="3" marker-end="url(#arrBlue6)"/>
+
+  <!-- LAYER 01: OPERATIONAL SOURCE SYSTEMS (Left) -->
+  <g transform="translate(56 778)" filter="url(#p6Sh)">
+    <rect width="224" height="114" rx="20" fill="#073149"/>
+    <text x="24" y="44" fill="#9bd6e6" font-family="Arial, sans-serif" font-size="13.5" font-weight="700" letter-spacing="1.2">LAYER 01</text>
+    <text x="24" y="76" fill="#ffffff" font-family="Arial, sans-serif" font-size="22" font-weight="700">7 Source Apps</text>
+
+    <rect x="242" y="0" width="930" height="114" rx="20" fill="#ffffff" stroke="#b9dce6" stroke-width="2"/>
+    <g transform="translate(262 28)">
+      <rect x="0" y="0" width="118" height="58" rx="10" fill="#f3f9fb" stroke="#9bcad9" stroke-width="1.4"/>
+      <text x="59" y="35" fill="#073149" font-family="Arial, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle">Cost BI</text>
+
+      <rect x="128" y="0" width="118" height="58" rx="10" fill="#f3f9fb" stroke="#9bcad9" stroke-width="1.4"/>
+      <text x="187" y="35" fill="#073149" font-family="Arial, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle">Operations</text>
+
+      <rect x="256" y="0" width="118" height="58" rx="10" fill="#f3f9fb" stroke="#9bcad9" stroke-width="1.4"/>
+      <text x="315" y="35" fill="#073149" font-family="Arial, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle">Scheduling</text>
+
+      <rect x="384" y="0" width="118" height="58" rx="10" fill="#f3f9fb" stroke="#9bcad9" stroke-width="1.4"/>
+      <text x="443" y="35" fill="#073149" font-family="Arial, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle">Sales CRM</text>
+
+      <rect x="512" y="0" width="118" height="58" rx="10" fill="#f3f9fb" stroke="#9bcad9" stroke-width="1.4"/>
+      <text x="571" y="35" fill="#073149" font-family="Arial, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle">Budgeting</text>
+
+      <rect x="640" y="0" width="118" height="58" rx="10" fill="#f3f9fb" stroke="#9bcad9" stroke-width="1.4"/>
+      <text x="699" y="35" fill="#073149" font-family="Arial, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle">6S Finance</text>
+
+      <rect x="768" y="0" width="122" height="58" rx="10" fill="#f3f9fb" stroke="#9bcad9" stroke-width="1.4"/>
+      <text x="829" y="35" fill="#073149" font-family="Arial, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle">Lifecycle Hub</text>
+    </g>
+  </g>
+
+  <!-- ==================== PARALLEL RIGHT TRACK: CONFIGURABLE GOVERNANCE ==================== -->
+  <g transform="translate(1254 420)" filter="url(#p6Sh)">
+    <rect width="290" height="472" rx="22" fill="#fff7f2" stroke="#c76655" stroke-width="2"/>
+    <rect width="290" height="56" rx="22" fill="#c76655"/>
+    <rect y="34" width="290" height="22" fill="#c76655"/>
+    <text x="145" y="36" fill="#ffffff" font-family="Arial, sans-serif" font-size="15.5" font-weight="700" text-anchor="middle">DECOUPLED RULE TRACK</text>
+
+    <rect x="20" y="78" width="250" height="154" rx="14" fill="#ffffff" stroke="#efb481" stroke-width="1.6"/>
+    <text x="36" y="108" fill="#8f3f2a" font-family="Arial, sans-serif" font-size="15.5" font-weight="700">Live Parameter Inputs</text>
+    <text x="36" y="138" fill="#073149" font-family="Arial, sans-serif" font-size="13.5">• HQ payout coefficients</text>
+    <text x="36" y="164" fill="#073149" font-family="Arial, sans-serif" font-size="13.5">• Project / asset / city rules</text>
+    <text x="36" y="190" fill="#073149" font-family="Arial, sans-serif" font-size="13.5">• Editable via admin UI</text>
+    <text x="36" y="216" fill="#8f3f2a" font-family="Arial, sans-serif" font-size="12.5" font-weight="700">Zero SQL code changes needed</text>
+
+    <rect x="20" y="252" width="250" height="196" rx="14" fill="#ffffff" stroke="#efb481" stroke-width="1.6"/>
+    <text x="36" y="282" fill="#8f3f2a" font-family="Arial, sans-serif" font-size="15.5" font-weight="700">Opening Baselines</text>
+    <text x="36" y="312" fill="#073149" font-family="Arial, sans-serif" font-size="13.5">• Historical allocated capital</text>
+    <text x="36" y="338" fill="#073149" font-family="Arial, sans-serif" font-size="13.5">• Legacy deficit reset flags</text>
+    <text x="36" y="364" fill="#073149" font-family="Arial, sans-serif" font-size="13.5">• Batch Excel template upload</text>
+    <text x="36" y="400" fill="#3f6673" font-family="Arial, sans-serif" font-size="13">Keeps historical adjustments</text>
+    <text x="36" y="420" fill="#3f6673" font-family="Arial, sans-serif" font-size="13">auditable &amp; separate from ETL</text>
+  </g>
+</svg>

@@ -1,0 +1,187 @@
+order: 2
+featured: true
+status: ready
+accent: blue
+title: Incentive Sensitivity Analytics
+subtitle: Real-time bonus tracking and interactive what-if simulation for regional managers
+eyebrow: Data Visualisation · Configurable Analytics
+summary: A dual-terminal enterprise performance platform that turns four intersecting real-estate bonus schemes into an executive mobile app with interactive what-if simulators, paired with a desktop audit suite and a configurable rule backend.
+capabilities:
+  - Data visualisation
+  - Business rule modelling
+  - Dual-terminal product
+period: May–August 2022
+context: Enterprise client delivery (FanRuan Software)
+team: Regional operations team with BI, Informatica ETL and Greenplum data warehouse engineers
+role: Project manager and solution reviewer leading stakeholder discovery, dual-terminal blueprint sign-off, 7-system data alignment, permissions and enterprise mobile SSO integration
+contribution:
+  - Partnered with regional operations and project directors to untangle four intersecting bonus schemes across sales and investment properties into auditable formulas and data dictionaries.
+  - Shaped a dual-terminal product separating 9 executive mobile screens (attainment + what-if simulation) from 7 desktop audit reports and 3 admin configuration modules.
+  - Aligned data-asset views across 7 operational source systems and 4 Informatica ETL workflows (hourly and daily refresh) with Greenplum and MySQL engineering teams.
+  - Directed a 10-week, 5-milestone delivery from blueprint sign-off to enterprise mobile SSO integration and pilot launch, replacing manual quarterly spreadsheets.
+methods:
+  - Stakeholder discovery
+  - Financial rule modelling
+  - Dual-terminal information architecture
+  - ETL lineage & data dictionary alignment
+  - Role-based access governance
+  - Milestone-gated delivery
+tools:
+  - FineBI & FineReport
+  - Informatica ETL
+  - Greenplum & MySQL
+  - Enterprise Mobile SSO
+challenge: Regional bonus rules spanned four intersecting schemes across sales and investment properties, factoring in dynamic profit, cash-flow milestones, 2x cost multipliers and NOI/EBITDA targets. Quarterly manual PPT and Excel summaries arrived too late and gave managers no way to test how operational choices would shift outcomes.
+approach: We formalised all four bonus schemes into curated data-asset views and automated hourly/daily ETL pipelines, split executive what-if simulation on mobile from operational auditing on desktop, and decoupled shifting HQ payout coefficients into a self-service admin layer.
+outcome: Replaced manual quarterly spreadsheet reconciliation with auditable mobile and desktop analytics across 19 functional modules, giving frontline directors transparent incentive feedback while insulating reports from frequent policy updates.
+narrative:
+  hidden: Opaque multi-tier bonus rules and lagging quarterly decks that prevented managers from seeing how cost, schedule or occupancy levers affected outcomes.
+  madeVisible: Real-time attainment across four bonus pools, three interactive mobile what-if simulators and a decoupled parameter governance console.
+  decision: Separate executive mobile simulation from desktop audit workflows, and move volatile HQ payout coefficients out of hardcoded SQL into a configurable admin layer.
+evidence:
+  - id: bonus-schemes
+    label: Bonus schemes unified
+    value: 4 schemes
+    interpretation: Formalised sales and investment-property performance and profit pools into auditable rules.
+  - id: source-systems
+    label: Source systems integrated
+    value: 7 systems
+    interpretation: Connected Cost, Operations, Scheduling, Sales CRM, Budgeting, Finance and Lifecycle apps via 4 Informatica workflows.
+  - id: dual-terminal
+    label: Dual-terminal scope
+    value: 9 mobile · 7 desktop
+    interpretation: 6 mobile attainment views + 3 what-if simulators paired with 4 detail tables, 3 rankings and 3 admin modules.
+sections:
+  - id: problem
+    eyebrow: The problem
+    title: The problem
+    summary: Quarterly spreadsheets showed managers last quarter's score, but never helped them decide which lever to pull today.
+    paragraphs:
+      - In a multi-city real-estate region managing both build-to-sell residential projects and held commercial assets (shopping malls, offices and hotels), executive incentives depended on four intersecting bonus schemes. Calculations combined contracted sales, dynamic profit, cash-flow breakeven stages, 2x construction cost rewards or penalties, opening milestones and post-opening NOI and EBITDA.
+      - Previously, the regional operations team compiled these numbers manually every quarter in Excel and PowerPoint. By the time project directors saw their score, the quarter was already over. Worse still, managers had no way to ask practical what-if questions such as how opening a mall 30 days early or trimming controllable costs would shift their contribution points, and every time headquarters revised payout multipliers, static workbooks broke.
+    evidence: []
+    media: []
+  - id: schemes
+    eyebrow: Business rules
+    title: Four bonus schemes & what drives them
+    summary: Before designing any screen, we mapped how four distinct incentive pools steered everyday operational behaviour.
+    paragraphs:
+      - Each asset class rewarded different managerial trade-offs. Sales projects balanced top-line volume against margin and cash velocity, whereas held commercial assets focused on cost discipline before opening and occupancy plus operating income afterward. Every pool was then multiplied by an HQ payout coefficient.
+    table:
+      headers:
+        - Incentive pool
+        - Core operational levers
+        - Target management behaviour
+      rows:
+        - - Sales Property · Performance
+          - Contracted sales, floor area, operating control & equity ratio
+          - Drive sales volume while protecting pricing and project ownership
+        - - Sales Property · Profit
+          - Gross margin, sales/admin cost, cash-flow stage & post-investment score
+          - Accelerate cash breakeven and settlement while keeping overheads lean
+        - - Investment Property · Performance
+          - Target vs. dynamic construction cost (2x multiplier) & 8 milestones
+          - Control construction budgets strictly and open malls or hotels early
+        - - Investment Property · Profit
+          - Occupancy rate, diversified income, operating cost & NOI / EBITDA
+          - Maximise recurring asset yield while curbing non-capitalised spend
+      caption: Structure of the four regional contribution-point pools summarised from the project blueprint.
+    evidence: []
+    media: []
+  - id: functional-design
+    eyebrow: Product architecture
+    title: Functional map & three product decisions
+    summary: Splitting roles cleanly across mobile, desktop audit and admin governance prevented one overloaded tool from failing everyone.
+    paragraphs:
+      - City general managers, project directors, regional operations analysts and IT administrators used the system in completely different contexts. Rather than squeezing audit tables onto phones or burying simulations inside dense spreadsheets, we separated the product into three focused workspaces.
+    bullets:
+      - "Mobile for decisions, desktop for audits: frontline leaders needed quick region-to-project attainment checks and interactive what-if simulations on the move (9 mobile screens), while regional analysts needed filterable, exportable record tables and rankings on desktop (4 detail + 3 summary reports)."
+      - "Decouple changing rules from code: headquarters periodically adjusted payout coefficients across project, asset-type, city and global levels. Building a dedicated admin parameter console plus batch opening-baseline import let operations update rules safely without touching SQL or ETL jobs."
+      - "Zero-friction security via enterprise mobile SSO: because contribution figures reflect sensitive financial performance, embedding the mobile app inside the corporate workplace app bound user identity directly to region, city and project permissions with no secondary login."
+    evidence: []
+    media:
+      - functional-architecture
+  - id: data-architecture
+    eyebrow: Data & ETL pipeline
+    title: Data architecture & automated ETL scheduling
+    summary: Seven operational systems feed curated data-asset views, hourly/daily Informatica ETL and a parallel governance track.
+    paragraphs:
+      - Reliable self-service simulation required reconciling seven upstream corporate systems (Cost BI, Operations, Project Scheduling, Sales CRM, Budgeting, Finance and Lifecycle Management). Working with data-asset owners across each module, we documented field dictionaries and cross-table reconciliation rules across seven curated enterprise views.
+      - Four Informatica ETL workflows load these views into Greenplum and serve them to the MySQL application database. Fast-moving sales and investment performance metrics refresh every hour, while cash-flow profit and project master attributes refresh daily. In parallel, manual HQ payout coefficients and historical opening baselines enter through a separate governance track so automated pipelines stay clean and auditable.
+    evidence: []
+    media:
+      - data-architecture
+  - id: solution
+    eyebrow: The solution
+    title: The mobile experience & interactive what-if simulator
+    summary: Frontline leaders move smoothly from regional share tables down to project KPIs and live scenario testing.
+    paragraphs:
+      - Every mobile screen followed one consistent visual hierarchy so busy general managers could read realised versus full-year projected performance at a glance, then jump straight into testing operational levers.
+    features:
+      - label: REGIONAL & CITY CONTRIBUTION OVERVIEW
+        body: Switches cleanly between year-to-date realised points and full-year projected points across sales and investment pools, ranking each city's contribution share in one scannable matrix.
+      - label: PROJECT-LEVEL KPI BREAKDOWN
+        body: Surfaces realised and projected contribution totals at the top, followed by paired actual-versus-target cards covering contracted sales, area, dynamic profit, allocated capital cost, lifecycle stage and post-investment score.
+      - label: INTERACTIVE WHAT-IF SENSITIVITY SIMULATOR
+        body: Lets project directors edit key operational inputs directly in highlighted emerald fields and tap Run Simulation to compare realised, simulated and full-year forecast contribution bars side-by-side.
+      - label: DESKTOP AUDIT & PARAMETER CONSOLE
+        body: Equips operations analysts with four record-level detail tables, three rankings and a four-level coefficient management backend to verify numbers and absorb policy updates immediately.
+    evidence: []
+    mediaLayout: pair
+    media:
+      - project-detail
+      - sensitivity-sim
+  - id: delivery
+    eyebrow: Delivery & outcome
+    title: Delivery governance & outcome
+    summary: A disciplined 10-week, 5-milestone plan kept seven upstream data owners aligned through launch.
+    paragraphs:
+      - The biggest delivery risk was upstream data dependency across seven separate enterprise systems. From kickoff, we assigned named data owners per module, ran blueprint sign-off with business and IT leadership, gated each phase with formal milestone confirmations and engaged key users early to validate both data accuracy and mobile SSO access rules.
+      - The finished platform retired manual quarterly PPT and Excel consolidation, standardised regional contribution calculations online and gave city and project directors an immediate, auditable way to explore how operational choices impacted incentives.
+    evidence: []
+    media: []
+media:
+  - id: hero-outcomes
+    type: diagram
+    src: /images/projects/incentive-sensitivity/p06-outcomes-map.svg
+    alt: "Platform outcomes map showing four core capabilities delivered: online calculation and simulation, centralised data management, zero-manual data collection and automated reporting."
+    caption: "Platform outcomes map: replacing manual quarterly decks with online calculation, centralised governance, automated ETL ingestion and dual-terminal reporting (click to open full size)."
+    role: hero
+  - id: functional-architecture
+    type: diagram
+    src: /images/projects/incentive-sensitivity/p06-functional-architecture.svg
+    alt: Functional map translating four intersecting real-estate bonus schemes into 9 mobile executive screens, 7 desktop audit reports and 3 admin governance modules.
+    caption: Functional architecture translated and anonymised from the project blueprint (click to open full size).
+    role: process
+  - id: data-architecture
+    type: diagram
+    src: /images/projects/incentive-sensitivity/p06-data-architecture.svg
+    alt: Five-layer system and data architecture connecting 7 source apps, 7 data asset views, 4 Informatica ETL workflows, Greenplum DM, MySQL App DB and a parallel configurable rule track.
+    caption: System and ETL architecture combining automated hourly/daily pipelines with a decoupled parameter track (click to open full size).
+    role: process
+  - id: project-detail
+    type: diagram
+    src: /images/projects/incentive-sensitivity/p06-ui-project-detail.svg
+    alt: Reconstructed English mobile screen displaying project-level realised and projected contribution scores alongside paired performance and profit KPI cards.
+    caption: Project KPI breakdown showing realised vs. full-year forecast contribution and underlying financial drivers (NDA-safe English UI reconstruction, click to open full size).
+    role: outcome
+  - id: sensitivity-sim
+    type: diagram
+    src: /images/projects/incentive-sensitivity/p06-ui-sensitivity.svg
+    alt: Reconstructed English mobile screen of the Sales Property What-If Sensitivity Simulator with editable input pills and a grouped comparison bar chart.
+    caption: Interactive Sales Property What-If Sensitivity Simulator comparing realised, simulated and full-year forecast points (NDA-safe English UI reconstruction, click to open full size).
+    role: outcome
+limitations:
+  - Client brand, regional labels, city names and project titles are anonymised across all screenshots and diagrams; values shown in the hi-fi prototypes are illustrative placeholder figures.
+  - Delivered collaboratively with client data-platform engineers and BI developers; I served as project manager and solution reviewer coordinating discovery, blueprint sign-off, cross-system data alignment, permissions and rollout.
+nextSteps:
+  - "If I were doing this today (interactive mobile ergonomics): the mobile what-if screen relied on typing numbers into a 6-row table on a small phone screen. Today I would pair direct numeric input with tactile percentage steppers or sliders and realistic min/max guardrails, plus live chart updates without requiring a separate Calculate tap."
+  - "If I were doing this today (post-launch behavioural validation): beyond verifying formula accuracy during user testing, I would shadow project directors during monthly review meetings to observe which levers they actually simulate and whether visualising sensitivity changes how they prioritise cost versus schedule."
+publication:
+  visibility: anonymised
+  permission: confirmed
+  notes:
+    - All client brand names, real cities and real project names have been anonymised in Portfolio_Source_Bank.
+seo:
+  title: Incentive Sensitivity Analytics — Enterprise Data UX Case Study
+  description: Dual-terminal enterprise analytics platform turning four real-estate bonus schemes into mobile what-if sensitivity simulators, desktop audit reports and configurable parameter governance.

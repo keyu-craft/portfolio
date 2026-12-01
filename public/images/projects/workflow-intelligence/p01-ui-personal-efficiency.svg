@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1380" role="img" aria-labelledby="title desc">
+  <title id="title">Workflow Intelligence — Personal Efficiency and Workload Analysis (Reconstructed English UI)</title>
+  <desc id="desc">NDA-safe English UI reconstruction preserving the original personal efficiency layout: 6 summary KPIs, 3-level role-to-workflow hierarchy tree, and 4 comparative charts.</desc>
+  <defs>
+    <filter id="peSh" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#0f3d4c" flood-opacity=".06"/>
+    </filter>
+  </defs>
+
+  <rect width="1500" height="1380" rx="24" fill="#eef4f5"/>
+
+  <!-- Header -->
+  <rect width="1500" height="76" rx="24" fill="#ffffff"/>
+  <rect y="52" width="1500" height="24" fill="#ffffff"/>
+  <text x="40" y="46" fill="#0f3d4c" font-family="Arial, sans-serif" font-size="24" font-weight="700">Personal Efficiency &amp; Workload Analysis</text>
+  <rect x="980" y="20" width="210" height="36" rx="10" fill="#eef4f5" stroke="#cde0e4" stroke-width="1.4"/>
+  <text x="1085" y="43" fill="#2c5360" font-family="Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle">Period: Nov 2021  ▾</text>
+  <rect x="1208" y="20" width="252" height="36" rx="10" fill="#eef4f5" stroke="#cde0e4" stroke-width="1.4"/>
+  <text x="1334" y="43" fill="#2c5360" font-family="Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle">Role: All Assigned Roles  ▾</text>
+
+  <!-- ==================== 6 KPI SUMMARY CARDS (2 x 3) ==================== -->
+  <g transform="translate(40 102)" filter="url(#peSh)">
+    <!-- Row 1 -->
+    <rect x="0" y="0" width="456" height="108" rx="14" fill="#ffffff"/>
+    <rect x="0" y="0" width="456" height="5" rx="3" fill="#1b6b7a"/>
+    <text x="24" y="38" fill="#4f6d75" font-family="Arial, sans-serif" font-size="15" font-weight="700">Total Approvals Handled</text>
+    <text x="24" y="84" fill="#0f3d4c" font-family="Arial, sans-serif" font-size="34" font-weight="700">200</text>
+    <text x="112" y="80" fill="#d96b52" font-family="Arial, sans-serif" font-size="15" font-weight="700">▲  vs. 190 last month</text>
+
+    <rect x="482" y="0" width="456" height="108" rx="14" fill="#ffffff"/>
+    <rect x="482" y="0" width="456" height="5" rx="3" fill="#1b6b7a"/>
+    <text x="506" y="38" fill="#4f6d75" font-family="Arial, sans-serif" font-size="15" font-weight="700">Total Review Time (hrs)</text>
+    <text x="506" y="84" fill="#0f3d4c" font-family="Arial, sans-serif" font-size="34" font-weight="700">196</text>
+    <text x="594" y="80" fill="#d96b52" font-family="Arial, sans-serif" font-size="15" font-weight="700">▲  vs. 184 last month</text>
+
+    <rect x="964" y="0" width="456" height="108" rx="14" fill="#ffffff"/>
+    <rect x="964" y="0" width="456" height="5" rx="3" fill="#2bb89a"/>
+    <text x="988" y="38" fill="#4f6d75" font-family="Arial, sans-serif" font-size="15" font-weight="700">Avg. Turnaround (hrs / item)</text>
+    <text x="988" y="84" fill="#0f3d4c" font-family="Arial, sans-serif" font-size="34" font-weight="700">14.2</text>
+    <text x="1084" y="80" fill="#23967f" font-family="Arial, sans-serif" font-size="15" font-weight="700">▼  vs. 16.0 last month</text>
+
+    <!-- Row 2 -->
+    <rect x="0" y="128" width="456" height="104" rx="14" fill="#ffffff"/>
+    <text x="24" y="164" fill="#4f6d75" font-family="Arial, sans-serif" font-size="15" font-weight="700">Most Frequent Request</text>
+    <text x="24" y="206" fill="#1b6b7a" font-family="Arial, sans-serif" font-size="22" font-weight="700">Contract Revision</text>
+    <text x="244" y="205" fill="#6c8790" font-family="Arial, sans-serif" font-size="14">Last mo: Material Sign-off</text>
+
+    <rect x="482" y="128" width="456" height="104" rx="14" fill="#ffffff"/>
+    <text x="506" y="164" fill="#4f6d75" font-family="Arial, sans-serif" font-size="15" font-weight="700">Top Originating Department</text>
+    <text x="506" y="206" fill="#1b6b7a" font-family="Arial, sans-serif" font-size="22" font-weight="700">HQ Operations</text>
+    <text x="692" y="205" fill="#6c8790" font-family="Arial, sans-serif" font-size="14">Last mo: Regional Sales</text>
+
+    <rect x="964" y="128" width="456" height="104" rx="14" fill="#ffffff"/>
+    <text x="988" y="164" fill="#4f6d75" font-family="Arial, sans-serif" font-size="15" font-weight="700">Busiest Approval Role</text>
+    <text x="988" y="206" fill="#1b6b7a" font-family="Arial, sans-serif" font-size="22" font-weight="700">Regional GM</text>
+    <text x="1162" y="205" fill="#6c8790" font-family="Arial, sans-serif" font-size="14">Last mo: City Director</text>
+  </g>
+
+  <!-- ==================== ROLE -> WORKFLOW -> TEMPLATE HIERARCHY TREE ==================== -->
+  <g transform="translate(40 360)" filter="url(#peSh)">
+    <rect width="1420" height="232" rx="16" fill="#ffffff"/>
+    <text x="28" y="34" fill="#0f3d4c" font-family="Arial, sans-serif" font-size="16" font-weight="700">Approval Authority Tree · Role → Workflow Category → Active Templates</text>
+
+    <!-- Dashed connectors -->
+    <g stroke="#9dc4cc" stroke-width="1.6" stroke-dasharray="4 4" fill="none">
+      <path d="M240 94v22H92v18M240 116v18M240 116h148v18"/>
+      <path d="M710 94v22H562v18M710 116v18M710 116h148v18"/>
+      <path d="M1180 94v22H1032v18M1180 116v18M1180 116h148v18"/>
+    </g>
+
+    <!-- Level 1: Roles -->
+    <rect x="130" y="54" width="220" height="40" rx="10" fill="#0f3d4c"/>
+    <text x="240" y="79" fill="#ffffff" font-family="Arial, sans-serif" font-size="14.5" font-weight="700" text-anchor="middle">Regional General Manager</text>
+    <rect x="600" y="54" width="220" height="40" rx="10" fill="#1b6b7a"/>
+    <text x="710" y="79" fill="#ffffff" font-family="Arial, sans-serif" font-size="14.5" font-weight="700" text-anchor="middle">City Company Director</text>
+    <rect x="1070" y="54" width="220" height="40" rx="10" fill="#2a868e"/>
+    <text x="1180" y="79" fill="#ffffff" font-family="Arial, sans-serif" font-size="14.5" font-weight="700" text-anchor="middle">Investment VP</text>
+
+    <!-- Level 2: Categories -->
+    <g font-family="Arial, sans-serif" font-size="13" font-weight="600" fill="#0f3d4c" text-anchor="middle">
+      <rect x="30" y="134" width="124" height="34" rx="8" fill="#e5f3f5"/><text x="92" y="156">Procurement</text>
+      <rect x="178" y="134" width="124" height="34" rx="8" fill="#e5f3f5"/><text x="240" y="156">Budgeting</text>
+      <rect x="326" y="134" width="124" height="34" rx="8" fill="#e5f3f5"/><text x="388" y="156">Contracts</text>
+
+      <rect x="500" y="134" width="124" height="34" rx="8" fill="#e5f3f5"/><text x="562" y="156">Cost Changes</text>
+      <rect x="648" y="134" width="124" height="34" rx="8" fill="#e5f3f5"/><text x="710" y="156">Sales Pricing</text>
+      <rect x="796" y="134" width="124" height="34" rx="8" fill="#e5f3f5"/><text x="858" y="156">Payments</text>
+
+      <rect x="970" y="134" width="124" height="34" rx="8" fill="#e5f3f5"/><text x="1032" y="156">Land Bids</text>
+      <rect x="1118" y="134" width="124" height="34" rx="8" fill="#e5f3f5"/><text x="1180" y="156">Design Review</text>
+      <rect x="1266" y="134" width="124" height="34" rx="8" fill="#e5f3f5"/><text x="1328" y="156">Leasing</text>
+    </g>
+
+    <!-- Level 3: Templates -->
+    <g font-family="Arial, sans-serif" font-size="12" fill="#4f6d75" text-anchor="middle">
+      <rect x="30" y="182" width="124" height="30" rx="6" fill="#f7fbfc" stroke="#d5e5e8"/><text x="92" y="201">Vendor Bid</text>
+      <rect x="178" y="182" width="124" height="30" rx="6" fill="#f7fbfc" stroke="#d5e5e8"/><text x="240" y="201">Opex Realloc.</text>
+      <rect x="326" y="182" width="124" height="30" rx="6" fill="#f7fbfc" stroke="#d5e5e8"/><text x="388" y="201">Master Term</text>
+      <rect x="500" y="182" width="124" height="30" rx="6" fill="#f7fbfc" stroke="#d5e5e8"/><text x="562" y="201">Design Delta</text>
+      <rect x="648" y="182" width="124" height="30" rx="6" fill="#f7fbfc" stroke="#d5e5e8"/><text x="710" y="201">Discount Tier</text>
+      <rect x="796" y="182" width="124" height="30" rx="6" fill="#f7fbfc" stroke="#d5e5e8"/><text x="858" y="201">Payout Batch</text>
+      <rect x="970" y="182" width="124" height="30" rx="6" fill="#f7fbfc" stroke="#d5e5e8"/><text x="1032" y="201">Feasibility</text>
+      <rect x="1118" y="182" width="124" height="30" rx="6" fill="#f7fbfc" stroke="#d5e5e8"/><text x="1180" y="201">Floor Plan</text>
+      <rect x="1266" y="182" width="124" height="30" rx="6" fill="#f7fbfc" stroke="#d5e5e8"/><text x="1328" y="201">Anchor Lease</text>
+    </g>
+  </g>
+
+  <!-- ==================== MIDDLE ROW: 2 CHARTS SIDE BY SIDE ==================== -->
+  <g transform="translate(40 618)" filter="url(#peSh)">
+    <!-- Left Chart: Turnaround Trend -->
+    <rect x="0" y="0" width="694" height="340" rx="16" fill="#ffffff"/>
+    <text x="26" y="38" fill="#0f3d4c" font-family="Arial, sans-serif" font-size="18" font-weight="700">Monthly Turnaround Trend</text>
+    <rect x="406" y="24" width="12" height="12" rx="3" fill="#1b6b7a"/>
+    <text x="424" y="35" fill="#4f6d75" font-family="Arial, sans-serif" font-size="13">Approvals</text>
+    <circle cx="520" cy="30" r="5" fill="#e07a5f"/>
+    <text x="532" y="35" fill="#4f6d75" font-family="Arial, sans-serif" font-size="13">Avg. Hours</text>
+
+    <g stroke="#e6eff1" stroke-width="1.2">
+      <line x1="56" y1="88" x2="646" y2="88"/><line x1="56" y1="152" x2="646" y2="152"/>
+      <line x1="56" y1="216" x2="646" y2="216"/><line x1="56" y1="280" x2="646" y2="280"/>
+    </g>
+    <g fill="#1b6b7a" fill-opacity="0.82">
+      <rect x="92" y="128" width="32" height="152" rx="5"/><rect x="188" y="124" width="32" height="156" rx="5"/>
+      <rect x="284" y="136" width="32" height="144" rx="5"/><rect x="380" y="114" width="32" height="166" rx="5"/>
+      <rect x="476" y="132" width="32" height="148" rx="5"/><rect x="572" y="120" width="32" height="160" rx="5"/>
+    </g>
+    <polyline points="108,188 204,170 300,194 396,134 492,182 588,164" fill="none" stroke="#e07a5f" stroke-width="3"/>
+    <g fill="#ffffff" stroke="#e07a5f" stroke-width="2.5">
+      <circle cx="108" cy="188" r="5"/><circle cx="204" cy="170" r="5"/><circle cx="300" cy="194" r="5"/>
+      <circle cx="396" cy="134" r="5"/><circle cx="492" cy="182" r="5"/><circle cx="588" cy="164" r="5"/>
+    </g>
+    <g fill="#4f6d75" font-family="Arial, sans-serif" font-size="12.5" text-anchor="middle">
+      <text x="108" y="308">Jun</text><text x="204" y="308">Jul</text><text x="300" y="308">Aug</text>
+      <text x="396" y="308">Sep</text><text x="492" y="308">Oct</text><text x="588" y="308">Nov</text>
+    </g>
+
+    <!-- Right Chart: Workload by Role -->
+    <rect x="726" y="0" width="694" height="340" rx="16" fill="#ffffff"/>
+    <text x="752" y="38" fill="#0f3d4c" font-family="Arial, sans-serif" font-size="18" font-weight="700">Top Approval Roles by Load</text>
+    <rect x="1132" y="24" width="12" height="12" rx="3" fill="#2bb89a"/>
+    <text x="1150" y="35" fill="#4f6d75" font-family="Arial, sans-serif" font-size="13">Approvals</text>
+    <circle cx="1246" cy="30" r="5" fill="#e07a5f"/>
+    <text x="1258" y="35" fill="#4f6d75" font-family="Arial, sans-serif" font-size="13">Avg. Hours</text>
+
+    <g stroke="#e6eff1" stroke-width="1.2">
+      <line x1="782" y1="88" x2="1372" y2="88"/><line x1="782" y1="152" x2="1372" y2="152"/>
+      <line x1="782" y1="216" x2="1372" y2="216"/><line x1="782" y1="280" x2="1372" y2="280"/>
+    </g>
+    <g fill="#2bb89a" fill-opacity="0.82">
+      <rect x="818" y="114" width="32" height="166" rx="5"/><rect x="914" y="130" width="32" height="150" rx="5"/>
+      <rect x="1010" y="142" width="32" height="138" rx="5"/><rect x="1106" y="122" width="32" height="158" rx="5"/>
+      <rect x="1202" y="156" width="32" height="124" rx="5"/><rect x="1298" y="168" width="32" height="112" rx="5"/>
+    </g>
+    <polyline points="834,196 930,178 1026,188 1122,138 1218,176 1314,158" fill="none" stroke="#e07a5f" stroke-width="3"/>
+    <g fill="#ffffff" stroke="#e07a5f" stroke-width="2.5">
+      <circle cx="834" cy="196" r="5"/><circle cx="930" cy="178" r="5"/><circle cx="1026" cy="188" r="5"/>
+      <circle cx="1122" cy="138" r="5"/><circle cx="1218" cy="176" r="5"/><circle cx="1314" cy="158" r="5"/>
+    </g>
+    <g fill="#4f6d75" font-family="Arial, sans-serif" font-size="12.5" text-anchor="middle">
+      <text x="834" y="308">Role 1</text><text x="930" y="308">Role 2</text><text x="1026" y="308">Role 3</text>
+      <text x="1122" y="308">Role 4</text><text x="1218" y="308">Role 5</text><text x="1314" y="308">Role 6</text>
+    </g>
+  </g>
+
+  <!-- ==================== BOTTOM WIDE CHART: TOP WORKFLOW SYSTEMS & DEPARTMENTS ==================== -->
+  <g transform="translate(40 984)" filter="url(#peSh)">
+    <rect width="1420" height="356" rx="16" fill="#ffffff"/>
+    <text x="28" y="40" fill="#0f3d4c" font-family="Arial, sans-serif" font-size="18" font-weight="700">Top Request Sources by Originating Business System &amp; Department</text>
+    <rect x="1076" y="24" width="12" height="12" rx="3" fill="#0f3d4c"/>
+    <text x="1094" y="35" fill="#4f6d75" font-family="Arial, sans-serif" font-size="13">Volume</text>
+    <circle cx="1178" cy="30" r="5" fill="#e07a5f"/>
+    <text x="1190" y="35" fill="#4f6d75" font-family="Arial, sans-serif" font-size="13">Avg. Turnaround (h)</text>
+
+    <g stroke="#e6eff1" stroke-width="1.2">
+      <line x1="60" y1="90" x2="1364" y2="90"/><line x1="60" y1="158" x2="1364" y2="158"/>
+      <line x1="60" y1="226" x2="1364" y2="226"/><line x1="60" y1="294" x2="1364" y2="294"/>
+    </g>
+
+    <g fill="#0f3d4c" fill-opacity="0.82">
+      <rect x="100" y="210" width="38" height="84" rx="5"/><rect x="230" y="196" width="38" height="98" rx="5"/>
+      <rect x="360" y="182" width="38" height="112" rx="5"/><rect x="490" y="164" width="38" height="130" rx="5"/>
+      <rect x="620" y="152" width="38" height="142" rx="5"/><rect x="750" y="140" width="38" height="154" rx="5"/>
+      <rect x="880" y="128" width="38" height="166" rx="5"/><rect x="1010" y="114" width="38" height="180" rx="5"/>
+      <rect x="1140" y="102" width="38" height="192" rx="5"/><rect x="1270" y="92" width="38" height="202" rx="5"/>
+    </g>
+    <polyline points="119,218 249,202 379,224 509,154 639,208 769,166 899,228 1029,144 1159,128 1289,158" fill="none" stroke="#e07a5f" stroke-width="3.2"/>
+    <g fill="#ffffff" stroke="#e07a5f" stroke-width="2.6">
+      <circle cx="119" cy="218" r="5.5"/><circle cx="249" cy="202" r="5.5"/><circle cx="379" cy="224" r="5.5"/>
+      <circle cx="509" cy="154" r="5.5"/><circle cx="639" cy="208" r="5.5"/><circle cx="769" cy="166" r="5.5"/>
+      <circle cx="899" cy="228" r="5.5"/><circle cx="1029" cy="144" r="5.5"/><circle cx="1159" cy="128" r="5.5"/>
+      <circle cx="1289" cy="158" r="5.5"/>
+    </g>
+
+    <g fill="#4f6d75" font-family="Arial, sans-serif" font-size="12.5" text-anchor="middle">
+      <text x="119" y="324">BIM Fit-Out</text><text x="249" y="324">Risk Control</text>
+      <text x="379" y="324">GIS Mapping</text><text x="509" y="324">Treasury</text>
+      <text x="639" y="324">HR Ops</text><text x="769" y="324">Procurement</text>
+      <text x="899" y="324">Property Mgmt</text><text x="1029" y="324">Commercial</text>
+      <text x="1159" y="324">Design</text><text x="1289" y="324">Leasing</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 1320" role="img" aria-labelledby="title desc">
+  <title id="title">Incentive Sensitivity Analytics — Project KPI Breakdown (Reconstructed English UI)</title>
+  <desc id="desc">NDA-safe English mobile screen reconstruction in deep indigo and emerald showing realised versus projected contribution totals and paired performance and profit KPI driver cards.</desc>
+  <defs>
+    <linearGradient id="pdHdr" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1e2d5a"/>
+      <stop offset="1" stop-color="#2e5c78"/>
+    </linearGradient>
+    <filter id="pdSh" x="-12%" y="-6%" width="124%" height="114%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#152242" flood-opacity=".14"/>
+    </filter>
+  </defs>
+
+  <rect width="640" height="1320" rx="28" fill="#edf2f7"/>
+
+  <g transform="translate(82 42)" filter="url(#pdSh)">
+    <rect width="476" height="1236" rx="50" fill="#18254a"/>
+    <rect x="14" y="14" width="448" height="1208" rx="38" fill="#f6f8fb"/>
+
+    <!-- Top Nav -->
+    <rect x="14" y="14" width="448" height="72" rx="38" fill="#ffffff"/>
+    <rect x="14" y="50" width="448" height="36" fill="#ffffff"/>
+    <text x="44" y="44" fill="#18254a" font-family="Arial, sans-serif" font-size="14" font-weight="700">9:41</text>
+    <text x="44" y="72" fill="#2e5c78" font-family="Arial, sans-serif" font-size="20">‹</text>
+    <text x="238" y="72" fill="#18254a" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle">Project Contribution</text>
+
+    <!-- Banner -->
+    <rect x="14" y="86" width="448" height="148" fill="url(#pdHdr)"/>
+    <circle cx="408" cy="134" r="56" fill="#50c9a8" fill-opacity="0.16"/>
+    <text x="40" y="140" fill="#9bd8c9" font-family="Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.2">PROJECT ATTAINMENT</text>
+    <text x="40" y="176" fill="#ffffff" font-family="Arial, sans-serif" font-size="25" font-weight="700">Incentive Contribution</text>
+    <text x="40" y="204" fill="#d3e3f5" font-family="Arial, sans-serif" font-size="14">Realised vs. Target KPI Breakdown</text>
+
+    <!-- Filters -->
+    <rect x="34" y="250" width="194" height="38" rx="19" fill="#e6eef5"/>
+    <text x="131" y="274" fill="#1f3a6d" font-family="Arial, sans-serif" font-size="13.5" font-weight="600" text-anchor="middle">Sales Property  ▾</text>
+    <rect x="248" y="250" width="194" height="38" rx="19" fill="#e6eef5"/>
+    <text x="345" y="274" fill="#1f3a6d" font-family="Arial, sans-serif" font-size="13.5" font-weight="600" text-anchor="middle">City A · Co.  ▾</text>
+
+    <!-- Project Title Pill -->
+    <rect x="64" y="304" width="348" height="40" rx="20" fill="#1f3a6d"/>
+    <text x="238" y="330" fill="#ffffff" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle">Sales Property · Project Alpha</text>
+
+    <!-- Summary Card -->
+    <rect x="34" y="360" width="408" height="218" rx="16" fill="#ffffff" stroke="#d9e3ef" stroke-width="1.4"/>
+    <rect x="52" y="378" width="372" height="40" rx="10" fill="#eef6f4" stroke="#a6dbce"/>
+    <text x="68" y="403" fill="#18254a" font-family="Arial, sans-serif" font-size="14" font-weight="700">YTD Realised Contribution</text>
+    <text x="408" y="404" fill="#1f7a68" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="end">135</text>
+
+    <text x="68" y="442" fill="#4f6482" font-family="Arial, sans-serif" font-size="13.5">• Sales Performance Contribution</text>
+    <text x="408" y="442" fill="#18254a" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="end">85</text>
+    <text x="68" y="468" fill="#4f6482" font-family="Arial, sans-serif" font-size="13.5">• Sales Profit Contribution</text>
+    <text x="408" y="468" fill="#18254a" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="end">50</text>
+
+    <rect x="52" y="488" width="372" height="40" rx="10" fill="#edf2f9" stroke="#b9cce3"/>
+    <text x="68" y="513" fill="#18254a" font-family="Arial, sans-serif" font-size="14" font-weight="700">Projected Full-Year Contribution</text>
+    <text x="408" y="514" fill="#1f3a6d" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="end">435</text>
+
+    <text x="68" y="556" fill="#4f6482" font-family="Arial, sans-serif" font-size="13.5">• Performance: 260   ·   Profit: 175</text>
+
+    <!-- Section 1: Performance KPIs -->
+    <rect x="74" y="598" width="328" height="36" rx="18" fill="#2e7d6d"/>
+    <text x="238" y="621" fill="#ffffff" font-family="Arial, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle">Performance Pool · Key Drivers</text>
+
+    <rect x="34" y="648" width="408" height="132" rx="16" fill="#ffffff" stroke="#d9e3ef" stroke-width="1.4"/>
+    <line x1="238" y1="664" x2="238" y2="764" stroke="#e8eff6"/>
+    <line x1="52" y1="714" x2="424" y2="714" stroke="#e8eff6"/>
+    <text x="54" y="676" fill="#5f728f" font-family="Arial, sans-serif" font-size="12.5">YTD Contracted Sales</text>
+    <text x="54" y="702" fill="#18254a" font-family="Arial, sans-serif" font-size="18" font-weight="700">85.0 index</text>
+    <text x="256" y="676" fill="#5f728f" font-family="Arial, sans-serif" font-size="12.5">Annual Sales Target</text>
+    <text x="256" y="702" fill="#1f3a6d" font-family="Arial, sans-serif" font-size="18" font-weight="700">110.0 index</text>
+
+    <text x="54" y="740" fill="#5f728f" font-family="Arial, sans-serif" font-size="12.5">YTD Floor Area Sold</text>
+    <text x="54" y="766" fill="#18254a" font-family="Arial, sans-serif" font-size="18" font-weight="700">82.4 index</text>
+    <text x="256" y="740" fill="#5f728f" font-family="Arial, sans-serif" font-size="12.5">Annual Area Target</text>
+    <text x="256" y="766" fill="#1f3a6d" font-family="Arial, sans-serif" font-size="18" font-weight="700">100.0 index</text>
+
+    <!-- Section 2: Profit KPIs -->
+    <rect x="74" y="802" width="328" height="36" rx="18" fill="#1f3a6d"/>
+    <text x="238" y="825" fill="#ffffff" font-family="Arial, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle">Profit Pool · Cash &amp; Margin Drivers</text>
+
+    <rect x="34" y="852" width="408" height="270" rx="16" fill="#ffffff" stroke="#d9e3ef" stroke-width="1.4"/>
+    <line x1="238" y1="868" x2="238" y2="1104" stroke="#e8eff6"/>
+    <line x1="52" y1="920" x2="424" y2="920" stroke="#e8eff6"/>
+    <line x1="52" y1="986" x2="424" y2="986" stroke="#e8eff6"/>
+    <line x1="52" y1="1052" x2="424" y2="1052" stroke="#e8eff6"/>
+
+    <text x="54" y="882" fill="#5f728f" font-family="Arial, sans-serif" font-size="12.5">YTD Dynamic Profit</text>
+    <text x="54" y="908" fill="#18254a" font-family="Arial, sans-serif" font-size="18" font-weight="700">68.5 index</text>
+    <text x="256" y="882" fill="#5f728f" font-family="Arial, sans-serif" font-size="12.5">Annual Profit Target</text>
+    <text x="256" y="908" fill="#1f3a6d" font-family="Arial, sans-serif" font-size="18" font-weight="700">80.0 index</text>
+
+    <text x="54" y="948" fill="#5f728f" font-family="Arial, sans-serif" font-size="12.5">Allocated Capital Cost</text>
+    <text x="54" y="974" fill="#18254a" font-family="Arial, sans-serif" font-size="18" font-weight="700">24.0 index</text>
+    <text x="256" y="948" fill="#5f728f" font-family="Arial, sans-serif" font-size="12.5">Projected Annual Cost</text>
+    <text x="256" y="974" fill="#1f3a6d" font-family="Arial, sans-serif" font-size="18" font-weight="700">32.0 index</text>
+
+    <text x="54" y="1014" fill="#5f728f" font-family="Arial, sans-serif" font-size="12.5">Current Lifecycle Stage</text>
+    <text x="54" y="1040" fill="#1f7a68" font-family="Arial, sans-serif" font-size="14.5" font-weight="700">Breakeven → Handover</text>
+    <text x="256" y="1014" fill="#5f728f" font-family="Arial, sans-serif" font-size="12.5">Year-End Target Stage</text>
+    <text x="256" y="1040" fill="#1f3a6d" font-family="Arial, sans-serif" font-size="14.5" font-weight="700">Handover → Settlement</text>
+
+    <text x="54" y="1080" fill="#5f728f" font-family="Arial, sans-serif" font-size="12.5">Post-Investment Score</text>
+    <text x="54" y="1106" fill="#18254a" font-family="Arial, sans-serif" font-size="18" font-weight="700">88 / 100</text>
+    <text x="256" y="1080" fill="#5f728f" font-family="Arial, sans-serif" font-size="12.5">Target Post-Inv. Score</text>
+    <text x="256" y="1106" fill="#1f3a6d" font-family="Arial, sans-serif" font-size="18" font-weight="700">90 / 100</text>
+
+    <!-- Bottom Tab Bar -->
+    <rect x="14" y="1148" width="448" height="74" rx="36" fill="#ffffff"/>
+    <rect x="14" y="1148" width="448" height="28" fill="#ffffff"/>
+    <rect x="28" y="1158" width="204" height="48" rx="24" fill="#1f3a6d"/>
+    <text x="130" y="1187" fill="#ffffff" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Attainment</text>
+    <text x="342" y="1187" fill="#5f728f" font-family="Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle">What-If Simulator</text>
+  </g>
+</svg>

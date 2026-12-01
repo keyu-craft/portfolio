@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 1240" role="img" aria-labelledby="title desc">
+  <title id="title">Incentive Sensitivity Analytics — Interactive What-If Simulator (Reconstructed English UI)</title>
+  <desc id="desc">NDA-safe English mobile screen reconstruction in deep indigo and emerald showing editable KPI lever inputs, simulation button and grouped bar chart comparing realised, simulated and forecast contribution.</desc>
+  <defs>
+    <linearGradient id="simHdr" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1e2d5a"/>
+      <stop offset="1" stop-color="#2e5c78"/>
+    </linearGradient>
+    <filter id="simSh" x="-12%" y="-6%" width="124%" height="114%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#152242" flood-opacity=".14"/>
+    </filter>
+  </defs>
+
+  <rect width="640" height="1240" rx="28" fill="#edf2f7"/>
+
+  <g transform="translate(82 42)" filter="url(#simSh)">
+    <rect width="476" height="1156" rx="50" fill="#18254a"/>
+    <rect x="14" y="14" width="448" height="1128" rx="38" fill="#f6f8fb"/>
+
+    <!-- Top Nav -->
+    <rect x="14" y="14" width="448" height="72" rx="38" fill="#ffffff"/>
+    <rect x="14" y="50" width="448" height="36" fill="#ffffff"/>
+    <text x="44" y="44" fill="#18254a" font-family="Arial, sans-serif" font-size="14" font-weight="700">9:41</text>
+    <text x="44" y="72" fill="#2e5c78" font-family="Arial, sans-serif" font-size="20">‹</text>
+    <text x="238" y="72" fill="#18254a" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle">Sensitivity Simulator</text>
+
+    <!-- Banner -->
+    <rect x="14" y="86" width="448" height="148" fill="url(#simHdr)"/>
+    <circle cx="408" cy="134" r="56" fill="#50c9a8" fill-opacity="0.16"/>
+    <text x="40" y="140" fill="#9bd8c9" font-family="Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.2">SCENARIO EXPLORER</text>
+    <text x="40" y="176" fill="#ffffff" font-family="Arial, sans-serif" font-size="25" font-weight="700">What-If Sensitivity</text>
+    <text x="40" y="204" fill="#d3e3f5" font-family="Arial, sans-serif" font-size="14">Preview How Levers Shift Incentives</text>
+
+    <!-- Filter Pills -->
+    <rect x="34" y="250" width="194" height="38" rx="19" fill="#e6eef5"/>
+    <text x="131" y="274" fill="#1f3a6d" font-family="Arial, sans-serif" font-size="13.5" font-weight="600" text-anchor="middle">Sales Property  ▾</text>
+    <rect x="248" y="250" width="194" height="38" rx="19" fill="#e6eef5"/>
+    <text x="345" y="274" fill="#1f3a6d" font-family="Arial, sans-serif" font-size="13.5" font-weight="600" text-anchor="middle">City A · Co.  ▾</text>
+
+    <!-- Title Pill -->
+    <rect x="52" y="304" width="372" height="40" rx="20" fill="#2e7d6d"/>
+    <text x="238" y="330" fill="#ffffff" font-family="Arial, sans-serif" font-size="14.5" font-weight="700" text-anchor="middle">Project Alpha · Sales Property What-If</text>
+
+    <!-- 6-Row Editable Table -->
+    <rect x="34" y="360" width="408" height="296" rx="16" fill="#ffffff" stroke="#d9e3ef" stroke-width="1.4"/>
+    <rect x="34" y="360" width="408" height="40" rx="16" fill="#1f3a6d"/>
+    <rect x="34" y="382" width="408" height="18" fill="#1f3a6d"/>
+    <text x="54" y="386" fill="#ffffff" font-family="Arial, sans-serif" font-size="12" font-weight="700">Pool</text>
+    <text x="128" y="386" fill="#ffffff" font-family="Arial, sans-serif" font-size="12" font-weight="700">KPI Lever</text>
+    <text x="278" y="386" fill="#d9e6f5" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Forecast</text>
+    <text x="374" y="386" fill="#9bd8c9" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">What-If</text>
+
+    <g font-family="Arial, sans-serif" font-size="12.5">
+      <line x1="34" y1="442" x2="442" y2="442" stroke="#edf2f7"/>
+      <text x="50" y="426" fill="#5f728f">Perf.</text><text x="112" y="426" fill="#18254a">Contracted Sales</text><text x="278" y="426" fill="#5f728f" text-anchor="middle">1,550</text>
+      <rect x="322" y="408" width="104" height="26" rx="13" fill="#e4f5f0" stroke="#85cbbd"/><text x="374" y="426" fill="#1f7a68" font-weight="700" text-anchor="middle">1,720</text>
+
+      <line x1="34" y1="484" x2="442" y2="484" stroke="#edf2f7"/>
+      <text x="50" y="468" fill="#5f728f">Perf.</text><text x="112" y="468" fill="#18254a">Floor Area Sold</text><text x="278" y="468" fill="#5f728f" text-anchor="middle">1,200</text>
+      <rect x="322" y="450" width="104" height="26" rx="13" fill="#e4f5f0" stroke="#85cbbd"/><text x="374" y="468" fill="#1f7a68" font-weight="700" text-anchor="middle">1,310</text>
+
+      <line x1="34" y1="526" x2="442" y2="526" stroke="#edf2f7"/>
+      <text x="50" y="510" fill="#5f728f">Profit</text><text x="112" y="510" fill="#18254a">Post-Inv. Score</text><text x="278" y="510" fill="#5f728f" text-anchor="middle">88</text>
+      <rect x="322" y="492" width="104" height="26" rx="13" fill="#e4f5f0" stroke="#85cbbd"/><text x="374" y="510" fill="#1f7a68" font-weight="700" text-anchor="middle">94</text>
+
+      <line x1="34" y1="568" x2="442" y2="568" stroke="#edf2f7"/>
+      <text x="50" y="552" fill="#5f728f">Profit</text><text x="112" y="552" fill="#18254a">Dynamic Profit</text><text x="278" y="552" fill="#5f728f" text-anchor="middle">300</text>
+      <rect x="322" y="534" width="104" height="26" rx="13" fill="#e4f5f0" stroke="#85cbbd"/><text x="374" y="552" fill="#1f7a68" font-weight="700" text-anchor="middle">345</text>
+
+      <line x1="34" y1="610" x2="442" y2="610" stroke="#edf2f7"/>
+      <text x="50" y="594" fill="#5f728f">Profit</text><text x="112" y="594" fill="#18254a">Capital Cost</text><text x="278" y="594" fill="#5f728f" text-anchor="middle">100</text>
+      <rect x="322" y="576" width="104" height="26" rx="13" fill="#e4f5f0" stroke="#85cbbd"/><text x="374" y="594" fill="#1f7a68" font-weight="700" text-anchor="middle">92</text>
+
+      <text x="50" y="636" fill="#5f728f">Profit</text><text x="112" y="636" fill="#18254a">Lifecycle Stage</text><text x="278" y="636" fill="#5f728f" text-anchor="middle">Handover</text>
+      <rect x="322" y="618" width="104" height="26" rx="13" fill="#e4f5f0" stroke="#85cbbd"/><text x="374" y="636" fill="#1f7a68" font-weight="700" text-anchor="middle">Settlement</text>
+    </g>
+
+    <!-- Calculate Button -->
+    <rect x="148" y="676" width="180" height="42" rx="21" fill="#1f3a6d"/>
+    <text x="238" y="702" fill="#ffffff" font-family="Arial, sans-serif" font-size="14.5" font-weight="700" text-anchor="middle">Run Simulation</text>
+
+    <!-- Simulation Result Chart -->
+    <rect x="34" y="738" width="408" height="306" rx="16" fill="#ffffff" stroke="#d9e3ef" stroke-width="1.4"/>
+    <text x="238" y="772" fill="#18254a" font-family="Arial, sans-serif" font-size="15.5" font-weight="700" text-anchor="middle">Simulated Contribution Comparison</text>
+
+    <rect x="78" y="790" width="12" height="12" rx="3" fill="#9fb5d1"/><text x="96" y="801" fill="#4f6482" font-family="Arial, sans-serif" font-size="12.5">Realised</text>
+    <rect x="180" y="790" width="12" height="12" rx="3" fill="#2e7d6d"/><text x="198" y="801" fill="#1f7a68" font-family="Arial, sans-serif" font-size="12.5" font-weight="700">What-If</text>
+    <rect x="282" y="790" width="12" height="12" rx="3" fill="#1f3a6d"/><text x="300" y="801" fill="#4f6482" font-family="Arial, sans-serif" font-size="12.5">Forecast</text>
+
+    <g stroke="#e8eff6" stroke-width="1.2">
+      <line x1="72" y1="836" x2="416" y2="836"/>
+      <line x1="72" y1="888" x2="416" y2="888"/>
+      <line x1="72" y1="940" x2="416" y2="940"/>
+      <line x1="72" y1="992" x2="416" y2="992" stroke="#c8d6e5" stroke-width="1.6"/>
+    </g>
+    <g fill="#6b7e99" font-family="Arial, sans-serif" font-size="11.5" text-anchor="end">
+      <text x="64" y="840">500</text><text x="64" y="892">350</text><text x="64" y="944">200</text><text x="64" y="996">0</text>
+    </g>
+
+    <!-- Grouped Bars -->
+    <!-- Performance -->
+    <rect x="92" y="924" width="22" height="68" rx="4" fill="#9fb5d1"/>
+    <rect x="118" y="876" width="22" height="116" rx="4" fill="#2e7d6d"/>
+    <rect x="144" y="896" width="22" height="96" rx="4" fill="#1f3a6d"/>
+    <text x="129" y="1020" fill="#4f6482" font-family="Arial, sans-serif" font-size="12" text-anchor="middle">Performance</text>
+
+    <!-- Profit -->
+    <rect x="206" y="942" width="22" height="50" rx="4" fill="#9fb5d1"/>
+    <rect x="232" y="894" width="22" height="98" rx="4" fill="#2e7d6d"/>
+    <rect x="258" y="916" width="22" height="76" rx="4" fill="#1f3a6d"/>
+    <text x="243" y="1020" fill="#4f6482" font-family="Arial, sans-serif" font-size="12" text-anchor="middle">Profit</text>
+
+    <!-- Total -->
+    <rect x="320" y="912" width="22" height="80" rx="4" fill="#9fb5d1"/>
+    <rect x="346" y="844" width="22" height="148" rx="4" fill="#2e7d6d"/>
+    <rect x="372" y="874" width="22" height="118" rx="4" fill="#1f3a6d"/>
+    <text x="357" y="1020" fill="#18254a" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Total Score</text>
+
+    <!-- Bottom Tab Bar -->
+    <rect x="14" y="1068" width="448" height="74" rx="36" fill="#ffffff"/>
+    <rect x="14" y="1068" width="448" height="28" fill="#ffffff"/>
+    <text x="130" y="1107" fill="#5f728f" font-family="Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle">Attainment</text>
+    <rect x="244" y="1078" width="204" height="48" rx="24" fill="#2e7d6d"/>
+    <text x="346" y="1107" fill="#ffffff" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">What-If Simulator</text>
+  </g>
+</svg>

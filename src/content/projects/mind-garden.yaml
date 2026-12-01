@@ -1,124 +1,304 @@
-order: 2
+order: 3
 featured: true
-status: draft
+status: ready
 accent: green
 title: Mind Garden
-subtitle: A gentler way to capture and revisit reflection
+subtitle: Multimodal reflection and symbolic emotional visualisation
 eyebrow: UX Research · Interaction Design
-summary: A mobile journal that turns text, voice and photo entries into a navigable garden while keeping interpretation and emotional control with the user.
+summary: A local-first mobile journaling app that lowers capture friction and turns private text, voice and photo entries into growing flowers, making emotional reflection calm and rewarding.
 capabilities:
-  - Research synthesis
-  - Task modelling
+  - UX research
+  - Interaction design
   - Usability evaluation
 period: February–June 2026
-context: Master's HCI course project at UPM
+context: M.Sc. HCID project at UPM (plus Oct 2026 Mini Program extension)
 team: Three-person graduate team
-role: Core team member focused on research synthesis, task modelling and evaluation analysis
+role: UX researcher and product designer leading persona & task modelling, tablet concept prototyping, usability evaluation metrics, UEQ/diagnostic analysis and product roadmap
 contribution:
-  - Synthesised nine contextual sessions into three behavioural personas and two task models.
-  - Contributed to competing concepts and the functional high-fidelity prototype.
-  - Designed and analysed two usability studies using task measures, SUS, UEQ and qualitative evidence.
+  - Co-conducted 9 retrospective contextual interviews without intruding on live private journaling, and authored the three personas (Maya, Alex, Lucía) plus both hierarchical task models.
+  - Designed the competing Tablet Multimedia Archive lo-fi prototype and evaluation protocol; comparative testing (n = 7) exposed a 6.7x higher error rate and 22.5-point SUS gap, decisively validating the mobile garden pivot.
+  - Co-built the running React PWA and led hi-fi UEQ, impression and usability triage analysis (n = 8; SUS 90.9, 5/6 UEQ scales Excellent), translating Dependability gaps into v1 fixes.
+  - Independently extended the validated flows into a WeChat Mini Program PRD (v0.3) with explicit draft-vs-saved states and a privacy-first, opt-in AI summary concept.
 methods:
-  - Semi-structured interviews
-  - Retrospective contextual walkthroughs
-  - Personas and task analysis
-  - Comparative usability testing
-  - Think-aloud
-  - SUS and UEQ
+  - Retrospective contextual inquiry (n = 9)
+  - Personas, journey & task modelling
+  - Competing lo-fi prototypes
+  - Comparative usability testing (n = 7)
+  - Live React PWA evaluation (n = 8)
+  - Think-aloud, SUS & UEQ benchmarks
 tools:
   - Figma
-  - React and TypeScript
-  - Dexie and IndexedDB
-  - Vite PWA
-challenge: Reflection is private and emotionally sensitive; people need low-friction capture but may stop because of disrupted routines, privacy concerns or discomfort revisiting raw negative thoughts.
-approach: The team studied real reflection habits, compared a mobile garden with a tablet archive, selected the better-fitting mental model and evaluated a functional mobile PWA in a second study.
-outcome: A runnable offline-first prototype with strong short-task usability evidence, plus a prioritised backlog for privacy, save feedback, retrieval and technical reliability.
+  - React Progressive Web App (local-first)
+  - Quantitative SUS & UEQ analysis
+challenge: People value emotional reflection, yet blank-page pressure, disrupted routines, privacy fears and the emotional sting of re-reading raw negative entries cause most journaling habits to collapse quickly.
+approach: We ran retrospective contextual interviews to respect emotional boundaries, tested two genuinely opposing mental models (mobile flower garden vs. tablet archive) in low fidelity, built and evaluated the winning mobile concept as a real local-first React PWA, and translated its diagnostic gaps into a follow-on Mini Program specification.
+outcome: Validated a calm, mobile-first reflection model achieving 100% task completion, SUS 90.9 (top 10% tier) and Excellent UEQ ratings across five dimensions, while pinpointing visible privacy cues and save-button clarity as the top v1 priorities.
 narrative:
-  hidden: Fragmented emotional notes, interrupted habits and the burden of revisiting raw negative entries.
-  madeVisible: Each entry becomes a plant connected to its original text, voice or photo and organised by date.
-  decision: Keep the garden metaphor, but avoid automated interpretation claims and strengthen privacy, retrieval and save feedback.
+  hidden: Blank-page pressure, fragile habits and the "Cringe" barrier that makes people dread re-reading raw past notes.
+  madeVisible: A symbolic wooden garden bed where every text, voice or photo entry grows into a distinct flower, softening emotional retrospection.
+  decision: Drop the tablet archive after comparative testing exposed 6.7x more capture errors and a 22.5-point SUS drop, then focus v1 fixes on save clarity and visible local-first privacy.
 evidence:
-  - id: contextual-research
-    label: Contextual research
-    value: 9 sessions
-    interpretation: Privacy, habit fragility and emotional review mattered more than blank-page anxiety.
-  - id: lofi-study
-    label: Comparative LoFi study
-    value: 7 participants · 100% task completion
-    interpretation: The mobile garden better matched expectations for immediate capture and lightweight feedback.
-  - id: hifi-study
-    label: HiFi usability study
-    value: 8 participants · SUS 90.94
-    interpretation: Both tasks were completed, while privacy language, save feedback and reliability still needed work.
+  - id: inquiry-scale
+    label: Context of use
+    value: 9 interviews · 3 personas
+    interpretation: Retrospective contextual inquiry (4 online, 5 in-person) mapped three distinct reflection rhythms and two core tasks without observing private writing live.
+  - id: lofi-pivot
+    label: Lo-fi comparative pivot
+    value: SUS 91.1 vs. 68.6 · 6.7x fewer errors
+    interpretation: Across 7 participants, the mobile garden achieved 100% completion and 6/7 user preference, while the tablet archive's two-step media upload caused a catastrophe-level failure.
+  - id: hifi-benchmarks
+    label: Hi-fi PWA evaluation
+    value: SUS 90.9 · 5/6 UEQ Excellent
+    interpretation: Tested on a running React PWA (n = 8); Perspicuity (2.50) and Attractiveness (2.44) excelled, while Dependability (1.56, Good) exposed invisible privacy assurances and ambiguous save copy.
 sections:
-  - id: research
-    eyebrow: Research decision
-    title: Study private behaviour without intruding on it
-    summary: Retrospective walkthroughs captured context while respecting participants' emotional and privacy boundaries.
+  - id: problem
+    eyebrow: The problem
+    title: Why reflection habits fail before the first sentence
+    summary: Most participants considered reflection a high priority, yet nearly four in five had started and abandoned a journal.
     paragraphs:
-      - Instead of observing people while they wrote sensitive entries, the team asked them to reconstruct recent reflection moments. Across nine sessions, the recurring tension was not a lack of prompts but the combination of privacy, fragile routines and the emotional cost of reopening unprocessed notes; those findings shaped the capture and review model.
-    evidence:
-      - contextual-research
+      - >-
+        Watching someone write a genuine diary entry in real time would cross personal boundaries and distort the very behaviour we needed to understand. Instead, our team ran nine retrospective contextual interviews (five in person, four online), asking participants to walk us through recent moments when they processed heavy emotions.
+      - >-
+        The demand for reflection was unmistakable: 78% rated intentional reflection 4 out of 5 in importance, and 67% felt the urge to process thoughts at least once a week. Yet 78% had started a journaling habit and later quit. Four recurring friction points explained why:
+    bullets:
+      - "Habit blockers and blank-page pressure: Life transitions such as moving, travel or heavy workload break routines quickly, and long empty text boxes feel exhausting when emotions are already high."
+      - "Simplicity over features: 55% prized speed and simplicity above all else. Multi-featured note apps felt cluttered; 44% already reached for their phone first to capture quick keywords or voice memos before thoughts faded."
+      - "The 'Cringe' barrier: Re-reading raw, unfiltered past notes often felt awkward or emotionally 'horrible'. 22% refused to revisit past entries altogether to protect their current mood."
+      - "Privacy anxiety: Any uncertainty about who might see an entry triggered self-censorship and performative writing, defeating the purpose of honest reflection."
+    evidence: []
+    media: []
+  - id: users
+    eyebrow: Users, personas & tasks
+    title: Three reflection styles, two core workflows
+    summary: Grounding the design in distinct behavioural rhythms prevented us from building only for daily diarists.
+    paragraphs:
+      - >-
+        From the nine contextual interviews, I synthesised three primary personas and two hierarchical task models covering both sides of the reflection loop: capturing emotions in the moment (Task 1) and revisiting past days without reliving their full emotional weight (Task 2).
+    table:
+      caption: Three research personas synthesised from the nine retrospective contextual interviews.
+      headers:
+        - Persona
+        - Reflection rhythm
+        - Primary need
+        - Core blocker
+      rows:
+        - - Maya · The Ritual Reflector
+          - Daily evening wellness routine (notebook + voice/AI experiments)
+          - A private, non-judgemental space to externalise thoughts and gain clarity
+          - Fear of someone reading her entries causes self-censorship
+        - - Alex · The Creative Processor
+          - Irregular, emotion-triggered expression (poems, music, stickers, visuals)
+          - Multimodal freedom to turn raw anger or frustration into tangible, manageable form
+          - Rigid text-only templates and reluctance to revisit raw, painful recordings
+        - - Lucía · The Threshold Journaler
+          - Reactive bursts when emotions overflow, fading again within weeks
+          - Low-friction entry (voice, bullets, keywords) and visible signs of emotional progress
+          - Guilt over broken streaks and fear of reopening dark entries
+    evidence: []
+    mediaLayout: stack
     media:
-      - research-to-design
+      - journey-map
+      - task-models
   - id: concepts
-    eyebrow: Competing models
-    title: Immediate release or structured archive?
-    summary: Two prototypes tested different assumptions instead of only comparing visual treatments.
+    eyebrow: Competing lo-fi concepts
+    title: Two mental models, one decisive usability pivot
+    summary: Rather than debating aesthetics on one layout, we pitted a mobile flower garden against a tablet multimedia archive.
     paragraphs:
-      - The mobile garden prioritised immediate capture and lightweight emotional feedback, while the tablet archive prioritised structured multimedia review. Seven participants completed both concepts' tasks; the garden better matched the need to record in the moment, so the team carried that mental model forward rather than merging two incompatible experiences.
-    evidence:
-      - lofi-study
+      - >-
+        Our research exposed a genuine design tension. Roughly a third of participants combined quick phone capture with deeper review later, raising a strategic question: should Mind Garden prioritise instant one-handed emotional release on a phone, or structured multimedia organising on a tablet?
+      - >-
+        We built two genuinely different low-fidelity prototypes and ran a counterbalanced comparative think-aloud study (n = 7, ages 21 to 30, spanning all three personas). Prototype 1 (Phone) centred on a single wooden garden bed where text, voice or photo entries grow into flowers. Prototype 2 (Tablet), which I designed, paired a persistent split-screen calendar with a rich-text editor and dedicated media library.
+      - >-
+        The comparative data settled the debate immediately. On Task 1 (documenting a day's ups and downs with text, voice and photo), the tablet's two-step media flow ("upload to library, then attach to entry") triggered a catastrophe-level failure for one participant and up to 26 mistakes for another, yielding a 6.7x higher error rate and a 22.5-point SUS deficit. Meanwhile, six of seven participants preferred the phone prototype (zero chose the tablet), and five of seven explicitly praised the flower metaphor for turning heavy feelings into a calm, rewarding ritual.
+    table:
+      caption: Comparative low-fidelity usability results (n = 7, counterbalanced think-aloud evaluation).
+      headers:
+        - Metric
+        - Prototype 1 (Phone · Garden)
+        - Prototype 2 (Tablet · Archive)
+      rows:
+        - - Task 1 completion rate
+          - 100% (7 / 7)
+          - 85.7% (6 / 7; 1 failure)
+        - - Task 1 average mistakes
+          - "2.14"
+          - 14.43 (6.7x higher)
+        - - Task 1 efficiency ratio
+          - 1.19x optimal
+          - 2.35x optimal
+        - - Task 2 completion & avg. mistakes
+          - 100% · 0.86 mistakes
+          - 100% · 0.14 mistakes
+        - - System Usability Scale (SUS)
+          - 91.1 (Excellent, SD 4.0)
+          - 68.6 (OK, SD 18.9)
+        - - User preference
+          - 6 / 7 participants
+          - 0 / 7 (1 no clear preference)
+        - - Highest issue severity
+          - Minor & cosmetic only
+          - 1 Catastrophe, 2 Major
+    evidence: []
+    mediaLayout: two-over-one
     media:
-      - lofi-comparison
+      - lofi-phone
+      - lofi-tablet
+      - lofi-mistakes
+  - id: solution
+    eyebrow: Architecture & hi-fi solution
+    title: A calm, local-first React PWA anchored around one screen
+    summary: We dropped the tablet archive cleanly, kept its one clear strength (a scannable monthly calendar), and built the mobile garden as a working Progressive Web App.
+    paragraphs:
+      - >-
+        Rather than testing a linear Figma click-through that hides real mobile interaction friction, our team implemented Mind Garden as an actual React Progressive Web App. All entries, voice recordings and photos live strictly in local on-device storage with no remote server, aligning the technical architecture with Need 3 (Security).
+      - >-
+        The information architecture stays deliberately flat: every interaction radiates from a single hub, the Garden View, branching one level deep into All entries, Individual entry, Calendar or Photo details.
+    features:
+      - label: ZERO-FRICTION MULTIMODAL CAPTURE
+        body: Text input, camera capture and voice recording sit permanently at the bottom of the Garden View, mirroring how participants already sent themselves quick notes in messaging apps without opening menus or formatting toolbars.
+      - label: SYMBOLIC FLOWER VISUALISATION
+        body: Each saved reflection plants a distinct botanical illustration in today's wooden garden bed, such as Thistle for anxiety, Bluebell for melancholy or Forget-me-not for sadness. Users see emotional texture at a glance without confronting a wall of raw negative prose.
+      - label: GENTLE, LAYERED RETROSPECTION
+        body: Tapping the date pill opens a clean monthly calendar with subtle entry dots. Selecting a past date restores that day's garden first; raw notes stay tucked inside the expandable 'All entries' sheet until the user explicitly chooses to read them.
+      - label: LOCAL-FIRST BY DESIGN
+        body: Running as a browser-based PWA with zero server uploads removes login friction and prevents third-party data exposure, keeping private emotional records strictly on the user's own device.
+    evidence: []
+    mediaLayout: one-over-two
+    media:
+      - navigation-map
+      - hifi-capture
+      - hifi-reflection
   - id: validation
-    eyebrow: Functional prototype
-    title: Validate the metaphor without overstating the outcome
-    summary: The second study supported usability and appeal, not mental-health impact or automated emotion understanding.
+    eyebrow: Evaluation & diagnostics
+    title: Testing the running app and unpacking what went wrong
+    summary: High benchmark scores confirmed the concept worked; the weak spots showed exactly what v1 needed to fix.
     paragraphs:
-      - A functional offline-first PWA let eight participants test the actual save and retrieval flow. The SUS score and task completion supported short-task usability, while privacy language, save confirmation and reliability remained concrete design risks; the findings did not justify claims about long-term wellbeing or AI interpretation.
-    evidence:
-      - hifi-study
+      - >-
+        We evaluated the live React PWA with eight participants (ages 22 to 34, covering two Maya, two Alex and four Lucía profiles) across the same two core tasks. All eight participants completed both tasks unassisted, Task 1 average mistakes fell by more than half (from 2.14 in lo-fi to 1.00), and SUS held steady at 90.94 (top 10% tier, with 8/8 rating the app easy to use, easy to learn and confidence-inspiring).
+      - >-
+        On the 26-item User Experience Questionnaire (UEQ), five of six scales reached the Excellent benchmark: Perspicuity (2.50), Attractiveness (2.44), Efficiency (1.97), Stimulation (1.94) and Novelty (1.69). Dependability landed lower at 1.56 (Good), and our qualitative analysis explained why.
+    table:
+      caption: High-fidelity React PWA evaluation summary (n = 8, live mobile browser sessions).
+      headers:
+        - Dimension
+        - Hi-fi result
+        - Benchmark & diagnostic takeaway
+      rows:
+        - - Task completion (T1 & T2)
+          - 100% (8 / 8)
+          - Every participant completed capture and retrospection unassisted
+        - - Task 1 average mistakes
+          - "1.00 (down from 2.14 lo-fi)"
+          - 53% reduction in capture errors after moving to the live mobile UI
+        - - Task 2 average mistakes
+          - "1.12 (vs. 0.86 lo-fi)"
+          - Driven mostly by curious exploration of the live garden rather than confusion
+        - - Efficiency (time / actions)
+          - 1.4x / 1.8x (T1) · 1.3x / 1.6x (T2)
+          - Smooth overall flow with minor hesitation around save and entry affordances
+        - - System Usability Scale (SUS)
+          - 90.94 (SD 7.90)
+          - Excellent (top 10% tier); 8/8 felt confident using the app
+        - - UEQ (5 scales)
+          - Perspicuity 2.50 · Attractiveness 2.44 · Efficiency 1.97 · Stimulation 1.94 · Novelty 1.69
+          - All five scales scored in the Excellent benchmark band
+        - - UEQ Dependability
+          - "1.56 (Good)"
+          - Lowest scale, pulled down mainly by the 'secure' item due to invisible privacy cues
+    bullets:
+      - "Ambiguous 'Plant' save control (4/8 participants): Half of participants hesitated before tapping 'Plant' on voice or text entries, unsure whether it meant save or a purely decorative metaphor."
+      - "Invisible privacy architecture (4/8 participants): Although data never left the device, nothing in the interface communicated that guarantee, directly lowering perceived security and UEQ Dependability."
+      - "Low affordance on past-entry triggers (4/8 participants): Half took a longer valid path in Task 2 because the muted 'read all entries' text and tappable flowers did not clearly signal interactivity."
+      - "Live-code edge cases: Minor PWA bugs (text newline behaviour and audio playback glitches) appeared in real browser testing and were logged for immediate remediation."
+    evidence: []
     media:
-      - garden
-      - validation
+      - ueq-benchmark
+  - id: roadmap
+    eyebrow: Product evolution
+    title: From diagnostic fixes to a WeChat Mini Program roadmap
+    summary: Turning usability evidence into concrete v1 engineering tickets and a zero-install mobile product spec.
+    paragraphs:
+      - >-
+        Our team converted the hi-fi findings into four prioritised v1 fixes: resolve the PWA audio and text bugs, add an explicit local-storage privacy explanation and data-export control, pair the 'Plant' button with a clear save cue and first-use tooltip, and elevate the visual affordance of individual flowers and the 'read all entries' trigger.
+      - >-
+        After the course, I extended Mind Garden independently into a lightweight WeChat Mini Program PRD (v0.3). Because many East Asian users already process thoughts by sending self-messages inside WeChat, a zero-install Mini Program removes the last adoption hurdle. The spec formalises explicit Draft versus Planted states, lightweight tagging, and an opt-in, consent-governed AI reflection summary concept designed to stay strictly transparent and user-controlled.
+    evidence: []
+    media: []
 media:
-  - id: garden
+  - id: hero-evolution
     type: image
-    src: /images/projects/mind-garden/garden-with-entries.webp
-    alt: Mind Garden interface showing three flower entries growing in a wooden garden bed.
+    src: /images/projects/mind-garden/p02-hero-evolution.webp
+    alt: Side-by-side evolution from the low-fidelity Mind Garden wireframe to the running local-first React Progressive Web App showing blooming flowers in a wooden garden bed.
+    caption: From low-fidelity concept (SUS 91.1) to a running, local-first React PWA (SUS 90.9). Click to zoom.
     role: hero
-  - id: research-to-design
-    type: diagram
-    src: /images/projects/mind-garden/research-to-design.svg
-    alt: Research findings mapped to design responses for capture, privacy and later review.
+  - id: journey-map
+    type: image
+    src: /images/projects/mind-garden/p02-journey-map.webp
+    alt: User Journey Map for Alex tracing four stages from Emotional Trigger and Gathering Thoughts to Expression and Visual Retrospection, with an emotional curve rising from Overwhelmed to Reflective and Safe.
+    caption: User Journey Map for Alex showing how creative expression shifts users from overwhelmed to reflective and safe. Click to zoom.
     role: process
-  - id: lofi-comparison
-    type: diagram
-    src: /images/projects/mind-garden/lofi-comparison.svg
-    alt: Comparison of the mobile garden and tablet multimedia archive concepts.
+  - id: task-models
+    type: image
+    src: /images/projects/mind-garden/p02-task-models.webp
+    alt: Hierarchical task models for Task 1 (Journaling and Reflection across physical notebook and digital paths) and Task 2 (Review and Retrospection by date or keyword).
+    caption: Hierarchical task models authored from the contextual inquiry covering daily capture and later retrospection. Click to zoom.
+    role: process
+  - id: lofi-phone
+    type: image
+    src: /images/projects/mind-garden/p02-lofi-phone.webp
+    alt: Four low-fidelity wireframes for Prototype 1 (Phone Mind Garden) showing quick text capture with Plant button, monthly calendar picker, symbolic garden view and full day entry screen.
+    caption: Prototype 1 (Phone · Mind Garden) low-fidelity wireframes prioritising one-handed capture and symbolic reflection. Click to zoom.
+    role: process
+  - id: lofi-tablet
+    type: image
+    src: /images/projects/mind-garden/p02-lofi-tablet.webp
+    alt: Low-fidelity wireframe for Prototype 2 (Tablet Multimedia Archive) showing a split-screen calendar, rich-text editor toolbar, Save button and separate Media tab.
+    caption: Prototype 2 (Tablet · Multimedia Archive), designed to test whether structured desktop-style organising outperformed mobile immediacy. Click to zoom.
+    role: process
+  - id: lofi-mistakes
+    type: image
+    src: /images/projects/mind-garden/p02-lofi-mistakes.webp
+    alt: Side-by-side bar charts comparing mistakes per participant on Task 1 and Task 2 for Prototype 1 (0 to 6 mistakes) versus Prototype 2 (up to 26 mistakes on Task 1).
+    caption: Per-participant mistake counts across both tasks in lo-fi testing (n = 7), showing the 6.7x error gap caused by the tablet's two-step media upload. Click to zoom.
     role: evidence
-  - id: validation
-    type: diagram
-    src: /images/projects/mind-garden/validation.svg
-    alt: Summary of the high-fidelity usability results and remaining issues.
+  - id: navigation-map
+    type: image
+    src: /images/projects/mind-garden/p02-navigation-map.webp
+    alt: Flat hub-and-spoke navigation map showing Garden View branching directly to All entries, Individual entry, Calendar and Photo details.
+    caption: Flat one-level navigation map keeping the Garden View as the calm anchor for every action. Click to zoom.
+    role: process
+  - id: hifi-capture
+    type: image
+    src: /images/projects/mind-garden/p02-hifi-capture.webp
+    alt: Four high-fidelity screenshots of Mind Garden Task 1 showing voice recording with the Plant button, text entry, native camera capture and three planted flowers in the wooden bed.
+    caption: High-fidelity Task 1 capture flow in the live React PWA across voice, text and photo inputs. Click to zoom.
+    role: outcome
+  - id: hifi-reflection
+    type: image
+    src: /images/projects/mind-garden/p02-hifi-reflection.webp
+    alt: Four high-fidelity screenshots of Mind Garden Task 2 showing today's garden, the January 2026 calendar picker, a past day's garden and the All entries sheet listing Thistle, Bluebell and Forget-me-not entries.
+    caption: High-fidelity Task 2 retrospection flow moving gently from calendar dots to past flowers and optional raw text. Click to zoom.
+    role: outcome
+  - id: ueq-benchmark
+    type: image
+    src: /images/projects/mind-garden/p02-ueq-benchmark.webp
+    alt: UEQ results table and benchmark chart showing Excellent scores on Perspicuity (2.50), Attractiveness (2.44), Efficiency (1.97), Stimulation (1.94) and Novelty (1.69), and Good on Dependability (1.56).
+    caption: Official UEQ benchmark profile (n = 8) highlighting five Excellent scales alongside the Dependability dip tied to perceived security. Click to zoom.
     role: evidence
 limitations:
-  - The studies were short and did not measure long-term habit formation or wellbeing.
-  - AI emotion analysis is scaffolded but inactive; plants are currently assigned randomly.
-  - Seeded emotion labels are interface fixtures, not automated inference results.
+  - Short moderated test sessions validated immediate learnability, usability and emotional appeal rather than multi-week habit retention or clinical wellbeing outcomes.
+  - "Testing a real, freely navigable React PWA against a guided low-fidelity wireframe created a methodological tension: participants naturally explored unscripted features out of curiosity, slightly inflating Task 2 action counts."
+  - The WeChat Mini Program PRD and opt-in AI summary concept remain scoped product specifications rather than deployed production inference features.
 nextSteps:
-  - Run a two-to-four-week diary study with intended users.
-  - Strengthen privacy communication, save confirmation and content retrieval.
-  - Evaluate any future AI interpretation separately for error, overreach and user control.
+  - "If I were doing this today (make privacy visible on screen one): Building local-first storage is only half the job. I would surface a clear 'Stored only on this device' trust cue during onboarding and in settings so perceived security matches the underlying architecture."
+  - "If I were doing this today (longitudinal & native-language validation): Recruiting non-UX participants in English while based in Madrid taught me how strongly language and local networks shape research effort. Next, I would run a 2-to-4-week diary study in participants' native languages to measure whether the flower metaphor sustains reflection after initial novelty fades."
 links:
   demo: https://mindgardenjournal.up.railway.app
 publication:
   visibility: public
-  permission: pending
+  permission: confirmed
   notes:
-    - Confirm team attribution and shared-asset permission.
-    - Confirm whether the Railway demo should remain public.
+    - Academic HCID team project (UPM Team 02) with participant identities anonymised.
 seo:
-  title: Mind Garden — Reflection and Journaling UX Case Study
-  description: A research-led mobile journaling concept that turns entries into a garden people can revisit.
+  title: Mind Garden — UX Research & Interaction Design Case Study
+  description: A research-led, local-first mobile journaling PWA that turns private reflections into growing flowers, validated through contextual inquiry, comparative lo-fi pivoting and SUS/UEQ evaluation.

@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 620" width="1320" height="620" role="img" aria-labelledby="title desc">
+  <title id="title">ShopLab Controlled Experiment Protocol and Five-Set Analysis Pipeline</title>
+  <desc id="desc">Four-stage experimental workflow from consent and variable isolation through balanced random assignment (N=66) into One-Page (A) and Three-Step (B) conditions to Python non-parametric and sensitivity analysis.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f7f9fc; }
+      .panel { fill: #ffffff; stroke: #d7e0ec; stroke-width: 1.5; rx: 14; }
+      .panel-a { fill: #f4f7ff; stroke: #9db6f7; stroke-width: 1.5; rx: 12; }
+      .panel-b { fill: #f1fbf9; stroke: #8cd3c6; stroke-width: 1.5; rx: 12; }
+      .panel-neutral { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.25; rx: 10; }
+      .title { font: 700 20px "Inter", "Helvetica Neue", Arial, sans-serif; fill: #0f172a; }
+      .subtitle { font: 500 13px "Inter", "Helvetica Neue", Arial, sans-serif; fill: #475569; }
+      .step-num { font: 700 11px "Inter", "Helvetica Neue", Arial, sans-serif; fill: #475569; letter-spacing: 0.08em; }
+      .h3 { font: 700 15px "Inter", "Helvetica Neue", Arial, sans-serif; fill: #0f172a; }
+      .h3-a { font: 700 14.5px "Inter", "Helvetica Neue", Arial, sans-serif; fill: #1e40af; }
+      .h3-b { font: 700 14.5px "Inter", "Helvetica Neue", Arial, sans-serif; fill: #0f766e; }
+      .body { font: 500 12.5px "Inter", "Helvetica Neue", Arial, sans-serif; fill: #334155; }
+      .small { font: 500 11.5px "Inter", "Helvetica Neue", Arial, sans-serif; fill: #64748b; }
+      .badge { font: 700 11.5px "Inter", "Helvetica Neue", Arial, sans-serif; fill: #ffffff; }
+      .arrow { stroke: #64748b; stroke-width: 2; fill: none; }
+      .arrow-a { stroke: #3b82f6; stroke-width: 2; fill: none; }
+      .arrow-b { stroke: #0d9488; stroke-width: 2; fill: none; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1L10 5L0 9Z" fill="#64748b"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1L10 5L0 9Z" fill="#3b82f6"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1L10 5L0 9Z" fill="#0d9488"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1320" height="620" rx="18"/>
+
+  <!-- Header -->
+  <text x="40" y="44" class="title">ShopLab Experimental Protocol &amp; Five-Set Analysis Pipeline</text>
+  <text x="40" y="66" class="subtitle">Randomised between-subjects smartphone experiment isolating layout structure from branding, content and typing speed</text>
+
+  <!-- Stage 1: Entry & Controlled Constants -->
+  <rect class="panel" x="40" y="92" width="270" height="488" rx="14"/>
+  <text x="62" y="120" class="step-num">01 · ENTRY &amp; CONFOUND CONTROL</text>
+  <text x="62" y="144" class="h3">Remote Mobile Consent</text>
+  <text x="62" y="166" class="body">• Adults (18+) on own phones</text>
+  <text x="62" y="186" class="body">• Explicit opt-in consent box</text>
+  <text x="62" y="206" class="body">• Client UUID · Zero PII / IP</text>
+
+  <line x1="62" y1="228" x2="288" y2="228" stroke="#e2e8f0" stroke-width="1.2"/>
+
+  <text x="62" y="256" class="h3">Variables Held Constant</text>
+  <rect class="panel-neutral" x="62" y="270" width="226" height="58" rx="10"/>
+  <text x="76" y="294" class="h3" style="font-size:13px">Fictional Store &amp; Styling</text>
+  <text x="76" y="314" class="small">Identical ShopLab UI &amp; colours</text>
+
+  <rect class="panel-neutral" x="62" y="340" width="226" height="58" rx="10"/>
+  <text x="76" y="364" class="h3" style="font-size:13px">Pre-Loaded Cart Item</text>
+  <text x="76" y="384" class="small">Classic White T-Shirt (€28.98)</text>
+
+  <rect class="panel-neutral" x="62" y="410" width="226" height="58" rx="10"/>
+  <text x="76" y="434" class="h3" style="font-size:13px">10 Identical Form Fields</text>
+  <text x="76" y="454" class="small">Same order · Country preset Spain</text>
+
+  <rect class="panel-neutral" x="62" y="480" width="226" height="76" rx="10"/>
+  <text x="76" y="504" class="h3" style="font-size:13px">Tap-to-Fill Input Control</text>
+  <text x="76" y="524" class="small">Tap populates fictional data,</text>
+  <text x="76" y="542" class="small">removing mobile typing speed</text>
+
+  <!-- Stage 2: Randomisation -->
+  <rect class="panel" x="356" y="254" width="150" height="164" rx="14"/>
+  <text x="431" y="284" class="step-num" text-anchor="middle">02 · ALLOCATION</text>
+  <rect x="376" y="298" width="110" height="32" rx="16" fill="#0f172a"/>
+  <text x="431" y="319" class="badge" text-anchor="middle">N = 66 Sessions</text>
+  <text x="431" y="352" class="h3" style="font-size:13.5px" text-anchor="middle">Balanced Random</text>
+  <text x="431" y="370" class="h3" style="font-size:13.5px" text-anchor="middle">Assignment</text>
+  <text x="431" y="394" class="small" text-anchor="middle">Between-subjects</text>
+
+  <!-- Arrow 01 -> 02 -->
+  <path class="arrow" d="M 310 336 L 352 336" marker-end="url(#arr-slate)"/>
+
+  <!-- Stage 3: Two Manipulated Conditions -->
+  <rect class="panel-a" x="556" y="92" width="320" height="226" rx="14"/>
+  <text x="578" y="120" class="step-num" style="fill:#1e40af">03A · CONDITION A (CONTROL)</text>
+  <text x="578" y="146" class="h3-a">One-Page Scrollable Checkout</text>
+  <text x="578" y="172" class="body">• All 10 fields + summary on 1 screen</text>
+  <text x="578" y="194" class="body">• Single green Place Order CTA</text>
+  <text x="578" y="216" class="body">• Structural minimum: 10 taps</text>
+  <rect x="578" y="236" width="276" height="62" rx="10" fill="#ffffff" stroke="#bfdbfe"/>
+  <text x="594" y="260" class="h3-a" style="font-size:13px">Assigned: 32 · Completed: 28 (87.5%)</text>
+  <text x="594" y="282" class="small">Median time: 28.47 s (IQR 29.17 s)</text>
+
+  <rect class="panel-b" x="556" y="354" width="320" height="226" rx="14"/>
+  <text x="578" y="382" class="step-num" style="fill:#0f766e">03B · CONDITION B (TREATMENT)</text>
+  <text x="578" y="408" class="h3-b">Three-Step Progressive Disclosure</text>
+  <text x="578" y="434" class="body">• Step 1 Shipping → Step 2 Payment →</text>
+  <text x="578" y="454" class="body">  Step 3 Read-Only Review &amp; Confirm</text>
+  <text x="578" y="476" class="body">• Structural minimum: 12 taps (+2 steps)</text>
+  <rect x="578" y="496" width="276" height="62" rx="10" fill="#ffffff" stroke="#99f6e4"/>
+  <text x="594" y="520" class="h3-b" style="font-size:13px">Assigned: 34 · Completed: 32 (94.1%)</text>
+  <text x="594" y="542" class="small">Median time: 21.58 s (IQR 11.70 s)</text>
+
+  <!-- Branch arrows 02 -> 03A / 03B -->
+  <path class="arrow-a" d="M 506 312 L 530 312 L 530 205 L 552 205" marker-end="url(#arr-blue)"/>
+  <path class="arrow-b" d="M 506 360 L 530 360 L 530 467 L 552 467" marker-end="url(#arr-teal)"/>
+
+  <!-- Stage 4: Telemetry & Five Analysis Sets -->
+  <rect class="panel" x="926" y="92" width="354" height="488" rx="14"/>
+  <text x="948" y="120" class="step-num">04 · TELEMETRY &amp; PYTHON ANALYSIS</text>
+  <text x="948" y="144" class="h3">Five Transparent Analysis Sets</text>
+  <text x="948" y="164" class="small">Logged: duration_ms, click_count, completed</text>
+
+  <rect class="panel-neutral" x="948" y="182" width="310" height="62" rx="10"/>
+  <text x="962" y="204" class="h3" style="font-size:13px">1. Assigned Completion (N = 66)</text>
+  <text x="962" y="224" class="small">Newcombe–Wilson 95% CI + Fisher's exact</text>
+
+  <rect class="panel-neutral" x="948" y="256" width="310" height="68" rx="10" style="fill:#eef2ff;stroke:#a5b4fc"/>
+  <text x="962" y="278" class="h3" style="font-size:13px;fill:#312e81">2. Primary Time &amp; Taps (N = 60)</text>
+  <text x="962" y="298" class="small" style="fill:#3730a3">Wilcoxon rank-sum + Vargha–Delaney Â</text>
+  <text x="962" y="314" class="small" style="fill:#3730a3">(10,000 stratified bootstrap resamples)</text>
+
+  <rect class="panel-neutral" x="948" y="336" width="310" height="62" rx="10"/>
+  <text x="962" y="358" class="h3" style="font-size:13px">3. Tail Sensitivity &lt; 100 s (N = 56)</text>
+  <text x="962" y="378" class="small">Excludes 4 long sessions (109–820 s)</text>
+
+  <rect class="panel-neutral" x="948" y="410" width="310" height="62" rx="10"/>
+  <text x="962" y="432" class="h3" style="font-size:13px">4. Excess Taps Validated (N = 54)</text>
+  <text x="962" y="452" class="small">Excludes 6 subminimum tap anomalies</text>
+
+  <rect class="panel-neutral" x="948" y="484" width="310" height="72" rx="10"/>
+  <text x="962" y="506" class="h3" style="font-size:13px">5. Cleaned OLS &amp; Power Audit (N = 51)</text>
+  <text x="962" y="526" class="small">Common-slope OLS (+2.25 s/tap, R² = 0.542)</text>
+  <text x="962" y="544" class="small">+ two-sample reference power curves</text>
+
+  <!-- Merge arrows 03A / 03B -> 04 -->
+  <path class="arrow-a" d="M 876 205 L 900 205 L 900 310 L 922 310" marker-end="url(#arr-blue)"/>
+  <path class="arrow-b" d="M 876 467 L 900 467 L 900 362 L 922 362" marker-end="url(#arr-teal)"/>
+</svg>

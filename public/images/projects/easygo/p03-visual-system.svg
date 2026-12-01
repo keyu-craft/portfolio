@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 560" width="1320" height="560" role="img" aria-labelledby="title desc">
+  <title id="title">EasyGO Moodboard and Accessible Visual Design System</title>
+  <desc id="desc">Visual language translated from the EasyGO moodboard including five accessible colour swatches, Saira and Lato typography pairing, filled iconography, rounded geometry and reusable Figma component groups.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f4f7fb; }
+      .panel { fill: #ffffff; stroke: #d4dfec; stroke-width: 1.5; rx: 14; }
+      .title { font: 700 20px "Inter", "Helvetica Neue", Arial, sans-serif; fill: #0f172a; }
+      .subtitle { font: 500 13px "Inter", "Helvetica Neue", Arial, sans-serif; fill: #475569; }
+      .kicker { font: 700 11px "Inter", "Helvetica Neue", Arial, sans-serif; fill: #03588c; letter-spacing: 0.08em; }
+      .h3 { font: 700 15px "Inter", "Helvetica Neue", Arial, sans-serif; fill: #0f172a; }
+      .body { font: 500 12.5px "Inter", "Helvetica Neue", Arial, sans-serif; fill: #334155; }
+      .small { font: 500 11.5px "Inter", "Helvetica Neue", Arial, sans-serif; fill: #64748b; }
+      .hex { font: 700 13px "SF Mono", Menlo, monospace; fill: #0f172a; }
+      .chip { fill: #eef6fc; stroke: #bfd8ee; stroke-width: 1; rx: 10; }
+      .chip-txt { font: 600 12px "Inter", "Helvetica Neue", Arial, sans-serif; fill: #03588c; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1320" height="560" rx="18"/>
+
+  <!-- Header -->
+  <text x="40" y="44" class="title">From Moodboard to Accessible Visual Design System</text>
+  <text x="40" y="66" class="subtitle">Brand personality (Empathetic · Inclusive · Reliable · Supportive · Calm · Precise) translated into concrete UI tokens</text>
+
+  <!-- Top Row: 5 Colour Swatches -->
+  <rect class="panel" x="40" y="92" width="1240" height="176" rx="14"/>
+  <text x="64" y="120" class="kicker">COLOUR PALETTE · HIGH LEGIBILITY &amp; LOW GLARE</text>
+
+  <!-- Swatch 1 -->
+  <rect x="64" y="136" width="224" height="62" rx="10" fill="#03588C"/>
+  <text x="78" y="173" style="font:700 13px Inter,Arial,sans-serif;fill:#ffffff">Primary Calm Blue</text>
+  <text x="64" y="218" class="hex">#03588C</text>
+  <text x="64" y="238" class="small">Trust, safety &amp; primary actions</text>
+
+  <!-- Swatch 2 -->
+  <rect x="306" y="136" width="224" height="62" rx="10" fill="#D74A49"/>
+  <text x="320" y="173" style="font:700 13px Inter,Arial,sans-serif;fill:#ffffff">Secondary Alert Coral</text>
+  <text x="306" y="218" class="hex">#D74A49</text>
+  <text x="306" y="238" class="small">Energy, pins &amp; obstacle warnings</text>
+
+  <!-- Swatch 3 -->
+  <rect x="548" y="136" width="224" height="62" rx="10" fill="#F4F4F4" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="562" y="173" style="font:700 13px Inter,Arial,sans-serif;fill:#2E2E2E">Glare-Free Surface</text>
+  <text x="548" y="218" class="hex">#F4F4F4</text>
+  <text x="548" y="238" class="small">Soft off-white reduces eye strain</text>
+
+  <!-- Swatch 4 -->
+  <rect x="790" y="136" width="224" height="62" rx="10" fill="#2E2E2E"/>
+  <text x="804" y="173" style="font:700 13px Inter,Arial,sans-serif;fill:#ffffff">Charcoal Ink</text>
+  <text x="790" y="218" class="hex">#2E2E2E</text>
+  <text x="790" y="238" class="small">Comfortable high-contrast reading</text>
+
+  <!-- Swatch 5 -->
+  <rect x="1032" y="136" width="224" height="62" rx="10" fill="#F4C542"/>
+  <text x="1046" y="173" style="font:700 13px Inter,Arial,sans-serif;fill:#1e293b">Action Accent Amber</text>
+  <text x="1032" y="218" class="hex">#F4C542</text>
+  <text x="1032" y="238" class="small">Attention cues &amp; elevation bars</text>
+
+  <!-- Bottom Row: 3 Cards (Typography | Icons & Geometry | Figma Components) -->
+  <!-- Card 1: Typography -->
+  <rect class="panel" x="40" y="290" width="398" height="232" rx="14"/>
+  <text x="64" y="318" class="kicker">TYPOGRAPHY PAIRING</text>
+  <text x="64" y="358" style="font:700 28px 'Helvetica Neue',Arial,sans-serif;fill:#03588C;letter-spacing:-0.01em">Saira · Headings</text>
+  <text x="64" y="382" class="small">Superellipse geometric sans — confident, modern, fast scanning</text>
+  <line x1="64" y1="402" x2="414" y2="402" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="64" y="438" style="font:600 21px 'Helvetica Neue',Arial,sans-serif;fill:#2E2E2E">Lato · Body &amp; Subtitles</text>
+  <text x="64" y="462" class="small">Humanist sans — soft curves &amp; versatile weights for small screens</text>
+  <text x="64" y="492" class="body" style="fill:#475569;font-style:italic">"Navigate your life seamlessly, feel confident."</text>
+
+  <!-- Card 2: Iconography & Dominant Shapes -->
+  <rect class="panel" x="461" y="290" width="398" height="232" rx="14"/>
+  <text x="485" y="318" class="kicker">ICONOGRAPHY &amp; SHAPE LANGUAGE</text>
+
+  <rect x="485" y="336" width="350" height="78" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="503" y="360" class="h3" style="font-size:13.5px">Filled Solid Icons (Fast Recognition)</text>
+  <text x="503" y="380" class="body">Higher visual clarity than thin outlines for users</text>
+  <text x="503" y="398" class="body">with low vision scanning bus ramps or elevators.</text>
+
+  <rect x="485" y="428" width="350" height="76" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="503" y="452" class="h3" style="font-size:13.5px">Rounded Geometry &amp; Subtle Grids</text>
+  <text x="503" y="472" class="body">Soft corners &amp; circular map pins lower stress;</text>
+  <text x="503" y="490" class="body">dotted lines distinguish walking vs. transit legs.</text>
+
+  <!-- Card 3: Reusable Figma Component Library -->
+  <rect class="panel" x="882" y="290" width="398" height="232" rx="14"/>
+  <text x="906" y="318" class="kicker">REUSABLE FIGMA COMPONENT SYSTEM</text>
+  <text x="906" y="344" class="body">Modular primitives documented in EasyGo specs:</text>
+
+  <rect class="chip" x="906" y="362" width="166" height="32"/>
+  <text x="989" y="382" class="chip-txt" text-anchor="middle">Route Cards (Filtered)</text>
+
+  <rect class="chip" x="1084" y="362" width="172" height="32"/>
+  <text x="1170" y="382" class="chip-txt" text-anchor="middle">Obstacle &amp; Stop Alerts</text>
+
+  <rect class="chip" x="906" y="406" width="166" height="32"/>
+  <text x="989" y="426" class="chip-txt" text-anchor="middle">Accessibility Badges</text>
+
+  <rect class="chip" x="1084" y="406" width="172" height="32"/>
+  <text x="1170" y="426" class="chip-txt" text-anchor="middle">Route Progress Bars</text>
+
+  <rect class="chip" x="906" y="450" width="166" height="32"/>
+  <text x="989" y="470" class="chip-txt" text-anchor="middle">Search &amp; Filter Sheets</text>
+
+  <rect class="chip" x="1084" y="450" width="172" height="32"/>
+  <text x="1170" y="470" class="chip-txt" text-anchor="middle">Elevation Mini-Bars</text>
+
+  <text x="906" y="505" class="small">Published openly via Figma Community for team reuse</text>
+</svg>

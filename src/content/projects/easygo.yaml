@@ -1,87 +1,241 @@
-order: 1
+order: 5
 featured: true
-status: draft
+status: ready
 accent: blue
 title: EasyGO
-subtitle: Accessible public transit planning
-eyebrow: Accessibility · Mobility
-summary: A route-planning concept that makes stairs, slopes, elevators, ramps and vehicle accessibility visible before a journey begins.
+subtitle: Multimodal accessible public transit planning — from empathy to V2 iteration
+eyebrow: Accessibility · End-to-End UX Process
+summary: "An accessible urban transit planner documented across the full UX thinking chain: from pain-point discovery, persona journey mapping, dot-voted sketches and moodboard design systems to Figma prototyping, 21-participant UEQ plus 5-second testing, and an evidence-driven V2 overhaul."
 capabilities:
-  - User needs analysis
-  - Accessible interaction
-  - Evaluation analysis
-period: 2025–2026
-context: Graduate team design project
+  - End-to-end UX process
+  - Accessibility & visual systems
+  - Evaluation & iteration
+period: September 2025 – January 2026
+context: M.Sc. HCID design project at UPM (Team 06)
 team: Four-person graduate team
-role: Core team member leading user needs analysis and evaluation analysis
+role: UX researcher and interaction designer driving the end-to-end thinking chain across value proposition framing, 7-stage journey mapping, storyboarding, moodboard-to-UI translation, Figma prototyping and 5-second plus UEQ diagnosis
 contribution:
-  - Led the synthesis from mobility constraints to route-planning requirements.
-  - Connected the persona, journey and scenarios to filters, comparison and navigation alerts.
-  - Analysed the five-second test and 21 UEQ responses to guide iteration.
+  - Framed the core mobility gap beyond binary "step-free" toggles via a Value Proposition Canvas, persona (Fran Costa) and 7-stage commuter journey map exposing crowded in-transit anxiety.
+  - Co-facilitated dot-voted ideation sketches and distilled the winning route-elevation and one-stop-early Smart Alert concepts into a 6-panel storyboard.
+  - Translated brand personality and moodboard research into an accessible visual system (#03588C low-glare palette, Saira + Lato type, filled icons, rounded geometry) and a reusable Figma Community component library.
+  - Triangulated 21 UEQ evaluations (KPI 1.95; 5/6 scales Excellent) with 5-second recall testing (only 12.5% recalled specific filters), driving a focused Before → After V2 filter overhaul and a Self-Actualisation community roadmap.
 methods:
-  - Value proposition canvas
-  - Persona and journey mapping
-  - Storyboarding
-  - Low- and high-fidelity prototyping
-  - Five-second test
-  - UEQ
+  - Value Proposition Canvas & elevator pitch
+  - Persona & 7-stage Customer Journey Map
+  - Dot-voted sketching & 6-panel storyboarding
+  - Moodboard-to-design-system translation
+  - Lo-fi → Hi-fi Figma component prototyping
+  - 5-second recall test & UEQ benchmark (n = 21)
 tools:
-  - Figma
-  - Statistical analysis
-challenge: Conventional route planners optimise time and distance while underrepresenting barriers that determine whether a route is usable for people with limited mobility.
-approach: The team mapped the complete transit journey, translated hidden access constraints into comparable route attributes, prototyped the experience and used recall and UEQ data to refine hierarchy and discoverability.
-outcome: A high-fidelity Figma prototype and evidence-led iteration plan. The concept was not connected to live transport or accessibility data.
+  - Figma & Figma Community component library
+  - Moodboard & visual token spec
+  - UEQ Data Analysis Tool
+challenge: Mainstream transit apps reduce accessibility to a single binary "wheelchair accessible" checkbox, ignoring real-world dealbreakers such as missing bus ramps, occupied wheelchair bays, steep hills, noisy stops and the inability to look at a phone while securing a wheelchair on a crowded bus.
+approach: Rather than jumping straight into high-fidelity screens, our four-person team ran a disciplined six-stage design chain — moving from Value Proposition and Fran's 7-stage journey map through dot-voted sketches, a key storyboard, a moodboard-derived visual language and a Figma component library, before triangulating 5-second recall against 21 UEQ responses to guide V2 refinement.
+outcome: Delivered an open Figma prototype scoring Top-10% Excellent across five UEQ scales (KPI 1.95; peak score 2.5 on "Supportive"), caught a hidden detail-recall failure via 5-second testing, redesigned the filter UI from V1 to V2 and mapped a community-powered roadmap to elevate Novelty.
 narrative:
-  hidden: Accessibility barriers distributed across stops, vehicles, transfers and the final walking segment.
-  madeVisible: Route filters, accessibility ratings, elevation information and advance stop alerts.
-  decision: Improve filter discoverability and information hierarchy while validating the concept with intended users.
+  hidden: Real transit barriers (missing ramps, full wheelchair bays, steep slopes and noisy crowded rides) plus a hidden gap between high questionnaire scores and weak 5-second filter recall.
+  madeVisible: A complete six-stage UX design chain turning commuter anxiety into elevation-aware route cards, one-stop-early alerts and an evidence-backed Before → After UI refinement.
+  decision: Pair familiar, low-anxiety map patterns (prioritising predictability over UI novelty) with a concrete V2 hierarchy overhaul and a future community-verification loop.
 evidence:
-  - id: five-second-test
-    label: Five-second test
-    value: Purpose understood; filter details weakly recalled
-    interpretation: The screen communicated its overall function, but individual accessibility options needed stronger hierarchy.
-  - id: ueq
-    label: UEQ
-    value: 21 responses
-    interpretation: Participants rated the concept positively, but they were not members of the intended user group.
+  - id: thinking-chain
+    label: End-to-end UX chain
+    value: 6 stages · 7-step journey
+    interpretation: Connected Value Prop, Fran's 7-stage journey, dot-voted sketches, moodboard tokens, Figma components and triangulated evaluation into one traceable workflow.
+  - id: ueq-benchmark
+    label: UEQ benchmark (n = 21)
+    value: KPI 1.95 · 5/6 scales Excellent
+    interpretation: 100% valid responses rated Attractiveness (2.19), Perspicuity (2.12), Efficiency (2.08), Dependability (2.08) and Stimulation (1.89) in the Top 10%; peak item was "Supportive" (2.5).
+  - id: recall-gap
+    label: 5-second test diagnosis
+    value: Only 12.5% recalled filter details
+    interpretation: Users recognised the filter screen's purpose immediately, yet 62.5% remembered only partially and 25% retrieved zero detail — directly triggering the V2 icon, copy and CTA redesign.
 sections:
-  - id: framing
-    eyebrow: Discover and define
-    title: Make route feasibility visible
-    summary: The fastest route can still be impossible to use when critical accessibility conditions are missing.
+  - id: process-chain
+    eyebrow: The thinking chain
+    title: Why the design process mattered more than any single screen
+    summary: EasyGO was built as a traceable six-stage decision loop where every UI element answered an upstream research or evaluation finding.
     paragraphs:
-      - The team used a persona, journey map and storyboard to trace barriers across the whole trip rather than treating accessibility as one filter. That synthesis turned hidden constraints—stairs, gradients, lifts, transfers and the final walking segment—into requirements people could compare before leaving.
+      - >-
+        What defines EasyGO is not visual polish alone, but the discipline of connecting every stage of human-centred design without skipping ahead. Standard route planners optimise for shortest travel time, leaving wheelchair users, older adults and travellers with limited mobility to gamble on whether an approaching bus has a working ramp, whether its sole wheelchair bay is free, or whether a "5-minute walk" actually hides stairs or a steep hill.
+      - >-
+        Starting from a Value Proposition Canvas (mapping commuter Jobs, Pains and Gains into adapted timetables, real-time ramp alerts and barrier-free routing), we linked six consecutive stages so every design choice remained auditable against real user needs.
     evidence: []
+    mediaLayout: stack
     media:
-      - research-trail
-  - id: evaluation
-    eyebrow: Deliver and learn
-    title: Separate recognition from recall
-    summary: Testing showed that people understood the screen's purpose without reliably remembering its individual filters.
+      - design-chain
+  - id: empathy
+    eyebrow: Persona & journey mapping
+    title: Mapping Fran's 7-stage commute to find the moments of truth
+    summary: Walking step-by-step through an ordinary trip to work exposed where travel anxiety actually peaks.
     paragraphs:
-      - The five-second test separated recognition of the route-planning purpose from recall of individual accessibility controls. Twenty-one UEQ responses supported the concept's appeal, but because the sample was not the intended user group, the responsible decision was to improve hierarchy first and validate terminology and priorities with people who face these barriers.
-    evidence:
-      - five-second-test
-      - ueq
-    media: []
+      - >-
+        To anchor the team in lived mobility constraints, we crafted our primary persona, Fran Costa — an independent, punctual wheelchair commuter whose core goal was simple: "I just want to get to work like everyone else — smoothly, safely, and without having to ask for help."
+      - >-
+        Mapping Fran's complete 7-stage journey (Plan the trip → Get to the bus stop → Wait → Board → Ride → Exit → Reach destination) revealed two critical Moments of Truth and a non-obvious in-transit pain point on Stage 5: inside a noisy, crowded bus, Fran cannot hear stop announcements and cannot hold her phone because she needs her hands to steady her wheelchair. That single insight reshaped our product scope far beyond static route search.
+    bullets:
+      - "Stage 1–3 (Pre-trip & Waiting): Uncertainty over whether the incoming bus has a ramp or free wheelchair space creates frustration before boarding even starts."
+      - "Stage 4 (Moment of Truth 1 — Boarding): Arriving on time with a functioning ramp determines whether independent commuting succeeds or breaks down."
+      - "Stage 5 (Peak In-Transit Anxiety): Crowding blocks visual signage and noise drowns announcements while hands stay occupied securing the wheelchair — motivating hands-free, one-stop-early alerts."
+      - "Stage 7 (Moment of Truth 2 — Last Mile): Accessible detours can be long or hide unexpected slopes, requiring transparent elevation trade-offs upfront."
+    evidence: []
+    mediaLayout: stack
+    media:
+      - journey-map
+  - id: ideation
+    eyebrow: Ideation & storyboarding
+    title: Brainstorming, dot-voting and converging on the key story
+    summary: Paper sketches and sticky-dot voting filtered broad ideas down to two decisive capabilities before opening Figma.
+    paragraphs:
+      - >-
+        With Fran's pain points on the wall, our team sketched competing mobile concepts on paper and ran structured dot-voting to converge on the highest-impact interactions. Two ideas earned overwhelming consensus: (1) an elevation-aware route comparison view with Street View checking ("Choose the easiest route"), and (2) a Smart Alerts layer warning users of upcoming stairs/slopes, incoming accessible buses and — crucially — firing an alert one stop before the destination.
+      - >-
+        We then wove those winning concepts into a 6-panel Storyboard following Fran end-to-end: filtering out stairs, spotting a ramp-equipped bus in 10 minutes, boarding smoothly, receiving the destination alert inside a crowded bus where she cannot see the display, and arriving on time independently.
+    evidence: []
+    mediaLayout: pair
+    media:
+      - sketches-voting
+      - storyboard
+  - id: visual-system
+    eyebrow: Moodboard & design system
+    title: Translating calm reliability into an accessible visual language
+    summary: Before drawing high-fidelity screens, we used a moodboard to define colour contrast, typography, solid iconography and reusable Figma components.
+    paragraphs:
+      - >-
+        Transit tools for anxious moments cannot feel harsh, cluttered or overly experimental. Through a dedicated moodboard exercise, we defined EasyGO's personality around six adjectives — Empathetic, Inclusive, Reliable, Supportive, Calm and Precise — and translated each principle directly into visual rules.
+      - >-
+        We anchored the palette in Calm Blue (#03588C) for trust, Alert Coral (#D74A49) for warnings, Glare-Free Off-White (#F4F4F4) to reduce outdoor screen harshness, Charcoal (#2E2E2E) for comfortable reading contrast and Amber (#F4C542) for elevation cues. Pairing geometric Saira headings with humanist Lato body text, filled solid icons (recognisable faster under low vision than thin outlines) and rounded geometry gave our reusable Figma component library a coherent, approachable foundation across all three core tasks (Filter → Compare → Navigate).
+    evidence: []
+    mediaLayout: stack
+    media:
+      - visual-system
+  - id: evaluation
+    eyebrow: Triangulated evaluation
+    title: Testing with 21 participants — and catching what high scores hid
+    summary: UEQ confirmed Top-10% pragmatic utility (KPI 1.95), while a 5-second test exposed weak filter-detail recall.
+    paragraphs:
+      - >-
+        To evaluate both overall experience and first-glance clarity, we combined the standardised User Experience Questionnaire (UEQ, n = 21 testers with 100% valid responses) with a 5-second first-impression recall test and qualitative feedback interviews.
+      - >-
+        On UEQ, EasyGO achieved an overall KPI of 1.95 (SD 0.64) and landed in the Top 10% ("Excellent") benchmark band across all five pragmatic and attractiveness scales — with the highest single item ratings going to "Supportive" (2.5), "Friendly" (2.5) and "Good" (2.5). Novelty scored lowest at 1.01 ("Above Average", high SD 1.195), reflecting a deliberate trade-off: we prioritised familiar map patterns because predictability reduces travel anxiety, while testers split between seeing the accessibility concept as novel vs. the map UI as conventional.
+      - >-
+        Crucially, pairing UEQ with a 5-second test prevented false confidence. While testers immediately understood the filter screen's overall purpose ("choosing accessibility filters"), only 12.5% could recall specific filter options afterward (62.5% remembered partially; 25% retrieved zero detail). The screen communicated the category, not the details.
+    table:
+      caption: UEQ benchmark results (n = 21 valid responses; overall KPI = 1.95, SD = 0.64) paired with 5-second recall diagnostics.
+      headers:
+        - Evaluation dimension
+        - Result
+        - Benchmark / Diagnostic takeaway
+      rows:
+        - - UEQ · Attractiveness
+          - "2.19"
+          - "Excellent (Top 10%) — peak items: Supportive (2.5), Friendly (2.5)"
+        - - UEQ · Perspicuity (Clarity)
+          - "2.12"
+          - Excellent (Top 10%) — clear overall task structure
+        - - UEQ · Efficiency
+          - "2.08"
+          - Excellent (Top 10%) — smooth Search → Filter → Compare flow
+        - - UEQ · Dependability
+          - "2.08"
+          - Excellent (Top 10%) — predictable, anxiety-reducing controls
+        - - UEQ · Stimulation
+          - "1.89"
+          - Excellent (Top 10%) — motivating core value proposition
+        - - UEQ · Novelty
+          - "1.01 (SD 1.195)"
+          - Above Average — intentional familiar UI; split between concept vs. UI novelty
+        - - 5-Second Recall Test
+          - 12.5% specific · 62.5% partial · 25% none
+          - Exposed visual noise & weak CTA discoverability hidden behind high UEQ scores
+    evidence: []
+    mediaLayout: stack
+    media:
+      - ueq-benchmark
+  - id: refinement
+    eyebrow: Iteration & future vision
+    title: V2 UI overhaul and elevating Novelty through community empowerment
+    summary: Every diagnostic finding turned directly into a V2 interface change or a concrete post-MVP product direction.
+    paragraphs:
+      - >-
+        To fix the 5-second recall failure immediately, we redesigned the Accessibility Filters screen from V1 to V2: replacing mismatched multi-colour icons with one unified brand-blue icon set, stripping verbose explanatory sentences into scannable single-line labels backed by progressive `?` info triggers, and enlarging the `Apply Filters` CTA with stronger typography and drop-shadow hierarchy.
+      - >-
+        Looking forward, we also designed a clear strategy to address our lowest UEQ dimension (Novelty, 1.01) without sacrificing predictability: elevating the experience from a passive navigation utility into Self-Actualisation and Community Empowerment.
+    features:
+      - label: EMPOWERING ARRIVAL COPY
+        body: Replace cold system text ("Navigation Ended") with recognition of personal and shared achievement ("Route Verified! You are a Trailblazer, Alex!"), reframing arrival as validating a safe path for others.
+      - label: LIGHTWEIGHT CONTRIBUTION & BADGES
+        body: Turn everyday completed trips into crowdsourced accessibility verification, surfacing tangible impact ("Your trip added 1.3 km to the Accessible Map") alongside optional milestones such as Community Scout or Pathfinder.
+      - label: REAL-TIME TRANSIT API INTEGRATION
+        body: Connect municipal transit feeds for live bus-ramp status, wheelchair-bay occupancy and elevator outage alerts so pre-trip promises stay accurate in real time.
+    evidence: []
+    mediaLayout: stack
+    media:
+      - before-after
 media:
-  - id: research-trail
-    type: diagram
-    src: /images/projects/easygo/research-trail.svg
-    alt: EasyGO design trail connecting a persona, journey map and storyboard to accessible route comparison.
-    caption: A public reconstruction of the team's research-to-prototype logic; shared source artefacts remain private pending permission.
+  - id: hero-process
+    type: image
+    src: /images/projects/easygo/p03-hero-process.webp
+    alt: Four framed high-fidelity EasyGO smartphone screens illustrating the complete user flow from Accessible Search and Constraint Filters to Multi-Factor Route Comparison and Step-by-Step Elevation Detail.
+    caption: EasyGO high-fidelity Figma flow across four core screens — Search, Accessibility Filters, Multi-Factor Route Comparison and Step & Elevation Detail. Click to zoom.
     role: hero
+  - id: design-chain
+    type: diagram
+    src: /images/projects/easygo/p03-design-chain.svg
+    alt: Six-stage EasyGO UX thinking chain diagram connecting Value Proposition Canvas, Fran's 7-Stage Journey Map, Dot-Voted Sketches and Storyboard, Moodboard Visual System, Figma Component Prototyping, and Triangulated Evaluation to V2 Refinement.
+    caption: End-to-end six-stage UX thinking chain showing how every design decision traced back to user insights or evaluation data. Click to zoom.
+    role: process
+  - id: journey-map
+    type: image
+    src: /images/projects/easygo/p03-journey-map.webp
+    alt: Seven-stage Customer Journey Map for wheelchair commuter Fran Costa spanning Plan, Get to stop, Wait, Board, Ride, Exit and Reach destination, highlighting emotional dips, pain points and two Moments of Truth.
+    caption: Fran Costa's 7-stage Customer Journey Map revealing peak stress during waiting and noisy crowded bus rides. Click to zoom.
+    role: process
+  - id: sketches-voting
+    type: image
+    src: /images/projects/easygo/p03-sketches-voting.webp
+    alt: Two paper ideation sketches taped to a studio window with sticky-dot votes highlighting Easiest Route with elevation gain and Smart Alerts for obstacles and approaching stops.
+    caption: Paper concept sketches and team dot-voting selecting elevation-aware routing and one-stop-early Smart Alerts. Click to zoom.
+    role: process
+  - id: storyboard
+    type: image
+    src: /images/projects/easygo/p03-storyboard.webp
+    alt: Six-panel hand-drawn storyboard showing a wheelchair commuter comparing stair-free routes, boarding a ramp-equipped bus, receiving a destination alert on a crowded ride and arriving on time.
+    caption: Six-panel key storyboard grounding our winning features in one concrete end-to-end commuting scenario. Click to zoom.
+    role: process
+  - id: visual-system
+    type: diagram
+    src: /images/projects/easygo/p03-visual-system.svg
+    alt: EasyGO Moodboard-to-Visual-System specification presenting five accessible colour tokens (#03588C, #D74A49, #F4F4F4, #2E2E2E, #F4C542), Saira and Lato typography, filled iconography, rounded shapes and Figma component groups.
+    caption: Visual design system translated directly from our moodboard research and documented Figma component library. Click to zoom.
+    role: process
+  - id: ueq-benchmark
+    type: image
+    src: /images/projects/easygo/p03-ueq-benchmark.webp
+    alt: Official UEQ benchmark bar chart for 21 EasyGO evaluations showing Excellent (top 10%) scores on Attractiveness, Perspicuity, Efficiency, Dependability and Stimulation, and Above Average on Novelty.
+    caption: Official UEQ benchmark profile (n = 21, KPI 1.95) confirming Top-10% pragmatic quality alongside the intentional Novelty trade-off. Click to zoom.
+    role: evidence
+  - id: before-after
+    type: image
+    src: /images/projects/easygo/p03-before-after.webp
+    alt: Side-by-side Before (V1) and After (V2) comparison of the EasyGO Accessibility Filters screen showing unified blue icons, removed secondary text clutter, progressive info cue and larger Apply Filters CTA.
+    caption: Evidence-driven V1 → V2 filter redesign directly resolving the visual clutter and low detail recall uncovered by 5-second testing. Click to zoom.
+    role: outcome
 limitations:
-  - The source materials do not document primary research with wheelchair users or people with limited mobility.
-  - The prototype does not establish sources for live accessibility or capacity data.
+  - Evaluation relied on a convenience sample of 21 classmates, friends and family who skew younger and more tech-savvy than the broader commuter population.
+  - Because the course lacked direct field access to wheelchair users and travellers with functional diversities, real-world ergonomic and assistive-tech validation remains essential next work.
+  - Real-time bus-ramp status, wheelchair-bay occupancy and crowdsourced route verification remain conceptual product specifications rather than live municipal API integrations.
 nextSteps:
-  - Validate needs and terminology with intended users.
-  - Test route comparison under realistic disruptions and changing accessibility conditions.
+  - "If I were taking EasyGO into field validation today (co-design with lived-experience users): Recruit wheelchair users, older adults and low-vision travellers to test filter labels, high-contrast legibility outdoors and one-stop-early haptic/audio alert timing on live Madrid EMT buses."
+  - "If I were iterating on the V2 UI (test recall again): Re-run the 5-second test and moderated task sessions on the V2 filter screen to verify that unified icons, trimmed copy and the enlarged Apply Filters CTA measurably raise specific filter recall above 12.5%."
+  - "If I were validating the Community roadmap (avoid patronising tone): Test empowering arrival copy and crowdsourced verification carefully with disabled commuters to ensure gamification feels genuinely useful and respectful rather than performative."
+links:
+  demo: https://www.figma.com/community/file/1577093893800731018
 publication:
   visibility: public
-  permission: pending
+  permission: confirmed
   notes:
-    - Confirm team attribution and permission before publishing shared prototype assets.
+    - UPM HCID Team 06 project with open Figma Community prototype and anonymised UEQ dataset.
 seo:
-  title: EasyGO — Accessible Public Transit Planning
-  description: A UX case study about making route barriers and accessibility conditions visible before travel.
+  title: EasyGO — End-to-End Accessible Transit UX Case Study
+  description: Full six-stage UX design thinking case study from Value Proposition, 7-stage journey mapping, sketching and moodboard systems to Figma prototyping, n=21 UEQ plus 5-second testing and V2 iteration.

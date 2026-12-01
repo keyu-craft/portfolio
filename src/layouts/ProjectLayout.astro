@@ -1,7 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import BaseLayout from "./BaseLayout.astro";
-import EvidenceGrid from "../components/projects/EvidenceGrid.astro";
 import ProjectHero from "../components/projects/ProjectHero.astro";
 import { homePath, projectPath, ui, type Locale, type ProjectData } from "../i18n/content";
 import "../styles/project.css";
@@ -16,6 +15,9 @@ const { project, data, locale = "en" } = Astro.props;
 const copy = ui[locale].case;
 const canonicalPath = projectPath(project.id, locale);
 const alternateLocale: Locale = locale === "zh" ? "en" : "zh";
+const overviewLabel = locale === "zh" ? "项目概览" : "Overview";
+const reflectionLabel = locale === "zh" ? "复盘与下一步" : "Reflection & next steps";
+const reflectionTocLabel = locale === "zh" ? "复盘与思考" : "Reflection";
 ---
 
 <BaseLayout
@@ -29,63 +31,67 @@ const alternateLocale: Locale = locale === "zh" ? "en" : "zh";
 >
   <main id="main-content" class="case-page" data-accent={data.accent}>
     <div class="case-ocean-rail" aria-hidden="true"><span></span></div>
-    <a class="case-back" href={`${homePath(locale)}#work`}>← {copy.back}</a>
-    <ProjectHero data={data} />
 
-    <section class="case-brief reveal" aria-labelledby="brief-heading">
-      <div class="case-section-label">
-        <p class="eyebrow">{copy.brief}</p>
-        <h2 id="brief-heading">{copy.briefTitle}</h2>
-      </div>
-      <div class="case-brief-grid">
-        <dl class="case-facts">
-          <div><dt>{copy.context}</dt><dd>{data.context}</dd></div>
-          <div><dt>{copy.period}</dt><dd>{data.period}</dd></div>
-          <div><dt>{copy.team}</dt><dd>{data.team}</dd></div>
-          <div><dt>{copy.role}</dt><dd>{data.role}</dd></div>
-          <div><dt>{copy.methods}</dt><dd>{data.methods.join(" · ")}</dd></div>
-        </dl>
-        <div class="case-narrative" aria-label={copy.briefTitle}>
-          <article><span>01 · {copy.hidden}</span><p>{data.narrative.hidden}</p></article>
-          <article><span>02 · {copy.visible}</span><p>{data.narrative.madeVisible}</p></article>
-          <article><span>03 · {copy.decision}</span><p>{data.narrative.decision}</p></article>
-        </div>
-      </div>
-    </section>
+    <div class="editorial-shell">
+      <aside class="editorial-sidebar" aria-label={copy.readingPath}>
+        <a class="editorial-back" href={`${homePath(locale)}#work`}>← {copy.back}</a>
+        <p class="editorial-contents-label">{locale === "zh" ? "目录" : "Contents"}</p>
+        <nav>
+          <ol class="editorial-toc">
+            <li><a href="#overview" data-toc-link="overview">{overviewLabel}</a></li>
+            {data.sections.map((section) => (
+              <li><a href={`#${section.id}`} data-toc-link={section.id}>{section.eyebrow ?? section.title}</a></li>
+            ))}
+            <li><a href="#reflection" data-toc-link="reflection">{reflectionTocLabel}</a></li>
+          </ol>
+        </nav>
+      </aside>
 
-    <EvidenceGrid items={data.evidence} eyebrow={copy.signals} title={locale === "zh" ? "证据支持了哪些判断。" : "What the evidence can support."} />
+      <article class="editorial-article">
+        <a class="editorial-back editorial-back-mobile" href={`${homePath(locale)}#work`}>← {copy.back}</a>
 
-    <nav class="case-toc reveal" aria-label={copy.readingPath}>
-      <p class="eyebrow">{copy.investigation}</p>
-      <ol>
-        {data.sections.map((section, index) => (
-          <li><a href={`#${section.id}`}><span>{String(index + 1).padStart(2, "0")}</span>{section.title}</a></li>
-        ))}
-      </ol>
-    </nav>
+        <ProjectHero data={data} locale={locale} />
 
-    <slot />
+        <slot />
 
-    <section class="case-debrief reveal" aria-label={locale === "zh" ? "项目复盘" : "Project debrief"}>
-      <div class="case-ownership" aria-labelledby="role-heading">
-        <p class="eyebrow">{copy.contribution}</p>
-        <h2 id="role-heading">{copy.contributionTitle}</h2>
-        <ol>{data.contribution.map((item) => <li>{item}</li>)}</ol>
-      </div>
-      <div class="case-boundaries">
-        <div>
-          <p class="eyebrow">{copy.boundaries}</p>
-          <h2>{copy.boundariesTitle}</h2>
-          <ul>{data.limitations.map((item) => <li>{item}</li>)}</ul>
-        </div>
-        <div>
-          <p class="eyebrow">{copy.next}</p>
-          <h2>{copy.nextTitle}</h2>
-          <ul>{data.nextSteps.map((item) => <li>{item}</li>)}</ul>
-        </div>
-      </div>
-    </section>
+        <section class="editorial-section" id="reflection">
+          <h2>{reflectionLabel}</h2>
 
-    <slot name="navigation" />
+          <h3>{copy.boundariesTitle}</h3>
+          <ul class="editorial-bullets">
+            {data.limitations.map((item) => <li>{item}</li>)}
+          </ul>
+
+          <h3>{copy.nextTitle}</h3>
+          <ul class="editorial-bullets">
+            {data.nextSteps.map((item) => <li>{item}</li>)}
+          </ul>
+        </section>
+
+        <slot name="navigation" />
+      </article>
+    </div>
   </main>
+
+  <script>
+    const tocLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-toc-link]"));
+    const trackedSections = tocLinks
+      .map((link) => document.getElementById(link.dataset.tocLink || ""))
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    const updateActiveToc = () => {
+      const probe = window.innerHeight * 0.28;
+      let current = trackedSections[0]?.id ?? "";
+      for (const sec of trackedSections) {
+        if (sec.getBoundingClientRect().top <= probe) current = sec.id;
+      }
+      tocLinks.forEach((link) => {
+        if (link.dataset.tocLink === current) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    };
+
+    window.addEventListener("scroll", updateActiveToc, { passive: true });
+    updateActiveToc();
+  </script>
 </BaseLayout>

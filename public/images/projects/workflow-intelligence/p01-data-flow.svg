@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 920" role="img" aria-labelledby="title desc">
+  <title id="title">Workflow Intelligence — Data Lineage and Batch Scheduling Flow</title>
+  <desc id="desc">End-to-end ETL data flow showing raw ERP, BPM and HR tables transforming into unified dimensions and incremental approval facts, feeding 15 daily 05:00 AM reporting tables and 1 monthly 05:15 AM mobile approval digest.</desc>
+  <defs>
+    <linearGradient id="dfBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4fafb"/>
+      <stop offset="1" stop-color="#e4f1f5"/>
+    </linearGradient>
+    <filter id="dfSh" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#073149" flood-opacity=".08"/>
+    </filter>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 1L10 5L0 9Z" fill="#126d96"/>
+    </marker>
+    <marker id="arrGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 1L10 5L0 9Z" fill="#c76655"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="920" rx="36" fill="url(#dfBg)"/>
+
+  <!-- Header -->
+  <text x="56" y="62" fill="#073149" font-family="Arial, sans-serif" font-size="30" font-weight="700">Data Lineage &amp; Batch Scheduling Flow (16 Production Pipelines)</text>
+  <text x="56" y="94" fill="#3f6673" font-family="Arial, sans-serif" font-size="18">How raw ERP, BPM and HR tables are cleaned into 15 daily (05:00 AM) reporting tables and 1 monthly (05:15 AM) mobile digest</text>
+
+  <!-- Legend pills -->
+  <g transform="translate(1152 44)">
+    <rect x="0" y="0" width="192" height="34" rx="17" fill="#e6f5f9" stroke="#9bcad9" stroke-width="1.4"/>
+    <circle cx="20" cy="17" r="6" fill="#126d96"/>
+    <text x="34" y="22" fill="#073149" font-family="Arial, sans-serif" font-size="13.5" font-weight="700">Full Refresh (Daily)</text>
+
+    <rect x="204" y="0" width="190" height="34" rx="17" fill="#fff2eb" stroke="#efb481" stroke-width="1.4"/>
+    <circle cx="224" cy="17" r="6" fill="#c76655"/>
+    <text x="238" y="22" fill="#7c4215" font-family="Arial, sans-serif" font-size="13.5" font-weight="700">Incremental / Monthly</text>
+  </g>
+
+  <!-- ==================== COLUMN 1: RAW SOURCES (ODS) ==================== -->
+  <g transform="translate(56 132)" filter="url(#dfSh)">
+    <rect width="340" height="728" rx="22" fill="#ffffff" stroke="#b9dce6" stroke-width="2"/>
+    <rect width="340" height="58" rx="22" fill="#073149"/>
+    <rect y="36" width="340" height="22" fill="#073149"/>
+    <text x="22" y="38" fill="#ffe17a" font-family="Arial, sans-serif" font-size="13.5" font-weight="700" letter-spacing="1">01 · ODS</text>
+    <text x="112" y="38" fill="#ffffff" font-family="Arial, sans-serif" font-size="15" font-weight="600">Raw Source Tables</text>
+
+    <!-- ERP Group -->
+    <rect x="20" y="78" width="300" height="248" rx="14" fill="#f3f9fb" stroke="#cde2ea" stroke-width="1.5"/>
+    <text x="36" y="106" fill="#0e5b7d" font-family="Arial, sans-serif" font-size="15.5" font-weight="700">ERP System (Full Sync)</text>
+    <text x="36" y="134" fill="#073149" font-family="Arial, sans-serif" font-size="14">• Workflow &amp; step templates</text>
+    <text x="36" y="160" fill="#073149" font-family="Arial, sans-serif" font-size="14">• Approval instances &amp; routing paths</text>
+    <text x="36" y="186" fill="#073149" font-family="Arial, sans-serif" font-size="14">• Individual approval step logs</text>
+    <text x="36" y="212" fill="#073149" font-family="Arial, sans-serif" font-size="14">• Users &amp; standard role assignments</text>
+    <text x="36" y="238" fill="#073149" font-family="Arial, sans-serif" font-size="14">• Business units &amp; app categories</text>
+    <rect x="36" y="262" width="268" height="44" rx="8" fill="#e6f4f8"/>
+    <text x="50" y="289" fill="#0e5b7d" font-family="Arial, sans-serif" font-size="13" font-weight="700">12 core ERP operational tables</text>
+
+    <!-- BPM Group -->
+    <rect x="20" y="344" width="300" height="224" rx="14" fill="#f3f9fb" stroke="#cde2ea" stroke-width="1.5"/>
+    <text x="36" y="372" fill="#0e5b7d" font-family="Arial, sans-serif" font-size="15.5" font-weight="700">BPM System (Full Sync)</text>
+    <text x="36" y="400" fill="#073149" font-family="Arial, sans-serif" font-size="14">• Approval history &amp; flow instances</text>
+    <text x="36" y="426" fill="#073149" font-family="Arial, sans-serif" font-size="14">• Process templates &amp; request data</text>
+    <text x="36" y="452" fill="#073149" font-family="Arial, sans-serif" font-size="14">• Authority rules &amp; permission details</text>
+    <text x="36" y="478" fill="#073149" font-family="Arial, sans-serif" font-size="14">• Role-to-organisation user links</text>
+    <rect x="36" y="502" width="268" height="44" rx="8" fill="#e6f4f8"/>
+    <text x="50" y="529" fill="#0e5b7d" font-family="Arial, sans-serif" font-size="13" font-weight="700">8 core BPM workflow &amp; auth tables</text>
+
+    <!-- HR Org Directory -->
+    <rect x="20" y="586" width="300" height="122" rx="14" fill="#eef9f6" stroke="#85cbbd" stroke-width="1.6"/>
+    <text x="36" y="614" fill="#1f6d63" font-family="Arial, sans-serif" font-size="15.5" font-weight="700">HR Org Directory</text>
+    <text x="36" y="642" fill="#073149" font-family="Arial, sans-serif" font-size="14">• Official company org hierarchy</text>
+    <text x="36" y="668" fill="#073149" font-family="Arial, sans-serif" font-size="14">• Cross-level parent-child mapping</text>
+    <text x="36" y="694" fill="#1f6d63" font-family="Arial, sans-serif" font-size="13" font-weight="700">Reconciles ERP &amp; BPM unit codes</text>
+  </g>
+
+  <!-- Clean Horizontal Arrows Col 1 -> Col 2 -->
+  <line x1="402" y1="280" x2="448" y2="280" stroke="#126d96" stroke-width="3.2" marker-end="url(#arrR)"/>
+  <line x1="402" y1="490" x2="448" y2="490" stroke="#126d96" stroke-width="3.2" marker-end="url(#arrR)"/>
+  <line x1="402" y1="680" x2="448" y2="680" stroke="#126d96" stroke-width="3.2" marker-end="url(#arrR)"/>
+
+  <!-- ==================== COLUMN 2: CLEANED & UNIFIED (DWD) ==================== -->
+  <g transform="translate(456 132)" filter="url(#dfSh)">
+    <rect width="366" height="728" rx="22" fill="#ffffff" stroke="#b9dce6" stroke-width="2"/>
+    <rect width="366" height="58" rx="22" fill="#0b4c76"/>
+    <rect y="36" width="366" height="22" fill="#0b4c76"/>
+    <text x="22" y="38" fill="#ffe17a" font-family="Arial, sans-serif" font-size="13.5" font-weight="700" letter-spacing="1">02 · DWD</text>
+    <text x="116" y="38" fill="#ffffff" font-family="Arial, sans-serif" font-size="15" font-weight="600">Cleaned &amp; Unified ETL</text>
+
+    <!-- Shared Dimensions -->
+    <rect x="20" y="78" width="326" height="234" rx="14" fill="#f3f9fb" stroke="#9bcad9" stroke-width="1.6"/>
+    <text x="36" y="106" fill="#0e5b7d" font-family="Arial, sans-serif" font-size="15.5" font-weight="700">Shared Dimensions (Full Load)</text>
+    <text x="36" y="136" fill="#073149" font-family="Arial, sans-serif" font-size="14">• Unified Org Tree &amp; Top-Level Units</text>
+    <text x="36" y="164" fill="#073149" font-family="Arial, sans-serif" font-size="14">• Employee User Directory</text>
+    <text x="36" y="192" fill="#073149" font-family="Arial, sans-serif" font-size="14">• ERP &amp; BPM Approval Roles</text>
+    <text x="36" y="220" fill="#073149" font-family="Arial, sans-serif" font-size="14">• ERP &amp; BPM Access Rights</text>
+    <text x="36" y="248" fill="#073149" font-family="Arial, sans-serif" font-size="14">• Business Module Classifications</text>
+    <text x="36" y="286" fill="#3f6673" font-family="Arial, sans-serif" font-size="13" font-style="italic">Resolves mismatched IDs across systems</text>
+
+    <!-- Fact Tables -->
+    <rect x="20" y="330" width="326" height="232" rx="14" fill="#fff7f2" stroke="#efb481" stroke-width="1.6"/>
+    <text x="36" y="358" fill="#8f3f2a" font-family="Arial, sans-serif" font-size="15.5" font-weight="700">Approval Fact Tables (Incremental)</text>
+    <text x="36" y="388" fill="#073149" font-family="Arial, sans-serif" font-size="14">• ERP &amp; BPM Approval Efficiency Facts</text>
+    <text x="36" y="416" fill="#073149" font-family="Arial, sans-serif" font-size="14">• ERP &amp; BPM Workflow Instances</text>
+    <text x="36" y="444" fill="#073149" font-family="Arial, sans-serif" font-size="14">• ERP &amp; BPM Step-Level Summaries</text>
+    <rect x="36" y="468" width="294" height="72" rx="10" fill="#ffffff" stroke="#e9c1a0" stroke-width="1.4"/>
+    <text x="50" y="494" fill="#8f3f2a" font-family="Arial, sans-serif" font-size="14" font-weight="700">Unified Approval Habits Fact</text>
+    <text x="50" y="518" fill="#3f6673" font-family="Arial, sans-serif" font-size="13">Merges 13 ERP + BPM tables into one</text>
+    <text x="50" y="534" fill="#3f6673" font-family="Arial, sans-serif" font-size="13">time-of-day &amp; approver activity log</text>
+
+    <!-- Reconciliation Note -->
+    <rect x="20" y="580" width="326" height="128" rx="14" fill="#073149"/>
+    <text x="38" y="610" fill="#ffe17a" font-family="Arial, sans-serif" font-size="15" font-weight="700">Shared Metric &amp; Audit Rules</text>
+    <text x="38" y="638" fill="#e4f3f7" font-family="Arial, sans-serif" font-size="13.5">• Unified start &amp; end time definitions</text>
+    <text x="38" y="662" fill="#e4f3f7" font-family="Arial, sans-serif" font-size="13.5">• Excluded test &amp; cancelled flows</text>
+    <text x="38" y="686" fill="#e4f3f7" font-family="Arial, sans-serif" font-size="13.5">• Reconciled to source logs &amp; Excel</text>
+  </g>
+
+  <!-- Clean Horizontal Arrows Col 2 -> Col 3 -->
+  <line x1="828" y1="290" x2="874" y2="290" stroke="#126d96" stroke-width="3.2" marker-end="url(#arrR)"/>
+  <line x1="828" y1="490" x2="874" y2="490" stroke="#126d96" stroke-width="3.2" marker-end="url(#arrR)"/>
+
+  <!-- ==================== COLUMN 3: REPORTING TABLES & SCHEDULE (ADS) ==================== -->
+  <g transform="translate(882 132)" filter="url(#dfSh)">
+    <rect width="346" height="728" rx="22" fill="#ffffff" stroke="#b9dce6" stroke-width="2"/>
+    <rect width="346" height="58" rx="22" fill="#126d96"/>
+    <rect y="36" width="346" height="22" fill="#126d96"/>
+    <text x="22" y="38" fill="#ffe17a" font-family="Arial, sans-serif" font-size="13.5" font-weight="700" letter-spacing="1">03 · ADS</text>
+    <text x="114" y="38" fill="#ffffff" font-family="Arial, sans-serif" font-size="15" font-weight="600">Reporting &amp; Schedule</text>
+
+    <!-- 15 Daily Jobs -->
+    <rect x="20" y="78" width="306" height="398" rx="14" fill="#f3f9fb" stroke="#9bcad9" stroke-width="1.6"/>
+    <rect x="36" y="96" width="274" height="36" rx="8" fill="#126d96"/>
+    <text x="173" y="119" fill="#ffffff" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">15 Daily Jobs · 05:00 AM</text>
+
+    <text x="36" y="160" fill="#073149" font-family="Arial, sans-serif" font-size="14" font-weight="700">ERP Reporting Tables (8)</text>
+    <text x="36" y="184" fill="#3f6673" font-family="Arial, sans-serif" font-size="13.5">• Efficiency, Instances, Step Summary</text>
+    <text x="36" y="206" fill="#3f6673" font-family="Arial, sans-serif" font-size="13.5">• Rights, Roles, Users &amp; Org Hierarchy</text>
+
+    <text x="36" y="244" fill="#073149" font-family="Arial, sans-serif" font-size="14" font-weight="700">BPM Reporting Tables (5)</text>
+    <text x="36" y="268" fill="#3f6673" font-family="Arial, sans-serif" font-size="13.5">• Efficiency, Instances, Step Summary</text>
+    <text x="36" y="290" fill="#3f6673" font-family="Arial, sans-serif" font-size="13.5">• Access Rights &amp; Module Configs</text>
+
+    <text x="36" y="328" fill="#073149" font-family="Arial, sans-serif" font-size="14" font-weight="700">Cross-System Tables (2)</text>
+    <text x="36" y="352" fill="#3f6673" font-family="Arial, sans-serif" font-size="13.5">• Unified Approver Habit Distribution</text>
+    <text x="36" y="374" fill="#3f6673" font-family="Arial, sans-serif" font-size="13.5">• Shared Business System Lookup</text>
+
+    <rect x="36" y="402" width="274" height="54" rx="10" fill="#e6f4f8"/>
+    <text x="50" y="425" fill="#0e5b7d" font-family="Arial, sans-serif" font-size="13" font-weight="700">Ready before business hours</text>
+    <text x="50" y="445" fill="#3f6673" font-family="Arial, sans-serif" font-size="12.5">Powers next-morning desktop queries</text>
+
+    <!-- Downward Rollup Arrow inside ADS -->
+    <line x1="173" y1="482" x2="173" y2="506" stroke="#c76655" stroke-width="3.2" marker-end="url(#arrGold)"/>
+
+    <!-- 1 Monthly Rollup Job -->
+    <rect x="20" y="514" width="306" height="194" rx="14" fill="#fff5ee" stroke="#c76655" stroke-width="1.8"/>
+    <rect x="36" y="532" width="274" height="36" rx="8" fill="#c76655"/>
+    <text x="173" y="555" fill="#ffffff" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Monthly Rollup · 1st @ 05:15 AM</text>
+
+    <text x="36" y="596" fill="#073149" font-family="Arial, sans-serif" font-size="15" font-weight="700">Monthly Approval Digest Table</text>
+    <text x="36" y="622" fill="#3f6673" font-family="Arial, sans-serif" font-size="13.5">Combines 5 upstream ADS tables:</text>
+    <text x="36" y="646" fill="#073149" font-family="Arial, sans-serif" font-size="13.5">Efficiency + Roles + Users +</text>
+    <text x="36" y="668" fill="#073149" font-family="Arial, sans-serif" font-size="13.5">Organisations + Business Modules</text>
+    <text x="36" y="694" fill="#8f3f2a" font-family="Arial, sans-serif" font-size="13" font-weight="700">Triggers automated leader push</text>
+  </g>
+
+  <!-- Clean Horizontal Arrows Col 3 -> Col 4 -->
+  <line x1="1234" y1="320" x2="1280" y2="320" stroke="#126d96" stroke-width="3.2" marker-end="url(#arrR)"/>
+  <line x1="1234" y1="615" x2="1280" y2="615" stroke="#c76655" stroke-width="3.2" marker-end="url(#arrGold)"/>
+
+  <!-- ==================== COLUMN 4: USER-FACING APPS ==================== -->
+  <g transform="translate(1288 132)" filter="url(#dfSh)">
+    <rect width="256" height="728" rx="22" fill="#ffffff" stroke="#b9dce6" stroke-width="2"/>
+    <rect width="256" height="58" rx="22" fill="#1b8bb5"/>
+    <rect y="36" width="256" height="22" fill="#1b8bb5"/>
+    <text x="20" y="38" fill="#ffffff" font-family="Arial, sans-serif" font-size="15" font-weight="700">04 · USER APPS</text>
+
+    <!-- Desktop Apps -->
+    <rect x="18" y="78" width="220" height="398" rx="14" fill="#f3f9fb" stroke="#9bcad9" stroke-width="1.6"/>
+    <text x="34" y="108" fill="#0e5b7d" font-family="Arial, sans-serif" font-size="14.5" font-weight="700">Desktop Views (Daily)</text>
+
+    <rect x="32" y="124" width="192" height="52" rx="10" fill="#ffffff" stroke="#c3dbe4" stroke-width="1.4"/>
+    <text x="128" y="146" fill="#073149" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Org Efficiency</text>
+    <text x="128" y="165" fill="#3f6673" font-family="Arial, sans-serif" font-size="12.5" text-anchor="middle">HQ &amp; regional peers</text>
+
+    <rect x="32" y="188" width="192" height="52" rx="10" fill="#ffffff" stroke="#c3dbe4" stroke-width="1.4"/>
+    <text x="128" y="210" fill="#073149" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Personal Efficiency</text>
+    <text x="128" y="229" fill="#3f6673" font-family="Arial, sans-serif" font-size="12.5" text-anchor="middle">Role &amp; workload lens</text>
+
+    <rect x="32" y="252" width="192" height="52" rx="10" fill="#ffffff" stroke="#c3dbe4" stroke-width="1.4"/>
+    <text x="128" y="274" fill="#073149" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Approval Habits</text>
+    <text x="128" y="293" fill="#3f6673" font-family="Arial, sans-serif" font-size="12.5" text-anchor="middle">Peak hours &amp; timing</text>
+
+    <rect x="32" y="316" width="192" height="58" rx="10" fill="#073149"/>
+    <text x="128" y="341" fill="#ffffff" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Record Exports</text>
+    <text x="128" y="361" fill="#d7eef0" font-family="Arial, sans-serif" font-size="12.5" text-anchor="middle">Unit &amp; module tables</text>
+
+    <text x="34" y="408" fill="#3f6673" font-family="Arial, sans-serif" font-size="12.5">5-level progressive drill-down:</text>
+    <text x="34" y="428" fill="#073149" font-family="Arial, sans-serif" font-size="12.5" font-weight="700">Group → Region → Dept</text>
+    <text x="34" y="448" fill="#073149" font-family="Arial, sans-serif" font-size="12.5" font-weight="700">→ Individual → Step</text>
+
+    <!-- Mobile Push -->
+    <rect x="18" y="514" width="220" height="194" rx="14" fill="#eef9f6" stroke="#85cbbd" stroke-width="1.8"/>
+    <text x="34" y="546" fill="#1f6d63" font-family="Arial, sans-serif" font-size="14.5" font-weight="700">Mobile Monthly Digest</text>
+    <text x="34" y="576" fill="#073149" font-family="Arial, sans-serif" font-size="13.5">• Sent 1st of every month</text>
+    <text x="34" y="602" fill="#073149" font-family="Arial, sans-serif" font-size="13.5">• Total approvals handled</text>
+    <text x="34" y="628" fill="#073149" font-family="Arial, sans-serif" font-size="13.5">• Peak hours &amp; top role</text>
+    <text x="34" y="654" fill="#073149" font-family="Arial, sans-serif" font-size="13.5">• Top item &amp; source unit</text>
+    <text x="34" y="684" fill="#1f6d63" font-family="Arial, sans-serif" font-size="13" font-weight="700">Zero login friction</text>
+  </g>
+</svg>

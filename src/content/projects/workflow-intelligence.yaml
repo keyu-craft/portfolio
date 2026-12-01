@@ -1,110 +1,203 @@
-order: 3
+order: 1
 featured: true
 status: ready
 accent: orange
 title: Workflow Intelligence
-subtitle: Enterprise workflow analytics
-eyebrow: Product Strategy · Data UX
-summary: An analytics platform that made workflow timing visible across fragmented business systems and connected executive trends to operational causes.
+subtitle: Turning fragmented ERP and BPM approval logs into traceable workflow decisions
+eyebrow: Enterprise Data Product · PMP Delivery
+summary: An enterprise workflow analytics platform unifying approval records across ERP, BPM and the corporate HR directory. It connects online authority rules to daily desktop drill-down dashboards and automated monthly mobile digests, helping teams tell redundant process steps apart from overloaded approvers.
 capabilities:
   - Requirements research
   - Data product design
   - Delivery leadership
-period: 2021–2022
-context: Enterprise client delivery
-team: Client business and digital teams with data, reporting, design and testing contributors
-role: Requirements research, solution design, delivery coordination, data validation and rollout support
+period: August 2021 – December 2022
+context: Enterprise client delivery (FanRuan Software)
+team: Client operations & digital teams with data, BI, UI and QA engineers
+role: Product and delivery lead driving stakeholder research, 28 KPI specs, solution architecture, ETL lineage alignment and end-to-end reconciliation
 contribution:
-  - Interviewed users across headquarters, regions and local companies.
-  - Defined metrics, dimensions, drill-down paths and permission requirements.
-  - Coordinated delivery and validated interface results against source systems and offline reports.
+  - Interviewed headquarters, regional and city stakeholders to map eight recurring business needs into six desktop and mobile analytics applications.
+  - Resolved conflicting start times and organisational trees into 28 standardised KPI definitions and shared cross-system mapping rules.
+  - Designed the 5-level progressive drill-down experience and aligned 16 scheduled data pipelines with data engineering teams.
+  - Led source-to-dashboard reconciliation, pilot usability refinements and direct BPM single sign-on integration to retire manual monthly spreadsheets.
 methods:
   - Stakeholder interviews
-  - Metric definition
-  - Data exploration
-  - Prototype iteration
-  - Functional and data validation
-  - Pilot rollout
+  - KPI semantic modelling
+  - Data lineage & scheduling
+  - Role-based access governance
+  - Source-to-UI reconciliation
+  - Phased pilot rollout
 tools:
-  - FineBI and FineReport
-  - SQL and data warehouse modelling
-  - Issue and delivery management
-challenge: Approval data was fragmented across multiple systems, definitions were inconsistent and static reports could show delay without revealing its workflow, step or organisational cause.
-approach: The team aligned metric semantics before designing dashboards, created progressive drill-down across organisational levels and separated changing organisation mappings and permissions from analytical queries.
-outcome: A production analytics platform spanning overview, workflow detail, individual analysis, configuration and monthly information delivery.
+  - FineBI & FineReport
+  - Enterprise Data Lake (Hive / SQL)
+  - ETL Lineage Mapping
+  - BPM Single Sign-On
+challenge: Approval records were scattered across disconnected ERP and BPM systems with no shared company directory. Manual monthly spreadsheets could flag an 80-hour average delay, yet leadership could not tell whether the root cause was a bloated workflow or an overloaded approver.
+approach: We connected authority rules, ERP/BPM execution logs and analytics into one closed loop, standardised 28 KPIs across 16 scheduled data pipelines, and paired permission-controlled desktop dashboards with automated monthly mobile digests.
+outcome: Replaced manual monthly spreadsheet consolidation with a production analytics platform spanning 16 pipelines and 6 core applications, earning formal client commendation upon Phase 1 launch.
 narrative:
-  hidden: Process timing, coordination friction and metric inconsistencies distributed across systems and organisational levels.
-  madeVisible: Shared metrics and progressive drill-down from group trends to workflow and approval-step detail.
-  decision: Move management from disconnected reporting toward traceable diagnosis and targeted action.
+  hidden: Approval bottlenecks, redundant steps and conflicting metric definitions buried across disconnected ERP and BPM systems.
+  madeVisible: 28 standardised KPIs, 16 scheduled data pipelines and a 5-level drill-down connecting group benchmarks to individual steps and mobile digests.
+  decision: Establish one shared metric and directory layer first, then separate slow processes from personal workload across desktop and mobile channels.
 evidence:
   - id: metric-system
-    label: Metric specification
-    value: 28 analytical measures
-    interpretation: Shared definitions made later interface and data validation decisions traceable.
-  - id: release-scope
-    label: Rollout scope
-    value: 16 analytical and configuration items
-    interpretation: The platform combined dashboards, detail views, configuration tools and information delivery.
-  - id: validation
-    label: Archived test evidence
-    value: 52/52 cases passed · 13/13 defects verified fixed
-    interpretation: Functional, data, usability and compatibility checks supported rollout readiness.
+    label: Standardised KPIs
+    value: "28"
+    interpretation: Unified speed, step-quality and volume definitions across HQ and regional units before visual design.
+  - id: pipelines
+    label: Scheduled ETL pipelines
+    value: "16"
+    interpretation: 15 daily 05:00 AM reporting tables powering desktop drill-downs plus 1 monthly 05:15 AM rollup powering mobile digests.
+  - id: drill-down
+    label: Progressive drill-down
+    value: 5 levels
+    interpretation: Group → Region/City → Department → Individual → Approval step, governed by employee-ID row-level permissions.
 sections:
-  - id: metrics
-    eyebrow: First principle
-    title: Define the metric language before the dashboard
-    summary: A polished interface could not resolve conflicting start dates, organisational boundaries or calculation logic.
+  - id: problem
+    eyebrow: The problem
+    title: The problem
+    summary: Monthly averages showed that approvals were slow, yet nobody could tell whether the bottleneck was the process or the people.
+    paragraphs:
+      - In a multi-region enterprise with tens of thousands of employees, daily approvals ran across separate ERP and BPM systems that did not share a unified org directory. Staff and managers spent hours clicking through legacy flows and chasing status updates in chat threads.
+      - >-
+        Previously, analysts exported spreadsheets from multiple systems once a month to assemble static group-to-subsidiary decks. When average approval duration climbed past 80 hours, leaders still could not answer the real diagnostic question: did a process have too many unnecessary steps, duplicate approvals across systems, or simply too much volume landing on a few overloaded approvers?
+    bullets:
+      - "Organisation-wide visibility: give HQ, regional teams and individual managers an up-to-date view of approval speed without waiting for manual month-end decks."
+      - "Layer-by-layer diagnosis: trace delays from group benchmarks down to the exact department, workflow and approval step."
+      - "Targeted process reform: adjust approval time targets by workflow category and strip out redundant sign-off steps."
+      - "Zero-friction mobile reach: push concise monthly personal summaries straight to unit leaders' phones so insights reach busy decision-makers."
+    evidence: []
+    media: []
+  - id: requirements
+    eyebrow: Users & requirements
+    title: Users & business requirements
+    summary: Three stakeholder groups needed fundamentally different views of the same approval data.
+    paragraphs:
+      - Interviews across headquarters, regional companies and frontline approvers surfaced eight concrete business needs. Headquarters process analysts needed fair cross-unit benchmarks and exportable records for monthly management reviews; regional operations needed self-diagnosis down to overdue requests; senior approvers needed a quick way to inspect their own workload across multiple management roles.
+    table:
+      headers:
+        - Business need
+        - Primary user
+        - Analytics application
+      rows:
+        - - Benchmark approval speed fairly across peer units
+          - HQ process analysts
+          - Organisation Efficiency Dashboard
+        - - Compare cycle times across business workflow categories
+          - HQ & business modules
+          - Organisation Efficiency & Module Detail
+        - - Trace unit-level delays down to individual overdue requests
+          - Regional operations
+          - Unit Efficiency Record Table
+        - - Export clean record tables for monthly management reviews
+          - HQ & regional ops
+          - Exportable Approval Records
+        - - Inspect leaders' approval load across multiple roles
+          - Executives & HR/Ops
+          - Personal Efficiency & Workload
+        - - Review personal turnaround time and peak approval hours
+          - Individual approvers
+          - Approval Habits Analysis
+        - - Deliver regular insights without requiring desktop portal login
+          - Unit & senior leaders
+          - Mobile Monthly Approval Digest
+      caption: Mapping core stakeholder needs from the project training blueprint to six production analytics applications.
+    evidence: []
+    media: []
+  - id: architecture
+    eyebrow: Architecture & decisions
+    title: Technical architecture & key decisions
+    summary: Four decoupled layers connect daily ERP and BPM approvals to permission-controlled desktop dashboards and mobile digests.
     paragraphs:
       - >-
-        Stakeholder interviews revealed that teams were using different start times, organisational mappings and calculation rules for the same workflow question. The project therefore treated the 28-measure specification as a product decision: definitions had to be agreed and traceable before any visual comparison could be trusted.
-    evidence:
-      - metric-system
+        Rather than building isolated reports directly on raw operational databases, we structured the platform into four decoupled layers: operational source systems (ERP, BPM and corporate identity), a governed enterprise data lake, a 28-KPI analytics layer covering six core diagnostic lenses, and dual desktop plus mobile delivery bound to employee-ID single sign-on.
+    bullets:
+      - "Align metrics before sketching charts: regional teams previously measured the same approval using different start timestamps and unit boundaries. Locking 28 KPI specs and a shared org directory first ensured every dashboard spoke one consistent language."
+      - "Separate slow processes from overloaded people: pairing 5-level progressive drill-down with role and row-level permissions let teams pinpoint bloated workflows without exposing sensitive personal data company-wide."
+      - "Bypass a legacy portal via direct BPM sign-on: the company's internal workplace portal ran on an outdated Internet Explorer engine that broke modern charts. Integrating directly into the BPM approval workspace eliminated rendering issues and let managers jump seamlessly between approving requests and inspecting bottlenecks."
+    evidence: []
     media:
-      - overview
-  - id: diagnosis
-    eyebrow: Information architecture
-    title: Connect overview to operational diagnosis
-    summary: Progressive drill-down let each role move from trends to the workflow, step or person contributing to delay.
+      - architecture-diagram
+  - id: data-flow
+    eyebrow: Data lineage & scheduling
+    title: Data lineage & batch scheduling
+    summary: Sixteen scheduled ETL pipelines reconcile mismatched ERP, BPM and HR directory tables into next-morning dashboards and a monthly mobile rollup.
     paragraphs:
-      - >-
-        The information architecture balanced two needs that often conflict: an executive scan of overall performance and an operational path to the cause. Permission-aware drill-down connected group trends to workflows, approval steps and individual analysis without exposing every level to every role.
-    evidence:
-      - release-scope
+      - One of the hardest realities in large legacy enterprises is the lack of unified master data. Org hierarchies, role codes and user IDs differed between ERP and BPM. Working closely with data engineers, we mapped over 20 operational source tables alongside the official HR org directory into cleaned shared dimensions and incremental approval fact tables.
+      - Fifteen daily jobs run at 05:00 AM so desktop dashboards open with fresh next-morning data before business hours. On the 1st of every month at 05:15 AM, a dedicated rollup job aggregates five upstream reporting tables (efficiency, roles, users, organisations and business modules) to power personalised mobile monthly digests.
+    evidence: []
+    media:
+      - data-flow-diagram
+  - id: solution
+    eyebrow: The solution
+    title: The solution
+    summary: Four interactive desktop dashboards, two exportable record tables and an automated mobile digest work together as one diagnostic loop.
+    paragraphs:
+      - Each view serves one step of the diagnostic journey, moving smoothly from company-wide peer comparison to personal workload reflection and passive mobile awareness.
+    features:
+      - label: ORGANISATION EFFICIENCY DASHBOARD
+        body: Compares approval volume, average cycle time, per-step duration and actual versus planned approval steps across peer units and business modules, surfacing slow outliers immediately.
+      - label: PERSONAL EFFICIENCY & WORKLOAD DRILL-DOWN
+        body: Breaks down an approver's load by management role, workflow type and originating department so leaders can spot inherited roles or redundant sign-offs and delegate effectively.
+      - label: EXPORTABLE APPROVAL RECORDS
+        body: Connects summary charts straight to traceable request-level records by unit or business module, supporting monthly management reviews without manual spreadsheet wrangling.
+      - label: MOBILE MONTHLY APPROVAL DIGEST
+        body: Sends a concise summary card on the 1st of each month covering total approvals handled, peak approval hours, busiest role, top request type and top originating unit, removing the friction of logging into desktop BI.
+    evidence: []
+    mediaLayout: stack
     media:
       - individual-analysis
+      - mobile-digest
   - id: validation
-    eyebrow: Delivery
-    title: Close the loop between data and use
-    summary: Issues were closed only after fixes were verified against source data and deployed through the pilot process.
+    eyebrow: Validation & outcome
+    title: Validation & outcome
+    summary: Data trust was won through line-by-line source reconciliation and pragmatic pilot iteration rather than slide-deck sign-off.
     paragraphs:
-      - Interface acceptance alone was not enough. Results were compared with source systems and offline reports, and defects stayed open until the corrected data and behaviour were rechecked; the archived 52 passing cases and 13 verified fixes document rollout readiness rather than individual authorship.
-    evidence:
-      - validation
+      - During pilot rollout, regional operations teams naturally challenged any figure that differed from their familiar offline spreadsheets. We reconciled dashboard numbers line-by-line against raw ERP and BPM logs as well as legacy workbooks, resolving schema mismatches between development and production environments until every team trusted the shared numbers.
+      - Pilot reviews also uncovered chart-reading friction on dense multi-unit bar charts and awkward navigation from summary totals to individual records. By absorbing high-impact readability fixes into Phase 1 while organising advanced extensions into a Phase 2 backlog, the platform launched on schedule, retired manual monthly reporting, earned formal client commendation and secured executive sign-off for Phase 2.
+    evidence: []
     media: []
 media:
   - id: overview
-    type: image
-    src: /images/projects/workflow-intelligence/performance-overview.png
-    alt: An anonymised workflow performance overview with synthetic labels and values.
-    caption: Public reconstruction preserving the analytical structure while replacing client information.
+    type: diagram
+    src: /images/projects/workflow-intelligence/p01-ui-overall-efficiency.svg
+    alt: Reconstructed English Organisation Efficiency Dashboard showing approval counts, average cycle times, trend lines and peer unit benchmarks (U01–U18).
+    caption: Organisation Efficiency Dashboard (NDA-safe English UI reconstruction with refreshed slate-teal palette preserving the original layout and metrics, click to open full size).
     role: hero
+  - id: architecture-diagram
+    type: diagram
+    src: /images/projects/workflow-intelligence/p01-architecture.svg
+    alt: Four-layer technical architecture from ERP, BPM and corporate identity sources through the four-stage data lake and 28-KPI analytics layer to desktop dashboards and mobile digests.
+    caption: Four-layer technical architecture translated and anonymised from the production blueprint (click to open full size).
+    role: process
+  - id: data-flow-diagram
+    type: diagram
+    src: /images/projects/workflow-intelligence/p01-data-flow.svg
+    alt: Data lineage and batch scheduling diagram showing raw ODS source tables, cleaned DWD dimensions and incremental facts, 15 daily 05:00 AM reporting tables and 1 monthly 05:15 AM mobile digest rollup.
+    caption: End-to-end ETL data lineage and scheduling flow across 16 production pipelines (click to open full size).
+    role: process
   - id: individual-analysis
-    type: image
-    src: /images/projects/workflow-intelligence/individual-efficiency.png
-    alt: An anonymised individual workflow efficiency analysis with synthetic labels and values.
-    caption: Public reconstruction of the original analytical relationships.
+    type: diagram
+    src: /images/projects/workflow-intelligence/p01-ui-personal-efficiency.svg
+    alt: Reconstructed English Personal Efficiency and Workload Dashboard showing 6 KPI cards, 3-level role-to-workflow authority tree and 4 comparative charts.
+    caption: Personal Efficiency & Workload Analysis (NDA-safe English UI reconstruction preserving the original hierarchy and charts, click to open full size).
+    role: outcome
+  - id: mobile-digest
+    type: diagram
+    src: /images/projects/workflow-intelligence/p01-ui-mobile-digest.svg
+    alt: Reconstructed English Mobile Monthly Approval Digest card showing total workflows handled, peak hours, busiest role, top request category and top source unit.
+    caption: Mobile Monthly Approval Digest pushed automatically on the 1st of each month (NDA-safe English UI reconstruction, click to open full size).
     role: outcome
 limitations:
-  - Client names, operational labels and values must remain anonymised.
-  - The project was delivered by a cross-functional team and should not be presented as an individual build.
+  - Client identity, internal portal names and subsidiary labels are anonymised across all screenshots and diagrams; prototype figures are illustrative rather than confidential production totals.
+  - Delivered collaboratively with client operations teams and data engineers; I led requirements discovery, KPI and permission specifications, architecture alignment, reconciliation and delivery coordination, while data engineers wrote the underlying Hive ETL scripts.
 nextSteps:
-  - Add a compact system map connecting data sources, measures, analytical views and management decisions.
-  - Continue to use reconstructed interfaces and synthetic data in public materials.
+  - "If I were doing this today (earlier usability testing): tight enterprise timelines pushed us to validate dashboards mainly during pilot rollout. Today I would run lightweight 5-person think-aloud tests on clickable prototypes before engineering build, catching dense chart legibility and drill-down friction much earlier."
+  - "If I were doing this today (psychological safety & privacy framing): measuring individual approval efficiency naturally triggered surveillance anxiety among frontline staff. Today I would co-design explicit transparency cues and framing that position personal views as workload protection rather than punitive monitoring."
 publication:
   visibility: anonymised
   permission: confirmed
   notes:
-    - Use only reconstructed visuals with synthetic labels and values.
+    - All client names, portal titles and employee watermarks have been anonymised in Portfolio_Source_Bank.
 seo:
-  title: Workflow Intelligence — Enterprise Data UX Case Study
-  description: An enterprise analytics case study connecting fragmented workflow data to traceable management decisions.
+  title: Workflow Intelligence — Enterprise Data Product Case Study
+  description: End-to-end enterprise workflow analytics platform unifying ERP, BPM and HR directory data across 16 ETL pipelines, 28 KPIs, desktop drill-down dashboards and mobile monthly digests.

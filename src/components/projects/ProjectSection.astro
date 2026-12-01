@@ -1,6 +1,5 @@
 ---
 import type { ProjectData } from "../../i18n/content";
-import MediaFigure from "./MediaFigure.astro";
 
 type Section = ProjectData["sections"][number];
 
@@ -10,28 +9,75 @@ interface Props {
   index: number;
 }
 
-const { section, media, index } = Astro.props;
+const { section, media } = Astro.props;
 const relatedMedia = section.media
   .map((id) => media.find((item) => item.id === id))
   .filter((item): item is ProjectData["media"][number] => Boolean(item) && item.status === "ready");
+
+const resolvedMediaLayout =
+  section.mediaLayout ??
+  (relatedMedia.length === 3 ? "two-over-one" : relatedMedia.length === 2 ? "pair" : "stack");
 ---
 
-<section class="case-story-section reveal" id={section.id}>
-  <div class="case-story-heading">
-    <span>{String(index + 1).padStart(2, "0")}</span>
-    <div>
-      {section.eyebrow && <p class="eyebrow">{section.eyebrow}</p>}
-      <h2>{section.title}</h2>
-    </div>
-  </div>
-  <div class="case-story-content">
-    <p class="case-story-summary">{section.summary}</p>
-    {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
-  </div>
+<section class="editorial-section" id={section.id}>
+  <h2>{section.title}</h2>
+  {section.summary && <p class="editorial-section-lead">{section.summary}</p>}
+  {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+
+  {
+    section.bullets && section.bullets.length > 0 && (
+      <ul class="editorial-bullets">
+        {section.bullets.map((bullet) => <li>{bullet}</li>)}
+      </ul>
+    )
+  }
+
+  {
+    section.features && section.features.length > 0 && (
+      <div class="editorial-features">
+        {section.features.map((feat) => (
+          <div class="editorial-feature">
+            <p class="editorial-feature-label">{feat.label}</p>
+            <p>{feat.body}</p>
+          </div>
+        ))}
+      </div>
+    )
+  }
+
+  {
+    section.table && (
+      <div class="editorial-table-wrap">
+        <table class="editorial-table">
+          <thead>
+            <tr>
+              {section.table.headers.map((header) => <th>{header}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {section.table.rows.map((row) => (
+              <tr>
+                {row.map((cell) => <td>{cell}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {section.table.caption && <p class="editorial-table-caption">{section.table.caption}</p>}
+      </div>
+    )
+  }
+
   {
     relatedMedia.length > 0 && (
-      <div class={`case-media-grid ${relatedMedia.length === 1 ? "is-single" : ""}`}>
-        {relatedMedia.map((item) => <MediaFigure item={item} />)}
+      <div class:list={["editorial-media-stack", `layout-${resolvedMediaLayout}`]}>
+        {relatedMedia.map((item) => (
+          <figure class="editorial-figure">
+            <a href={item.src} target="_blank" rel="noreferrer" class="zoom-link">
+              <img src={item.src} alt={item.alt} loading="lazy" />
+            </a>
+            {item.caption && <figcaption>{item.caption}</figcaption>}
+          </figure>
+        ))}
       </div>
     )
   }

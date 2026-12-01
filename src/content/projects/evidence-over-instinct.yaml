@@ -1,138 +1,225 @@
 order: 4
 featured: true
-status: draft
+status: ready
 accent: violet
-title: Evidence over Instinct
-subtitle: What a non-significant result really means
-eyebrow: Quantitative UX · Experiment Design
-summary: A randomised mobile checkout experiment that showed why an easy task, extreme observations and low power can make “no difference” an unsafe design conclusion.
+title: ShopLab
+subtitle: Scroll or step? Evaluating progressive disclosure in mobile checkouts
+eyebrow: Quantitative UX · Controlled Experiment
+summary: A randomised between-subjects smartphone experiment (N = 66) isolating layout structure from brand familiarity and typing speed, pairing non-parametric estimation, outlier sensitivity checks and accessibility trade-offs.
 capabilities:
-  - Question framing
-  - Experiment design
-  - Data analysis
-period: April–June 2026
-context: Evaluation of Interactive Systems course project
-team: Three-person graduate team
-role: Research question framing, experiment design and data analysis
+  - Experimental design
+  - Quantitative UX
+  - Statistical analysis
+period: September–November 2026
+context: M.Sc. Empirical Research (II2202, KTH Royal Institute of Technology)
+team: Two-person graduate team
+role: Co-lead UX researcher responsible for literature framing, between-subjects experimental protocol, mobile testbed verification, Python non-parametric & sensitivity analysis and manuscript writing
 contribution:
-  - Turned a layout preference into a testable research question.
-  - Defined the randomised between-subjects design, conditions, controls and measures.
-  - Analysed completion, time and click data, including sensitivity and power analysis.
+  - Framed the research gap across prior web-survey and checkout studies, isolating layout structure by locking store branding, a pre-loaded €28.98 cart item, ten identical form fields and tap-to-fill inputs.
+  - Co-built and tested the remote mobile storefront (ShopLab) under privacy-minimal consent (client-generated UUID, zero PII or IP collection) across 66 assigned smartphone sessions (60 completed).
+  - Audited data integrity across export batches, replacing rounded timestamps with exact millisecond duration_ms, and ran five transparent Python analysis sets (Wilcoxon rank-sum, bootstrapped Vargha–Delaney Â, outlier & tap sensitivity checks, common-slope OLS and power curves).
+  - Translated wide confidence intervals and non-significant speed differences into a balanced product judgement weighing raw speed against screen-magnification accessibility, review accuracy and return-shipping waste.
 methods:
-  - Randomised between-subjects experiment
-  - Wilcoxon rank-sum test
-  - Welch t-test
-  - Effect-size and sensitivity analysis
-  - Statistical power analysis
+  - Randomised between-subjects experiment (N = 66)
+  - Confound isolation (tap-to-fill & matched UI)
+  - Wilcoxon rank-sum & Vargha–Delaney Â
+  - Five-set outlier & tap sensitivity analysis
+  - Common-slope OLS & statistical power curves
 tools:
-  - R
-  - Node.js and Express
-  - SQLite
-  - HTML, CSS and JavaScript
-challenge: Product teams often treat a non-significant test as proof that two interfaces are equivalent, even when the task and sample cannot detect meaningful differences.
-approach: The team held fields, product, visual design and auto-fill constant, randomly assigned sessions to one-page or three-step checkout, and examined completion, time and clicks with robust and sensitivity analyses.
-outcome: The pilot was inconclusive on the product question but successfully exposed weaknesses in the task, sample and planned metrics while validating the experiment pipeline.
+  - Python (pandas, NumPy, SciPy, statsmodels)
+  - Mobile web testbed (ShopLab)
+  - Privacy-minimal event telemetry
+challenge: Product teams routinely assume extra checkout steps slow mobile shoppers down, yet earlier studies mixed layout differences with brand familiarity, styling or skip-logic changes, while skewed long-tail sessions can easily flip naive group averages.
+approach: We built one controlled smartphone storefront (ShopLab) holding store branding, product, ten form fields and tap-to-fill controls constant, randomly assigning 66 remote mobile sessions to one-page scrolling or three-step progressive disclosure and evaluating five transparent analysis sets in Python.
+outcome: Observed median completion times of 21.58 s (three-step) vs. 28.47 s (one-page) with U = 492.0, p = 0.519 and Â = 0.451 (95% CI 0.296 to 0.603), showing that two extra step transitions caused no clear speed penalty while exposing long-tail skew, subminimum tap anomalies and underpowered sample risks.
 narrative:
-  hidden: The uncertainty behind a simple p-value and the influence of ceiling effects, outliers and limited power.
-  madeVisible: Medians, extreme sessions, effect-size reversal and achieved power shown as one evidence chain.
-  decision: Do not declare a winner or equivalence; redesign and adequately power the next study.
+  hidden: Confounded cross-brand checkout benchmarks and long-tail remote sessions that distort naive group averages.
+  madeVisible: Five transparent non-parametric and sensitivity analysis sets pairing medians, Vargha–Delaney probabilities, tap anomalies and statistical power curves.
+  decision: Refuse a simplistic speed-only verdict; recognise that three-step review adds negligible time overhead in short flows while protecting careful shoppers and assistive-tech users from costly mistakes.
 evidence:
-  - id: sample
-    label: Valid sessions
-    value: 38 total · 18 one-page · 20 three-step
-    interpretation: The study had only 18–20 sessions per condition.
-  - id: completion
-    label: Completion
-    value: 100% in both conditions
-    interpretation: A ceiling effect made the planned completion-rate comparison impossible.
-  - id: time
-    label: Completion time
-    value: Median 26.41 s vs 22.68 s · Wilcoxon p=.965
-    interpretation: Typical performance was close, while two long sessions strongly distorted the mean.
-  - id: power
-    label: Achieved power
-    value: Approximately 0.27
-    interpretation: The pilot could not establish equivalence and would need roughly 64 participants per group for a medium effect at 80% power.
+  - id: sample-control
+    label: Controlled mobile sample
+    value: 66 assigned · 60 completed
+    interpretation: Balanced random assignment (32 one-page, 34 three-step) on participants' own smartphones with identical branding, 10 fields and tap-to-fill controls.
+  - id: primary-time
+    label: Primary efficiency signal
+    value: Median 21.58 s vs. 28.47 s (p = 0.519)
+    interpretation: Three-step had a lower observed median, while Vargha–Delaney Â = 0.451 (95% CI 0.296–0.603) showed no clear speed penalty from two extra transitions.
+  - id: sensitivity-power
+    label: Sensitivity & power audit
+    value: 5 analysis sets · 48% power (d = 0.50)
+    interpretation: Four ≥100 s outliers pulled raw means apart (78.09 s vs. 29.54 s), while power curves showed ~64 sessions/group are required to reliably detect medium effects.
 sections:
-  - id: experiment
-    eyebrow: Experiment
-    title: Turn preference into a controlled comparison
-    summary: Random assignment and matched content isolated the effect of one-page versus three-step information architecture.
+  - id: problem
+    eyebrow: Problem & literature gap
+    title: Why prior checkout benchmarks leave mobile teams guessing
+    summary: Existing scrolling-versus-paging studies conflicted because they mixed layout structure with brand familiarity, visual conventions or extreme page counts.
     paragraphs:
-      - The team held products, fields, visual styling and auto-fill constant, then assigned sessions on the server so the comparison focused on information architecture. My responsibility was framing the question, defining the controls and measures, and planning the analysis; teammates implemented the experimental website.
-    evidence:
-      - sample
-    media:
-      - experiment-design
-      - one-page
-      - three-step-contact
-      - three-step-payment
-  - id: interpretation
-    eyebrow: Interpretation
-    title: Absence of evidence is not evidence of equivalence
-    summary: Completion ceilings, outlier-sensitive effects and low power narrowed the conclusion the data could support.
-    paragraphs:
-      - Both conditions reached 100% completion, two unusually long sessions changed the direction of the mean effect, and achieved power was only about 0.27. A Wilcoxon p-value of .965 therefore says the pilot did not detect a difference; it does not establish that the two designs are equivalent.
-    evidence:
-      - completion
-      - time
-      - power
-    media:
-      - evidence-ladder
-  - id: decision
-    eyebrow: Decision
-    title: Treat the study as a pilot
-    summary: The next experiment needs a more realistic task, pre-registered rules and a larger sample.
-    paragraphs:
-      - The defensible product decision was to declare no winner and use the run to improve the research design. A follow-up should add meaningful decision cost, pre-register exclusions and outlier handling, and recruit the sample indicated by an a priori power analysis.
+      - >-
+        Checkout is the highest-stakes moment in mobile e-commerce: shoppers must verify their order, enter ten or more shipping and payment fields, and commit on a narrow touch screen. Teams face a classic architectural question: put every field on one scrollable page to eliminate step transitions, or apply progressive disclosure across sequential steps to keep each screen calm and focused?
+      - >-
+        Reviewing prior web-survey and checkout literature showed why intuition alone fails. Earlier experiments either varied content between conditions, stretched paging across 17 screens, or copied two different commercial retailers whose brand familiarity and visual styling confounded the layout effect.
+    table:
+      caption: Positioning ShopLab against key prior empirical studies on scrolling versus paging.
+      headers:
+        - Study
+        - Context & manipulation
+        - Key finding
+        - Remaining gap addressed by ShopLab
+      rows:
+        - - Peytchev et al. (2006)
+          - Desktop web surveys (>10,000 respondents; scroll vs. paged)
+          - No breakoff difference; slightly longer time in scroll
+          - Automatic skip logic altered the content seen across groups
+        - - Mavletova & Couper (2014)
+          - Mobile web surveys (2,110 sessions; 2 scroll vs. 17 paged screens)
+          - Scrolling was clearly faster with fewer technical issues
+          - 17 survey pages impose far heavier overhead than a 3-step checkout
+        - - Belk et al. (2015)
+          - Lab study (38 users; Nordstrom 1-page vs. Amazon multi-step)
+          - No overall main effect of layout on completion time
+          - Two real commercial stores confounded brand trust & visual UI
+        - - ShopLab (2026)
+          - Remote smartphone checkout (66 sessions; 1-page vs. 3-step)
+          - No clear speed penalty (median 21.58 s vs. 28.47 s, p = 0.519)
+          - Same store, product, 10 fields & tap-to-fill isolate layout cleanly
     evidence: []
+    media: []
+  - id: protocol
+    eyebrow: Experimental design
+    title: Isolating layout structure in a privacy-minimal mobile testbed
+    summary: Every variable except page structure was locked down, and every analysis set was defined transparently.
+    paragraphs:
+      - >-
+        We built ShopLab, a simulated mobile web store accessed remotely on participants' own smartphones to preserve natural touch ergonomics. After ticking an explicit welcome-screen consent checkbox, sessions received a balanced random assignment to Condition A (One-Page Scroll, structural minimum 10 taps) or Condition B (Three-Step Progressive Disclosure: Shipping → Payment → Read-Only Review, structural minimum 12 taps).
+      - >-
+        To keep mobile typing speed from swamping navigation time, tapping any field populated a predefined fictional value (with Country preset to Spain, leaving 9 field taps plus confirmation). Because we used a between-subjects design, every session captured genuine first-use performance without second-attempt learning effects. All exported records contained client-generated UUIDs with zero personal identifiers, IP addresses or device fingerprints.
+    bullets:
+      - "Data-hygiene catch before analysis: inspecting the raw export revealed that Batch 1 (38 sessions) stored rounded scientific-notation timestamps and completed rows only, while Batch 2 (28 sessions) preserved exact millisecond timestamps and six incomplete sessions. Computing time from duration_ms / 1000 guaranteed uniform millisecond precision across all 60 completed sessions."
+      - "Five transparent analysis sets in Python: instead of cherry-picking one clean subset, we reported all five layers side by side — assigned completion (N = 66), primary time and taps (N = 60), tail sensitivity excluding ≥100 s sessions (N = 56), excess taps meeting structural minimums (N = 54), and doubly cleaned exploratory OLS (N = 51)."
+    evidence: []
+    mediaLayout: stack
     media:
-      - three-step-review
+      - protocol-diagram
+  - id: results
+    eyebrow: Primary findings
+    title: Two extra steps caused no clear speed penalty — and outliers flipped naive averages
+    summary: Across 60 completed sessions, medians slightly favoured three-step checkout, while four long-tail sessions pulled raw means far apart.
+    paragraphs:
+      - >-
+        Among all 60 completed sessions (28 in One-Page, 32 in Three-Step), median completion time was 28.47 s (IQR 29.17 s) for One-Page and 21.58 s (IQR 11.70 s) for Three-Step. A two-sided Wilcoxon rank-sum test returned U = 492.0 (p = 0.519), and the bootstrapped Vargha–Delaney probability that a One-Page session finished faster was Â = 0.451 (95% CI 0.296 to 0.603) — straddling 0.50 with room for an advantage in either direction.
+      - >-
+        Inspecting the log-scale distribution (Figure 1a) explains why reporting raw averages alone would have been deeply misleading. Four remote sessions lasted 100 seconds or longer — three in One-Page (178.81 s, 456.08 s and 820.43 s) and one in Three-Step (109.00 s) — inflating raw group means to 78.09 s (SD 169.02 s) vs. 29.54 s (SD 20.68 s). Removing those four tail sessions brought means right back near the medians (29.25 s vs. 26.98 s; Â = 0.489, p = 0.895).
+      - >-
+        Secondary metrics told the same story: assigned completion rates were 87.5% (28/32) vs. 94.1% (32/34, Fisher's exact p = 0.420), and among the 61 sessions with at least one recorded tap, completion reached 100.0% (28/28) and 97.0% (32/33). Even though Three-Step structurally required two extra Continue taps, median recorded taps differed by only half a tap (14.50 vs. 15.00), and median excess taps above minimum were slightly lower in Three-Step (4.00 vs. 5.00).
+    table:
+      caption: Complete task-performance summary across all five analysis sets from the Python reproduction script (reproduce_analysis.py).
+      headers:
+        - Outcome / analysis set
+        - Condition A (1-Page)
+        - Condition B (3-Step)
+        - Effect estimate (95% CI)
+        - p-value
+      rows:
+        - - Time (s), primary (N = 60)
+          - 28.47 (IQR 29.17), n = 28
+          - 21.58 (IQR 11.70), n = 32
+          - Â = 0.451 (0.296, 0.603)
+          - "0.519"
+        - - Time (s), < 100 s tail check (N = 56)
+          - 25.01 (IQR 20.03), n = 25
+          - 21.38 (IQR 11.56), n = 31
+          - Â = 0.489 (0.325, 0.648)
+          - "0.895"
+        - - Time (s), doubly cleaned (N = 51)
+          - 27.80 (IQR 21.53), n = 23
+          - 21.83 (IQR 11.70), n = 28
+          - Â = 0.477 (0.309, 0.644)
+          - "0.784"
+        - - Completion, assigned (N = 66)
+          - 28 / 32 (87.5%)
+          - 32 / 34 (94.1%)
+          - −6.6 pp (−22.8, +8.6)
+          - "0.420"
+        - - Recorded taps (N = 60)
+          - 14.50 (IQR 6.75), n = 28
+          - 15.00 (IQR 4.00), n = 32
+          - Â = 0.405 (0.260, 0.555)
+          - "0.206"
+        - - Excess taps, valid min (N = 54)
+          - 5.00 (IQR 8.00), n = 25
+          - 4.00 (IQR 4.00), n = 29
+          - Â = 0.546 (0.387, 0.703)
+          - "0.570"
+    evidence: []
+    mediaLayout: stack
+    media:
+      - fig1-distributions
+  - id: diagnostics
+    eyebrow: Exploratory modelling & power
+    title: What tap-time modelling, anomalies and power curves actually show
+    summary: Treating null results rigorously means checking statistical power and telemetry edge cases rather than declaring equivalence prematurely.
+    paragraphs:
+      - >-
+        In an exploratory common-slope OLS regression on the 51 doubly cleaned sessions (Figure 2a), each additional recorded tap was associated with +2.25 s longer completion time (95% CI +1.65 to +2.85 s, p < 0.001; R² = 0.542), corroborated by within-condition Spearman correlations (ρ = 0.647 in A, ρ = 0.471 in B). Crucially, we framed this honestly as an association rather than a causal tap penalty: hesitant users naturally accumulate both extra taps and extra seconds.
+      - >-
+        Figure 2b exposes why statistical honesty matters in real product teams. With roughly 30 completed sessions per condition, a two-sided reference test had ~85% power to detect a large effect (d = 0.80), but only ~48% power for a medium effect (d = 0.50) — achieving 80% power for a medium effect requires ~64 sessions per condition. Our wide confidence interval (Â = 0.296 to 0.603) therefore rules out a massive penalty for three-step checkout, while staying transparent about what the sample cannot prove.
+    bullets:
+      - "Subminimum tap anomalies (6 completed sessions): three One-Page sessions (1, 1, 5 taps < 10) and three Three-Step sessions (5, 5, 8 taps < 12) reached order confirmation below the theoretical tap floor, likely due to native browser autofill or missed touch-click events."
+      - "Idle time vs. active work: one session lasted 820.43 s with only 10 recorded taps, clearly reflecting a remote interruption rather than slow UI interaction — showing why Page Visibility API focus/blur logging belongs in follow-up studies."
+    evidence: []
+    mediaLayout: stack
+    media:
+      - fig2-ols-power
+  - id: judgement
+    eyebrow: Inclusive product judgement
+    title: Designing beyond speed alone — accessibility, accuracy and ethics
+    summary: When extra steps do not clearly slow shoppers down, error prevention and inclusivity become the stronger product criteria.
+    paragraphs:
+      - >-
+        Evaluating mobile checkouts solely on raw seconds disadvantages shoppers who rely on screen magnification, assistive technologies or deliberate order checking. Because two lightweight step transitions did not clearly slow completion in this short flow, progressive disclosure with a dedicated read-only Review step offers practical value: calmer screens, lower visual density and a clear final safeguard against wrong addresses or accidental purchases.
+      - >-
+        That design lens also carries an operational and sustainability dimension. In commercial e-commerce, overly frictionless checkouts that encourage rushed or erroneous orders create avoidable customer-support load and return-shipping waste. Finally, our ethics audit caught a subtle transparency lesson: although our welcome checkbox disclosed anonymous timing and step tracking, future consent text should explicitly enumerate tap counts as well so participants see every logged variable.
+    evidence: []
+    media: []
 media:
-  - id: experiment-design
+  - id: hero-comparison
+    type: image
+    src: /images/projects/evidence-over-instinct/p04-hero-comparison.webp
+    alt: Side-by-side smartphone comparison of ShopLab Condition A (One-Page Scroll with all 10 fields) versus Condition B (Three-Step Progressive Disclosure across Shipping, Payment and Review & Confirm).
+    caption: ShopLab controlled mobile checkout testbed comparing Condition A (One-Page, 10 min taps) against Condition B (Three-Step, 12 min taps) with identical product, styling and tap-to-fill controls. Click to zoom.
+    role: hero
+  - id: protocol-diagram
     type: diagram
-    src: /images/projects/evidence-over-instinct/experiment-design.svg
-    alt: Randomised checkout experiment with matched content and two interface conditions.
+    src: /images/projects/evidence-over-instinct/p04-protocol-diagram.svg
+    alt: Four-stage experimental workflow diagram from consent and confound isolation through balanced random assignment (N=66) to five Python analysis sets.
+    caption: End-to-end controlled experiment protocol, confound isolation and five-set Python analysis pipeline. Click to zoom.
     role: process
-  - id: evidence-ladder
-    type: diagram
-    src: /images/projects/evidence-over-instinct/evidence-ladder.svg
-    alt: Ceiling effect, outlier sensitivity and low power leading to an inconclusive result.
+  - id: fig1-distributions
+    type: image
+    src: /images/projects/evidence-over-instinct/p04-fig1-distributions.webp
+    alt: Publication boxplot and jitter distributions of (a) log-scale task completion time marking the 100 s threshold and four long-tail sessions, and (b) recorded taps marking structural minimums (10 vs. 12) and six subminimum anomalies.
+    caption: Figure 1 from the final report — completion-time distributions on a log scale (left) and recorded taps against structural minimums (right) across all 60 completed sessions. Click to zoom.
     role: evidence
-  - id: one-page
+  - id: fig2-ols-power
     type: image
-    src: /images/projects/evidence-over-instinct/one-page.png
-    alt: One-page mobile checkout condition rendered from the experiment source.
-    role: supporting
-  - id: three-step-contact
-    type: image
-    src: /images/projects/evidence-over-instinct/three-step-contact.png
-    alt: Contact and shipping step in the three-step mobile checkout condition.
-    role: supporting
-  - id: three-step-payment
-    type: image
-    src: /images/projects/evidence-over-instinct/three-step-payment.png
-    alt: Payment step in the three-step mobile checkout condition.
-    role: supporting
-  - id: three-step-review
-    type: image
-    src: /images/projects/evidence-over-instinct/three-step-review.png
-    alt: Review and confirmation step in the three-step mobile checkout condition.
-    role: outcome
+    src: /images/projects/evidence-over-instinct/p04-fig2-ols-power.webp
+    alt: Two-panel statistical plot showing (a) common-slope OLS regression of taps versus completion time (n=51, R²=0.542) and (b) reference t-test power curves for small, medium and large effect sizes.
+    caption: Figure 2 from the final report — exploratory tap-time OLS association on the 51 doubly cleaned sessions (left) and reference statistical power curves (right). Click to zoom.
+    role: evidence
 limitations:
-  - The task was too easy to test completion differences.
-  - The small convenience sample was underpowered and not representative of broader shoppers.
-  - The remote unmonitored setting allowed interruptions that could inflate completion time.
+  - Tap-to-fill inputs cleanly isolated layout navigation from typing speed, but intentionally removed real mobile keyboard entry, inline validation errors, address lookup and financial commitment risk.
+  - Remote execution on personal smartphones preserved ecological familiarity at the cost of uncontrolled viewports, environmental interruptions (up to 820.43 s) and six subminimum tap records likely tied to browser autofill.
+  - With 28 and 32 completed sessions, the study achieved ~85% reference power for large effects (d = 0.80) but only ~48% for medium effects (d = 0.50), leaving wide confidence intervals around smaller differences.
 nextSteps:
-  - Run an a priori power analysis and increase the sample.
-  - Add realistic decision cost and engagement checks.
-  - Pre-register exclusion and outlier-handling rules.
+  - "If I were scaling this into a full production A/B test or thesis (instrumentation first): Run a small cross-browser pilot before launch, log Page Visibility API focus/blur states to separate active work from interruptions, capture coarse viewport tiers without fingerprinting, and list tap counts explicitly in consent copy."
+  - "If I were scaling this (realistic friction & error recovery): Replace tap-to-fill with manual keyboard entry and realistic inline validation errors to test whether progressive disclosure helps shoppers recover from mistakes more cleanly than a long scrolling form."
+  - "If I were scaling this (practical effect-size power planning): Anchor sample sizing on the smallest timing margin in seconds that would actually justify a redesign (~64+ sessions/group for medium effects) rather than course-schedule convenience."
 publication:
   visibility: public
-  permission: pending
+  permission: confirmed
   notes:
-    - Confirm team attribution and permission for shared experiment assets.
-    - Confirm whether source code, deployment, CSV and R scripts can be shared.
+    - KTH II2202 empirical research project (Group 20, Autumn 2026); fully anonymised zero-PII session dataset.
 seo:
-  title: Evidence over Instinct — Quantitative UX Experiment
-  description: A checkout A/B test showing why non-significant findings do not establish interface equivalence.
+  title: ShopLab — Quantitative UX Mobile Checkout Experiment
+  description: A randomised smartphone checkout experiment (N = 66) comparing one-page scrolling against three-step progressive disclosure with non-parametric statistics, sensitivity checks and accessibility trade-offs.

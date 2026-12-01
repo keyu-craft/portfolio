@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 840" role="img" aria-labelledby="title desc">
+  <title id="title">Incentive Sensitivity Analytics — Functional Scope and Four-Scheme Logic</title>
+  <desc id="desc">Functional map showing how four intersecting real-estate bonus schemes translate into 9 mobile executive screens, 7 desktop audit reports and 3 admin governance modules across four parameter granularities.</desc>
+  <defs>
+    <linearGradient id="fnBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4fafb"/>
+      <stop offset="1" stop-color="#e5f2f6"/>
+    </linearGradient>
+    <filter id="fnSh" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#073149" flood-opacity=".08"/>
+    </filter>
+    <marker id="arrFn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 1L10 5L0 9Z" fill="#126d96"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="840" rx="36" fill="url(#fnBg)"/>
+
+  <text x="56" y="62" fill="#073149" font-family="Arial, sans-serif" font-size="30" font-weight="700">Functional Map · Four Bonus Schemes to Dual-Terminal Product</text>
+  <text x="56" y="94" fill="#3f6673" font-family="Arial, sans-serif" font-size="18">Translating complex sales and investment-property incentive rules into tailored workflows for frontline leaders, analysts and IT admins</text>
+
+  <!-- LEFT: 4 BONUS SCHEMES -->
+  <g transform="translate(56 130)" filter="url(#fnSh)">
+    <rect width="460" height="656" rx="22" fill="#ffffff" stroke="#b9dce6" stroke-width="2"/>
+    <rect width="460" height="58" rx="22" fill="#073149"/>
+    <rect y="36" width="460" height="22" fill="#073149"/>
+    <text x="24" y="38" fill="#ffe17a" font-family="Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="1.1">01 · FOUR INTERSECTING BONUS SCHEMES</text>
+
+    <rect x="22" y="78" width="416" height="126" rx="14" fill="#fff7f0" stroke="#efb481" stroke-width="1.6"/>
+    <text x="40" y="106" fill="#8f3f2a" font-family="Arial, sans-serif" font-size="16" font-weight="700">Sales Property · Performance Points</text>
+    <text x="40" y="134" fill="#073149" font-family="Arial, sans-serif" font-size="14">• Contracted sales &amp; floor-area volume</text>
+    <text x="40" y="158" fill="#073149" font-family="Arial, sans-serif" font-size="14">• Price protection, operating control &amp; equity ratio</text>
+    <text x="40" y="182" fill="#3f6673" font-family="Arial, sans-serif" font-size="13">Goal: drive quality top-line sales growth</text>
+
+    <rect x="22" y="218" width="416" height="126" rx="14" fill="#fff7f0" stroke="#efb481" stroke-width="1.6"/>
+    <text x="40" y="246" fill="#8f3f2a" font-family="Arial, sans-serif" font-size="16" font-weight="700">Sales Property · Profit Points</text>
+    <text x="40" y="274" fill="#073149" font-family="Arial, sans-serif" font-size="14">• Gross margin &amp; sales/admin cost discipline</text>
+    <text x="40" y="298" fill="#073149" font-family="Arial, sans-serif" font-size="14">• Faster cash-flow breakeven &amp; settlement stage</text>
+    <text x="40" y="322" fill="#3f6673" font-family="Arial, sans-serif" font-size="13">Goal: reward cash velocity &amp; post-investment score</text>
+
+    <rect x="22" y="358" width="416" height="126" rx="14" fill="#f3f9fb" stroke="#9bcad9" stroke-width="1.6"/>
+    <text x="40" y="386" fill="#0e5b7d" font-family="Arial, sans-serif" font-size="16" font-weight="700">Investment Property · Performance Points</text>
+    <text x="40" y="414" fill="#073149" font-family="Arial, sans-serif" font-size="14">• Strict construction cost control (2x penalty/reward)</text>
+    <text x="40" y="438" fill="#073149" font-family="Arial, sans-serif" font-size="14">• 8 key milestones &amp; early opening incentives</text>
+    <text x="40" y="462" fill="#3f6673" font-family="Arial, sans-serif" font-size="13">Goal: open malls, offices &amp; hotels on budget and early</text>
+
+    <rect x="22" y="498" width="416" height="136" rx="14" fill="#f3f9fb" stroke="#9bcad9" stroke-width="1.6"/>
+    <text x="40" y="526" fill="#0e5b7d" font-family="Arial, sans-serif" font-size="16" font-weight="700">Investment Property · Profit Points</text>
+    <text x="40" y="554" fill="#073149" font-family="Arial, sans-serif" font-size="14">• Occupancy rate &amp; diversified operating revenue</text>
+    <text x="40" y="578" fill="#073149" font-family="Arial, sans-serif" font-size="14">• Post-opening NOI / EBITDA &amp; opex savings</text>
+    <text x="40" y="608" fill="#0e5b7d" font-family="Arial, sans-serif" font-size="13.5" font-weight="700">× Configurable HQ Payout Coefficient</text>
+  </g>
+
+  <!-- Connectors -->
+  <line x1="524" y1="265" x2="578" y2="265" stroke="#126d96" stroke-width="3.2" marker-end="url(#arrFn)"/>
+  <line x1="524" y1="505" x2="578" y2="505" stroke="#126d96" stroke-width="3.2" marker-end="url(#arrFn)"/>
+  <line x1="524" y1="695" x2="578" y2="695" stroke="#126d96" stroke-width="3.2" marker-end="url(#arrFn)"/>
+
+  <!-- RIGHT: 3 USER-ROLE TERMINALS -->
+  <!-- Card A: Mobile App -->
+  <g transform="translate(588 130)" filter="url(#fnSh)">
+    <rect width="956" height="252" rx="22" fill="#ffffff" stroke="#85cbbd" stroke-width="2"/>
+    <rect width="956" height="52" rx="22" fill="#1f6d63"/>
+    <rect y="30" width="956" height="22" fill="#1f6d63"/>
+    <text x="24" y="34" fill="#ffffff" font-family="Arial, sans-serif" font-size="15.5" font-weight="700">02A · MOBILE EXECUTIVE APP (9 SCREENS)  ·  For City GMs, Project Directors &amp; Regional Ops</text>
+
+    <rect x="24" y="72" width="466" height="160" rx="14" fill="#eef9f6" stroke="#b2dfd6" stroke-width="1.5"/>
+    <text x="42" y="102" fill="#1f6d63" font-family="Arial, sans-serif" font-size="15.5" font-weight="700">Attainment &amp; Drill-Down Views (6)</text>
+    <text x="42" y="132" fill="#073149" font-family="Arial, sans-serif" font-size="14">• Regional overview (Realised vs. Full-Year Forecast)</text>
+    <text x="42" y="158" fill="#073149" font-family="Arial, sans-serif" font-size="14">• City-level views: Sales Property &amp; Investment Property</text>
+    <text x="42" y="184" fill="#073149" font-family="Arial, sans-serif" font-size="14">• Project views: Sales, Investment Perf. &amp; Investment Profit</text>
+    <text x="42" y="212" fill="#1f6d63" font-family="Arial, sans-serif" font-size="13" font-weight="700">Embedded via Enterprise Mobile SSO (zero extra login)</text>
+
+    <rect x="510" y="72" width="422" height="160" rx="14" fill="#fff7f0" stroke="#efb481" stroke-width="1.6"/>
+    <text x="528" y="102" fill="#8f3f2a" font-family="Arial, sans-serif" font-size="15.5" font-weight="700">Interactive What-If Simulators (3)</text>
+    <text x="528" y="132" fill="#073149" font-family="Arial, sans-serif" font-size="14">• Sales Property sensitivity simulator</text>
+    <text x="528" y="158" fill="#073149" font-family="Arial, sans-serif" font-size="14">• Investment Performance sensitivity simulator</text>
+    <text x="528" y="184" fill="#073149" font-family="Arial, sans-serif" font-size="14">• Investment Profit sensitivity simulator</text>
+    <text x="528" y="212" fill="#8f3f2a" font-family="Arial, sans-serif" font-size="13" font-weight="700">Adjust levers → preview simulated vs. forecast bars</text>
+  </g>
+
+  <!-- Card B: Desktop Audit Suite -->
+  <g transform="translate(588 404)" filter="url(#fnSh)">
+    <rect width="956" height="184" rx="22" fill="#ffffff" stroke="#9bcad9" stroke-width="2"/>
+    <rect width="956" height="52" rx="22" fill="#126d96"/>
+    <rect y="30" width="956" height="22" fill="#126d96"/>
+    <text x="24" y="34" fill="#ffffff" font-family="Arial, sans-serif" font-size="15.5" font-weight="700">02B · DESKTOP AUDIT &amp; RANKING SUITE (7 REPORTS)  ·  For Regional Operations Analysts</text>
+
+    <rect x="24" y="72" width="466" height="92" rx="14" fill="#f3f9fb" stroke="#cde2ea" stroke-width="1.5"/>
+    <text x="42" y="102" fill="#0e5b7d" font-family="Arial, sans-serif" font-size="15" font-weight="700">4 Record-Level Detail Tables</text>
+    <text x="42" y="130" fill="#073149" font-family="Arial, sans-serif" font-size="13.5">Sales Performance · Sales Profit · Investment Performance ·</text>
+    <text x="42" y="150" fill="#073149" font-family="Arial, sans-serif" font-size="13.5">Investment Profit (searchable, auditable &amp; exportable)</text>
+
+    <rect x="510" y="72" width="422" height="92" rx="14" fill="#f3f9fb" stroke="#cde2ea" stroke-width="1.5"/>
+    <text x="528" y="102" fill="#0e5b7d" font-family="Arial, sans-serif" font-size="15" font-weight="700">3 Executive Ranking Summaries</text>
+    <text x="528" y="130" fill="#073149" font-family="Arial, sans-serif" font-size="13.5">Sales Property Ranking · Investment Property Ranking ·</text>
+    <text x="528" y="150" fill="#073149" font-family="Arial, sans-serif" font-size="13.5">City Company Contribution Ranking</text>
+  </g>
+
+  <!-- Card C: Desktop Admin & Governance -->
+  <g transform="translate(588 610)" filter="url(#fnSh)">
+    <rect width="956" height="176" rx="22" fill="#ffffff" stroke="#efb481" stroke-width="2"/>
+    <rect width="956" height="52" rx="22" fill="#0b4c76"/>
+    <rect y="30" width="956" height="22" fill="#0b4c76"/>
+    <text x="24" y="34" fill="#ffffff" font-family="Arial, sans-serif" font-size="15.5" font-weight="700">02C · DESKTOP ADMIN &amp; RULE GOVERNANCE (3 MODULES)  ·  For IT &amp; Operations Admins</text>
+
+    <rect x="24" y="72" width="386" height="84" rx="12" fill="#fff7f0" stroke="#efb481" stroke-width="1.4"/>
+    <text x="40" y="100" fill="#8f3f2a" font-family="Arial, sans-serif" font-size="14.5" font-weight="700">Parameter Management (4 Levels)</text>
+    <text x="40" y="126" fill="#073149" font-family="Arial, sans-serif" font-size="13.5">Project · Asset Type · City Company · Global KPIs</text>
+    <text x="40" y="146" fill="#3f6673" font-family="Arial, sans-serif" font-size="12.5">Live updates whenever HQ changes multipliers</text>
+
+    <rect x="428" y="72" width="242" height="84" rx="12" fill="#f3f9fb" stroke="#cde2ea" stroke-width="1.4"/>
+    <text x="444" y="100" fill="#0e5b7d" font-family="Arial, sans-serif" font-size="14.5" font-weight="700">Project Scope Control</text>
+    <text x="444" y="126" fill="#073149" font-family="Arial, sans-serif" font-size="13.5">Configure included projects</text>
+    <text x="444" y="146" fill="#3f6673" font-family="Arial, sans-serif" font-size="12.5">&amp; granular RBAC visibility</text>
+
+    <rect x="688" y="72" width="244" height="84" rx="12" fill="#f3f9fb" stroke="#cde2ea" stroke-width="1.4"/>
+    <text x="704" y="100" fill="#0e5b7d" font-family="Arial, sans-serif" font-size="14.5" font-weight="700">Opening Baseline Import</text>
+    <text x="704" y="126" fill="#073149" font-family="Arial, sans-serif" font-size="13.5">Batch import historical costs</text>
+    <text x="704" y="146" fill="#3f6673" font-family="Arial, sans-serif" font-size="12.5">&amp; legacy project baselines</text>
+  </g>
+</svg>

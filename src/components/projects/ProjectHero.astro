@@ -1,32 +1,60 @@
 ---
-import type { ProjectData } from "../../i18n/content";
+import type { ProjectData, Locale } from "../../i18n/content";
+import { ui } from "../../i18n/content";
 
 interface Props {
   data: ProjectData;
+  locale?: Locale;
 }
 
-const { data } = Astro.props;
+const { data, locale = "en" } = Astro.props;
+const copy = ui[locale].case;
 const hero = data.media.find(({ role, status }) => role === "hero" && status === "ready");
 ---
 
-<header class="case-hero">
-  <div class="case-hero-meta">
-    <p class="eyebrow">{data.eyebrow}</p>
-    <p>{String(data.order).padStart(2, "0")} / {data.period}</p>
-  </div>
-  <div class="case-hero-grid">
-    <div>
-      <h1>{data.title}</h1>
-      <p class="case-hero-subtitle">{data.subtitle}</p>
-    </div>
-    <p class="case-hero-summary">{data.summary}</p>
-  </div>
+<header class="editorial-hero" id="top">
+  <p class="editorial-kicker">{data.eyebrow} · {data.period}</p>
+  <h1>{data.title}</h1>
+  <p class="editorial-subtitle">{data.subtitle}</p>
+
   {
     hero && (
-      <figure class="case-hero-media">
-        <img src={hero.src} alt={hero.alt} />
+      <figure class="editorial-figure editorial-hero-figure">
+        <a href={hero.src} target="_blank" rel="noreferrer" class="zoom-link" title={locale === "zh" ? "点击查看原图" : "Click to open full size"}>
+          <img src={hero.src} alt={hero.alt} />
+        </a>
         {hero.caption && <figcaption>{hero.caption}</figcaption>}
       </figure>
     )
   }
+
+  <dl class="editorial-meta" aria-label={copy.briefTitle}>
+    <div><dt>{copy.role}</dt><dd>{data.role}</dd></div>
+    <div><dt>{copy.context}</dt><dd>{data.context} · {data.team}</dd></div>
+    <div><dt>{copy.period}</dt><dd>{data.period}</dd></div>
+    <div><dt>{copy.methods}</dt><dd>{[...data.methods, ...data.tools].join(", ")}</dd></div>
+  </dl>
 </header>
+
+<section class="editorial-section" id="overview">
+  <h2>{locale === "zh" ? "项目概览" : "Overview"}</h2>
+  <p class="editorial-lead">{data.summary}</p>
+
+  <h3>{copy.contribution}</h3>
+  <ul class="editorial-bullets">
+    {data.contribution.map((item) => <li>{item}</li>)}
+  </ul>
+
+  {
+    data.evidence.length > 0 && (
+      <div class="editorial-stats" aria-label={copy.signals}>
+        {data.evidence.map((item) => (
+          <div class="editorial-stat">
+            <strong>{item.value}</strong>
+            <span>{item.label}</span>
+          </div>
+        ))}
+      </div>
+    )
+  }
+</section>

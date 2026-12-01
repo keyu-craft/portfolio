@@ -25,8 +25,25 @@ const caseSection = z.object({
   title: z.string(),
   summary: z.string(),
   paragraphs: z.array(z.string()).default([]),
+  bullets: z.array(z.string()).default([]),
+  features: z
+    .array(
+      z.object({
+        label: z.string(),
+        body: z.string(),
+      }),
+    )
+    .default([]),
+  table: z
+    .object({
+      headers: z.array(z.string()),
+      rows: z.array(z.array(z.string())),
+      caption: z.string().optional(),
+    })
+    .optional(),
   evidence: z.array(z.string()).default([]),
   media: z.array(z.string()).default([]),
+  mediaLayout: z.enum(["stack", "pair", "two-over-one", "one-over-two"]).optional(),
 });
 
 const projectSchema = z

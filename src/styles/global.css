@@ -14,10 +14,10 @@
   --coral: #ff8b78;
   --max: 1440px;
   --gutter: clamp(1.25rem, 4vw, 4.5rem);
-  --font-display: "Patrick Hand", cursive;
+  --font-display: "Nunito Variable", "Nunito", Arial, sans-serif;
   --font-body: "Nunito Variable", "Nunito", Arial, sans-serif;
-  --font-size-body: 1rem;
-  --font-size-label: 0.875rem;
+  --font-size-body: 1.0625rem;
+  --font-size-label: 1.0625rem;
   color: var(--ink);
   background: var(--paper);
   font-family: var(--font-body);
@@ -89,8 +89,10 @@ img { display: block; max-width: 100%; }
   padding: 1.2rem var(--gutter);
   border-bottom: 1px solid var(--line);
   background: color-mix(in srgb, var(--paper-bright) 86%, transparent);
-  font-size: var(--font-size-label);
-  letter-spacing: 0.04em;
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  font-weight: 600;
+  letter-spacing: 0.02em;
   backdrop-filter: blur(10px);
 }
 
@@ -150,9 +152,11 @@ footer a:focus-visible::after {
 .eyebrow {
   margin: 0;
   color: var(--muted);
-  font-size: var(--font-size-label);
-  letter-spacing: 0.06em;
-  line-height: 1.35;
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
   text-transform: uppercase;
 }
 
@@ -165,7 +169,8 @@ footer {
   border-top: 1px solid var(--line);
   color: var(--muted);
   background: var(--paper-bright);
-  font-size: var(--font-size-label);
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
 }
 
 footer p { margin: 0; }

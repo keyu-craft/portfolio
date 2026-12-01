@@ -22,6 +22,7 @@ pnpm-debug.log*
 
 # private source references (never deploy or commit)
 private/
+exa-results/
 
 # local handoff packages and reusable authoring skills
 output/

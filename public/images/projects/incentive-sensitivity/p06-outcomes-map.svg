@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 840" role="img" aria-labelledby="title desc">
+  <title id="title">Incentive Sensitivity Analytics — Core Platform Outcomes and Capabilities</title>
+  <desc id="desc">Outcome map summarising the four capabilities delivered: online calculation and simulation, centralised data management, automated data collection and automated executive reporting.</desc>
+  <defs>
+    <linearGradient id="ocBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2f6fb"/>
+      <stop offset="1" stop-color="#e4edf5"/>
+    </linearGradient>
+    <linearGradient id="ocTop" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#18254a"/>
+      <stop offset="1" stop-color="#285873"/>
+    </linearGradient>
+    <filter id="ocSh" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#18254a" flood-opacity=".09"/>
+    </filter>
+    <marker id="arrOc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 1L10 5L0 9Z" fill="#285873"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="840" rx="34" fill="url(#ocBg)"/>
+
+  <!-- Top Header Label -->
+  <text x="800" y="64" fill="#4f6482" font-family="Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="1.6" text-anchor="middle">PLATFORM OUTCOMES  ·  FROM QUARTERLY SPREADSHEETS TO LIVE SELF-SERVICE</text>
+
+  <!-- Root Goal Banner -->
+  <g transform="translate(220 92)" filter="url(#ocSh)">
+    <rect width="1160" height="96" rx="48" fill="url(#ocTop)"/>
+    <text x="580" y="44" fill="#9bd8c9" font-family="Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="1.4" text-anchor="middle">CORE BUSINESS IMPACT</text>
+    <text x="580" y="74" fill="#ffffff" font-family="Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle">Faster Data Collection  ·  Higher Data Quality  ·  Visualised Analytics &amp; Simulation</text>
+  </g>
+
+  <!-- Clean Orthogonal Tree Connectors from Root to 4 Pillars -->
+  <g fill="none" stroke="#285873" stroke-width="2.8">
+    <line x1="800" y1="188" x2="800" y2="232"/>
+    <line x1="234" y1="232" x2="1366" y2="232"/>
+    <line x1="234" y1="232" x2="234" y2="274" marker-end="url(#arrOc)"/>
+    <line x1="611" y1="232" x2="611" y2="274" marker-end="url(#arrOc)"/>
+    <line x1="989" y1="232" x2="989" y2="274" marker-end="url(#arrOc)"/>
+    <line x1="1366" y1="232" x2="1366" y2="274" marker-end="url(#arrOc)"/>
+  </g>
+
+  <!-- ==================== PILLAR 1: ONLINE CALCULATION & SIMULATION ==================== -->
+  <g transform="translate(64 282)" filter="url(#ocSh)">
+    <rect width="340" height="492" rx="24" fill="#ffffff" stroke="#b9dce6" stroke-width="1.8"/>
+    <rect x="20" y="22" width="300" height="64" rx="32" fill="#1f3a6d"/>
+    <text x="170" y="49" fill="#9bd8c9" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.1" text-anchor="middle">01 · INTERACTIVE</text>
+    <text x="170" y="71" fill="#ffffff" font-family="Arial, sans-serif" font-size="17.5" font-weight="700" text-anchor="middle">Online Calculation</text>
+
+    <line x1="170" y1="86" x2="170" y2="112" stroke="#285873" stroke-width="2.2" marker-end="url(#arrOc)"/>
+
+    <rect x="24" y="122" width="292" height="104" rx="16" fill="#f3f7fb" stroke="#d5e2ef" stroke-width="1.5"/>
+    <text x="44" y="156" fill="#18254a" font-family="Arial, sans-serif" font-size="16" font-weight="700">City-Level Scoring Online</text>
+    <text x="44" y="182" fill="#4f6482" font-family="Arial, sans-serif" font-size="14">Live contribution scoring across</text>
+    <text x="44" y="202" fill="#4f6482" font-family="Arial, sans-serif" font-size="14">every city company &amp; project</text>
+
+    <rect x="24" y="242" width="292" height="104" rx="16" fill="#f3f7fb" stroke="#d5e2ef" stroke-width="1.5"/>
+    <text x="44" y="276" fill="#18254a" font-family="Arial, sans-serif" font-size="16" font-weight="700">Sales &amp; Held Assets Unified</text>
+    <text x="44" y="302" fill="#4f6482" font-family="Arial, sans-serif" font-size="14">All four performance &amp; profit</text>
+    <text x="44" y="322" fill="#4f6482" font-family="Arial, sans-serif" font-size="14">bonus pools calculated online</text>
+
+    <rect x="24" y="362" width="292" height="106" rx="16" fill="#eef8f5" stroke="#9ad4c4" stroke-width="1.6"/>
+    <text x="44" y="396" fill="#1f6d63" font-family="Arial, sans-serif" font-size="16" font-weight="700">Dynamic Visual Analysis</text>
+    <text x="44" y="422" fill="#2d5a53" font-family="Arial, sans-serif" font-size="14">Interactive charts &amp; mobile</text>
+    <text x="44" y="442" fill="#2d5a53" font-family="Arial, sans-serif" font-size="14">What-If sensitivity simulations</text>
+  </g>
+
+  <!-- ==================== PILLAR 2: CENTRALISED DATA MANAGEMENT ==================== -->
+  <g transform="translate(441 282)" filter="url(#ocSh)">
+    <rect width="340" height="492" rx="24" fill="#ffffff" stroke="#b9dce6" stroke-width="1.8"/>
+    <rect x="20" y="22" width="300" height="64" rx="32" fill="#254c78"/>
+    <text x="170" y="49" fill="#9bd8c9" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.1" text-anchor="middle">02 · GOVERNANCE</text>
+    <text x="170" y="71" fill="#ffffff" font-family="Arial, sans-serif" font-size="17.5" font-weight="700" text-anchor="middle">Centralised Data</text>
+
+    <line x1="170" y1="86" x2="170" y2="112" stroke="#285873" stroke-width="2.2" marker-end="url(#arrOc)"/>
+
+    <rect x="24" y="122" width="292" height="162" rx="16" fill="#f3f7fb" stroke="#d5e2ef" stroke-width="1.5"/>
+    <text x="44" y="160" fill="#18254a" font-family="Arial, sans-serif" font-size="16.5" font-weight="700">Single Source of Truth</text>
+    <text x="44" y="190" fill="#4f6482" font-family="Arial, sans-serif" font-size="14">Unifies 7 operational systems</text>
+    <text x="44" y="212" fill="#4f6482" font-family="Arial, sans-serif" font-size="14">plus HQ payout coefficients in</text>
+    <text x="44" y="234" fill="#4f6482" font-family="Arial, sans-serif" font-size="14">one governed repository with</text>
+    <text x="44" y="256" fill="#4f6482" font-family="Arial, sans-serif" font-size="14">role-based access control</text>
+
+    <rect x="24" y="302" width="292" height="166" rx="16" fill="#eef8f5" stroke="#9ad4c4" stroke-width="1.6"/>
+    <text x="44" y="340" fill="#1f6d63" font-family="Arial, sans-serif" font-size="16.5" font-weight="700">Historical Traceability</text>
+    <text x="44" y="370" fill="#2d5a53" font-family="Arial, sans-serif" font-size="14">Preserves prior-period snapshots,</text>
+    <text x="44" y="392" fill="#2d5a53" font-family="Arial, sans-serif" font-size="14">allocated capital baselines and</text>
+    <text x="44" y="414" fill="#2d5a53" font-family="Arial, sans-serif" font-size="14">year-over-year comparisons for</text>
+    <text x="44" y="436" fill="#2d5a53" font-family="Arial, sans-serif" font-size="14">auditable management reviews</text>
+  </g>
+
+  <!-- ==================== PILLAR 3: ZERO-MANUAL DATA COLLECTION ==================== -->
+  <g transform="translate(819 282)" filter="url(#ocSh)">
+    <rect width="340" height="492" rx="24" fill="#ffffff" stroke="#b9dce6" stroke-width="1.8"/>
+    <rect x="20" y="22" width="300" height="64" rx="32" fill="#285873"/>
+    <text x="170" y="49" fill="#9bd8c9" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.1" text-anchor="middle">03 · AUTOMATION</text>
+    <text x="170" y="71" fill="#ffffff" font-family="Arial, sans-serif" font-size="17.5" font-weight="700" text-anchor="middle">Zero-Manual Collection</text>
+
+    <line x1="170" y1="86" x2="170" y2="112" stroke="#285873" stroke-width="2.2" marker-end="url(#arrOc)"/>
+
+    <rect x="24" y="122" width="292" height="162" rx="16" fill="#f3f7fb" stroke="#d5e2ef" stroke-width="1.5"/>
+    <text x="44" y="160" fill="#18254a" font-family="Arial, sans-serif" font-size="16.5" font-weight="700">Scheduled Auto-Ingestion</text>
+    <text x="44" y="190" fill="#4f6482" font-family="Arial, sans-serif" font-size="14">Informatica ETL extracts data</text>
+    <text x="44" y="212" fill="#4f6482" font-family="Arial, sans-serif" font-size="14">hourly and daily across Cost,</text>
+    <text x="44" y="234" fill="#4f6482" font-family="Arial, sans-serif" font-size="14">Sales, Schedule &amp; Finance apps</text>
+    <text x="44" y="256" fill="#4f6482" font-family="Arial, sans-serif" font-size="14">— retiring manual exports</text>
+
+    <rect x="24" y="302" width="292" height="166" rx="16" fill="#eef8f5" stroke="#9ad4c4" stroke-width="1.6"/>
+    <text x="44" y="340" fill="#1f6d63" font-family="Arial, sans-serif" font-size="16.5" font-weight="700">Pipeline Job Monitoring</text>
+    <text x="44" y="370" fill="#2d5a53" font-family="Arial, sans-serif" font-size="14">Automated run-status checks and</text>
+    <text x="44" y="392" fill="#2d5a53" font-family="Arial, sans-serif" font-size="14">dependency tracking across all</text>
+    <text x="44" y="414" fill="#2d5a53" font-family="Arial, sans-serif" font-size="14">4 ETL workflows ensure fresh,</text>
+    <text x="44" y="436" fill="#2d5a53" font-family="Arial, sans-serif" font-size="14">reliable figures every morning</text>
+  </g>
+
+  <!-- ==================== PILLAR 4: AUTOMATED REPORTING ==================== -->
+  <g transform="translate(1196 282)" filter="url(#ocSh)">
+    <rect width="340" height="492" rx="24" fill="#ffffff" stroke="#b9dce6" stroke-width="1.8"/>
+    <rect x="20" y="22" width="300" height="64" rx="32" fill="#237a69"/>
+    <text x="170" y="49" fill="#d3f4ec" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.1" text-anchor="middle">04 · DELIVERY</text>
+    <text x="170" y="71" fill="#ffffff" font-family="Arial, sans-serif" font-size="17.5" font-weight="700" text-anchor="middle">Automated Reporting</text>
+
+    <line x1="170" y1="86" x2="170" y2="112" stroke="#285873" stroke-width="2.2" marker-end="url(#arrOc)"/>
+
+    <rect x="24" y="122" width="292" height="346" rx="16" fill="#eef8f5" stroke="#9ad4c4" stroke-width="1.6"/>
+    <text x="44" y="164" fill="#1f6d63" font-family="Arial, sans-serif" font-size="17" font-weight="700">Ready-to-Use Analytics</text>
+    <text x="44" y="198" fill="#2d5a53" font-family="Arial, sans-serif" font-size="14.5">Replaces manual quarterly</text>
+    <text x="44" y="220" fill="#2d5a53" font-family="Arial, sans-serif" font-size="14.5">PPT &amp; Excel decks with live</text>
+    <text x="44" y="242" fill="#2d5a53" font-family="Arial, sans-serif" font-size="14.5">dual-terminal reporting:</text>
+
+    <rect x="44" y="270" width="252" height="74" rx="12" fill="#ffffff" stroke="#b8dfd5"/>
+    <text x="60" y="300" fill="#18254a" font-family="Arial, sans-serif" font-size="15" font-weight="700">9 Mobile Executive Views</text>
+    <text x="60" y="324" fill="#4f6482" font-family="Arial, sans-serif" font-size="13.5">SSO attainment + What-If</text>
+
+    <rect x="44" y="360" width="252" height="78" rx="12" fill="#ffffff" stroke="#b8dfd5"/>
+    <text x="60" y="390" fill="#18254a" font-family="Arial, sans-serif" font-size="15" font-weight="700">7 Desktop Audit Tables</text>
+    <text x="60" y="414" fill="#4f6482" font-family="Arial, sans-serif" font-size="13.5">4 details + 3 city rankings</text>
+  </g>
+</svg>

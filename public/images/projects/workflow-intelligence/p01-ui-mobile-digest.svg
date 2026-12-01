@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 1120" role="img" aria-labelledby="title desc">
+  <title id="title">Workflow Intelligence — Mobile Monthly Approval Digest (Reconstructed English UI)</title>
+  <desc id="desc">NDA-safe English mobile UI reconstruction of the automated monthly approval summary card pushed to leaders on the first of each month.</desc>
+  <defs>
+    <filter id="mobSh" x="-15%" y="-10%" width="130%" height="125%">
+      <feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#0f3d4c" flood-opacity=".14"/>
+    </filter>
+  </defs>
+
+  <rect width="640" height="1120" rx="28" fill="#eaf2f4"/>
+
+  <!-- Phone Shell -->
+  <g transform="translate(88 44)" filter="url(#mobSh)">
+    <rect width="464" height="1032" rx="52" fill="#0f3d4c"/>
+    <rect x="14" y="14" width="436" height="1004" rx="40" fill="#f3f7f8"/>
+
+    <!-- Status Bar -->
+    <text x="48" y="54" fill="#ffffff" font-family="Arial, sans-serif" font-size="16" font-weight="700">9:41</text>
+
+    <!-- App Header (Fresh Deep Teal) -->
+    <rect x="14" y="14" width="436" height="104" rx="40" fill="#145666"/>
+    <rect x="14" y="72" width="436" height="46" fill="#145666"/>
+    <text x="48" y="52" fill="#ffffff" font-family="Arial, sans-serif" font-size="15" font-weight="700">09:41</text>
+    <rect x="378" y="40" width="32" height="14" rx="4" stroke="#ffffff" stroke-width="1.8" fill="none"/>
+    <rect x="381" y="43" width="22" height="8" rx="2" fill="#ffffff"/>
+
+    <text x="44" y="96" fill="#d3f0f4" font-family="Arial, sans-serif" font-size="22">‹</text>
+    <rect x="66" y="74" width="34" height="24" rx="12" fill="#0d3d4a"/>
+    <text x="83" y="91" fill="#ffffff" font-family="Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">12</text>
+    <text x="232" y="95" fill="#ffffff" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">Workflow Digest</text>
+
+    <!-- Previous Month Peek Card -->
+    <rect x="34" y="138" width="396" height="118" rx="18" fill="#ffffff" stroke="#d8e7ea" stroke-width="1.4"/>
+    <text x="58" y="172" fill="#4f6d75" font-family="Arial, sans-serif" font-size="15">Top source: South Region Ops (29)</text>
+    <text x="58" y="200" fill="#8ca3aa" font-family="Arial, sans-serif" font-size="13.5">*Open on desktop for record details</text>
+    <line x1="58" y1="216" x2="406" y2="216" stroke="#e6f0f2" stroke-width="1.2"/>
+    <text x="58" y="240" fill="#145666" font-family="Arial, sans-serif" font-size="14.5" font-weight="700">View Details</text>
+    <text x="398" y="240" fill="#8ca3aa" font-family="Arial, sans-serif" font-size="16" text-anchor="end">›</text>
+
+    <!-- Main Monthly Summary Card -->
+    <rect x="34" y="278" width="396" height="638" rx="20" fill="#ffffff" stroke="#c8dfe3" stroke-width="1.6"/>
+    <rect x="34" y="278" width="396" height="6" rx="3" fill="#2bb89a"/>
+
+    <text x="58" y="324" fill="#0f3d4c" font-family="Arial, sans-serif" font-size="22" font-weight="700">ERP &amp; BPM Monthly Digest</text>
+    <text x="58" y="356" fill="#4f6d75" font-family="Arial, sans-serif" font-size="16">Hi Alex — here is your November snapshot</text>
+
+    <!-- Metric 1 -->
+    <rect x="58" y="382" width="348" height="82" rx="14" fill="#eef8f6"/>
+    <text x="78" y="410" fill="#237a69" font-family="Arial, sans-serif" font-size="14" font-weight="700">APPROVALS HANDLED THIS MONTH</text>
+    <text x="78" y="448" fill="#0f3d4c" font-family="Arial, sans-serif" font-size="30" font-weight="700">33 workflows</text>
+
+    <!-- Metric 2 -->
+    <text x="58" y="502" fill="#6c8790" font-family="Arial, sans-serif" font-size="14.5" font-weight="700">Peak Approval Window</text>
+    <text x="58" y="532" fill="#0f3d4c" font-family="Arial, sans-serif" font-size="20" font-weight="700">10:00 – 12:00  (23 items)</text>
+
+    <!-- Metric 3 -->
+    <text x="58" y="582" fill="#6c8790" font-family="Arial, sans-serif" font-size="14.5" font-weight="700">Busiest Approval Role</text>
+    <text x="58" y="612" fill="#0f3d4c" font-family="Arial, sans-serif" font-size="20" font-weight="700">Regional Sales Lead  (33)</text>
+
+    <!-- Metric 4 -->
+    <text x="58" y="662" fill="#6c8790" font-family="Arial, sans-serif" font-size="14.5" font-weight="700">Top Request Category</text>
+    <text x="58" y="692" fill="#0f3d4c" font-family="Arial, sans-serif" font-size="20" font-weight="700">Commission Payout Review  (31)</text>
+
+    <!-- Metric 5 -->
+    <text x="58" y="742" fill="#6c8790" font-family="Arial, sans-serif" font-size="14.5" font-weight="700">Top Originating Unit</text>
+    <text x="58" y="772" fill="#0f3d4c" font-family="Arial, sans-serif" font-size="20" font-weight="700">South Regional Centre  (33)</text>
+
+    <text x="58" y="828" fill="#8ca3aa" font-family="Arial, sans-serif" font-size="14">*Tap Details on desktop for full records</text>
+    <line x1="58" y1="848" x2="406" y2="848" stroke="#e4eef0" stroke-width="1.4"/>
+    <text x="58" y="886" fill="#145666" font-family="Arial, sans-serif" font-size="16" font-weight="700">Open Full Dashboard</text>
+    <text x="398" y="886" fill="#145666" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="end">›</text>
+
+    <!-- Bottom Input Pill -->
+    <rect x="34" y="944" width="396" height="44" rx="22" fill="#ffffff" stroke="#d8e7ea" stroke-width="1.4"/>
+    <text x="232" y="971" fill="#8ca3aa" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">Delivered automatically · 1st of every month</text>
+  </g>
+</svg>
