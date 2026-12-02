@@ -1,0 +1,258 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { homePath, type Locale } from "../i18n/content";
+import { ongoingPath, ongoingProjects, type OngoingProject } from "../data/ongoing";
+import "../styles/project.css";
+
+interface Props {
+  item: OngoingProject;
+  locale?: Locale;
+}
+
+const { item, locale = "en" } = Astro.props;
+const alternateLocale: Locale = locale === "zh" ? "en" : "zh";
+const idx = ongoingProjects.findIndex((p) => p.slug === item.slug);
+const prev = idx > 0 ? ongoingProjects[idx - 1] : undefined;
+const next = idx < ongoingProjects.length - 1 ? ongoingProjects[idx + 1] : undefined;
+
+const labels =
+  locale === "zh"
+    ? {
+        back: "进行中的项目",
+        contents: "目录",
+        overview: "进展概览",
+        exploring: "探索方向",
+        progress: "当前进展",
+        upNext: "下一步计划",
+        context: "背景",
+        period: "时间",
+        team: "团队",
+        role: "我的聚焦",
+        stack: "方法与技术",
+        repo: "查看 GitHub 仓库",
+        demo: "在线演示",
+        prev: "上一个进行中项目",
+        next: "下一个进行中项目",
+        note: "这是一份持续更新的阶段性进展笔记，项目完成后会视评估结果升级为完整案例。",
+      }
+    : {
+        back: "Ongoing projects",
+        contents: "Contents",
+        overview: "Overview",
+        exploring: "What we are exploring",
+        progress: "Current progress",
+        upNext: "Up next",
+        context: "Context",
+        period: "Timeline",
+        team: "Team",
+        role: "My focus",
+        stack: "Stack & methods",
+        repo: "View GitHub repository",
+        demo: "Live demo",
+        prev: "Previous ongoing",
+        next: "Next ongoing",
+        note: "This is a live work-in-progress note updated as milestones land, rather than a completed case study.",
+      };
+---
+
+<BaseLayout
+  title={`${item.title[locale]} — ${locale === "zh" ? "进行中项目" : "Ongoing Project"}`}
+  description={item.summary[locale]}
+  canonicalPath={ongoingPath(item.slug, locale)}
+  alternatePath={ongoingPath(item.slug, alternateLocale)}
+  projectTitle={item.title[locale]}
+  locale={locale}
+>
+  <main id="main-content" class="case-page" data-accent={item.accent}>
+    <div class="case-ocean-rail" aria-hidden="true"><span></span></div>
+
+    <div class="editorial-shell">
+      <aside class="editorial-sidebar" aria-label={labels.contents}>
+        <a class="editorial-back" href={`${homePath(locale)}#ongoing`}>← {labels.back}</a>
+        <p class="editorial-contents-label">{labels.contents}</p>
+        <nav>
+          <ol class="editorial-toc">
+            <li><a href="#overview" data-toc-link="overview">{labels.overview}</a></li>
+            <li><a href="#exploring" data-toc-link="exploring">{labels.exploring}</a></li>
+            <li><a href="#progress" data-toc-link="progress">{labels.progress}</a></li>
+            <li><a href="#up-next" data-toc-link="up-next">{labels.upNext}</a></li>
+          </ol>
+        </nav>
+      </aside>
+
+      <article class="editorial-article">
+        <a class="editorial-back editorial-back-mobile" href={`${homePath(locale)}#ongoing`}>← {labels.back}</a>
+
+        <header class="editorial-hero" id="overview">
+          <div class="ongoing-page-badges">
+            <span class="ongoing-status-pill"><span class="status-dot" aria-hidden="true"></span>{item.status[locale]}</span>
+            <span class="ongoing-updated-meta">{item.tag[locale]} · {item.updated[locale]}</span>
+          </div>
+          <h1>{item.title[locale]}</h1>
+          <p class="editorial-subtitle">{item.subtitle[locale]}</p>
+
+          <dl class="editorial-meta">
+            <div><dt>{labels.context}</dt><dd>{item.context[locale]}</dd></div>
+            <div><dt>{labels.period}</dt><dd>{item.period[locale]}</dd></div>
+            <div><dt>{labels.team}</dt><dd>{item.team[locale]}</dd></div>
+            <div><dt>{labels.role}</dt><dd>{item.role[locale]}</dd></div>
+            <div><dt>{labels.stack}</dt><dd>{item.stack[locale].join(" · ")}</dd></div>
+          </dl>
+
+          {item.links && (item.links.repository || item.links.demo) && (
+            <div class="ongoing-page-links">
+              {item.links.repository && (
+                <a class="ongoing-ext-link" href={item.links.repository} target="_blank" rel="noreferrer">
+                  {labels.repo} <span aria-hidden="true">↗</span>
+                </a>
+              )}
+              {item.links.demo && (
+                <a class="ongoing-ext-link" href={item.links.demo} target="_blank" rel="noreferrer">
+                  {labels.demo} <span aria-hidden="true">↗</span>
+                </a>
+              )}
+            </div>
+          )}
+
+          <p class="ongoing-wip-note">{labels.note}</p>
+        </header>
+
+        <section class="editorial-section" id="exploring">
+          <h2>{labels.exploring}</h2>
+          {item.exploring[locale].map((p) => <p>{p}</p>)}
+        </section>
+
+        <section class="editorial-section" id="progress">
+          <h2>{labels.progress}</h2>
+          <ul class="editorial-bullets">
+            {item.progress[locale].map((bullet) => <li>{bullet}</li>)}
+          </ul>
+        </section>
+
+        <section class="editorial-section" id="up-next">
+          <h2>{labels.upNext}</h2>
+          <ul class="editorial-bullets">
+            {item.upNext[locale].map((step) => <li>{step}</li>)}
+          </ul>
+        </section>
+
+        <nav class="project-navigation" aria-label={labels.back}>
+          {prev ? (
+            <a href={ongoingPath(prev.slug, locale)}>
+              <span>← {labels.prev}</span>
+              <strong>{prev.title[locale]}</strong>
+              <small>{prev.tag[locale]}</small>
+            </a>
+          ) : (
+            <a href={`${homePath(locale)}#ongoing`}>
+              <span>← {labels.back}</span>
+              <strong>{locale === "zh" ? "返回主页" : "Back to home"}</strong>
+              <small>{locale === "zh" ? "查看全部正在进行中的项目" : "See all ongoing explorations"}</small>
+            </a>
+          )}
+          {next ? (
+            <a class="is-next" href={ongoingPath(next.slug, locale)}>
+              <span>{labels.next} →</span>
+              <strong>{next.title[locale]}</strong>
+              <small>{next.tag[locale]}</small>
+            </a>
+          ) : (
+            <a class="is-next" href={`${homePath(locale)}#work`}>
+              <span>{locale === "zh" ? "已完成案例" : "Completed work"} →</span>
+              <strong>{locale === "zh" ? "精选案例集" : "Selected work"}</strong>
+              <small>{locale === "zh" ? "查看五个完整项目案例" : "Explore all five full case studies"}</small>
+            </a>
+          )}
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <script>
+    const tocLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-toc-link]"));
+    const trackedSections = tocLinks
+      .map((link) => document.getElementById(link.dataset.tocLink || ""))
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    const updateActiveToc = () => {
+      const probe = window.innerHeight * 0.28;
+      let current = trackedSections[0]?.id ?? "";
+      for (const sec of trackedSections) {
+        if (sec.getBoundingClientRect().top <= probe) current = sec.id;
+      }
+      tocLinks.forEach((link) => {
+        if (link.dataset.tocLink === current) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    };
+
+    window.addEventListener("scroll", updateActiveToc, { passive: true });
+    updateActiveToc();
+  </script>
+</BaseLayout>
+
+<style>
+  .ongoing-page-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+    margin-bottom: 0.9rem;
+  }
+  .ongoing-status-pill {
+    display: inline-flex;
+    gap: 0.45rem;
+    align-items: center;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--project-accent);
+    border-radius: 999px;
+    color: var(--project-accent);
+    background: color-mix(in srgb, var(--project-accent) 8%, transparent);
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--project-accent);
+  }
+  .ongoing-updated-meta {
+    color: var(--muted);
+    font-size: var(--font-size-body);
+    font-weight: 600;
+  }
+  .ongoing-page-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .ongoing-ext-link {
+    display: inline-flex;
+    gap: 0.45rem;
+    align-items: center;
+    padding: 0.55rem 1.05rem;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    color: var(--ink);
+    background: var(--paper-bright);
+    font-size: var(--font-size-body);
+    font-weight: 700;
+    transition: background 160ms ease, color 160ms ease;
+  }
+  .ongoing-ext-link:hover {
+    color: var(--paper-bright);
+    background: var(--ink);
+  }
+  .ongoing-wip-note {
+    margin: 1.5rem 0 0;
+    padding: 0.9rem 1.15rem;
+    border-left: 3px solid var(--project-accent);
+    border-radius: 0 0.65rem 0.65rem 0;
+    color: var(--muted);
+    background: var(--paper-bright);
+    font-size: var(--font-size-body);
+    line-height: 1.6;
+  }
+</style>

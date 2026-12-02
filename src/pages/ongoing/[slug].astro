@@ -1,0 +1,15 @@
+---
+import OngoingDetail from "../../components/OngoingDetail.astro";
+import { ongoingProjects } from "../../data/ongoing";
+
+export function getStaticPaths() {
+  return ongoingProjects.map((item) => ({
+    params: { slug: item.slug },
+    props: { item },
+  }));
+}
+
+const { item } = Astro.props;
+---
+
+<OngoingDetail item={item} locale="en" />

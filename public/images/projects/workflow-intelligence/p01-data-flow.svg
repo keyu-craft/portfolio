@@ -2,207 +2,208 @@
   <title id="title">Workflow Intelligence — Data Lineage and Batch Scheduling Flow</title>
   <desc id="desc">End-to-end ETL data flow showing raw ERP, BPM and HR tables transforming into unified dimensions and incremental approval facts, feeding 15 daily 05:00 AM reporting tables and 1 monthly 05:15 AM mobile approval digest.</desc>
   <defs>
-    <linearGradient id="dfBg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#f4fafb"/>
-      <stop offset="1" stop-color="#e4f1f5"/>
-    </linearGradient>
-    <filter id="dfSh" x="-10%" y="-10%" width="120%" height="125%">
-      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#073149" flood-opacity=".08"/>
-    </filter>
-    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
-      <path d="M0 1L10 5L0 9Z" fill="#126d96"/>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1L10 5L0 9Z" fill="#1E40AF"/>
     </marker>
-    <marker id="arrGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
-      <path d="M0 1L10 5L0 9Z" fill="#c76655"/>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1L10 5L0 9Z" fill="#B45309"/>
     </marker>
   </defs>
 
-  <rect width="1600" height="920" rx="36" fill="url(#dfBg)"/>
+  <!-- Flat Swiss Canvas -->
+  <rect width="1600" height="920" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
 
-  <!-- Header -->
-  <text x="56" y="62" fill="#073149" font-family="Arial, sans-serif" font-size="30" font-weight="700">Data Lineage &amp; Batch Scheduling Flow (16 Production Pipelines)</text>
-  <text x="56" y="94" fill="#3f6673" font-family="Arial, sans-serif" font-size="18">How raw ERP, BPM and HR tables are cleaned into 15 daily (05:00 AM) reporting tables and 1 monthly (05:15 AM) mobile digest</text>
+  <!-- Editorial Header -->
+  <rect x="56" y="42" width="4" height="54" fill="#1E40AF"/>
+  <text x="76" y="64" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="-0.4">Data Lineage &amp; Batch Scheduling Flow (16 Production Pipelines)</text>
+  <text x="76" y="92" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16.5">How raw ERP, BPM and HR tables are cleaned into 15 daily (05:00 AM) reporting tables and 1 monthly (05:15 AM) mobile digest</text>
 
-  <!-- Legend pills -->
-  <g transform="translate(1152 44)">
-    <rect x="0" y="0" width="192" height="34" rx="17" fill="#e6f5f9" stroke="#9bcad9" stroke-width="1.4"/>
-    <circle cx="20" cy="17" r="6" fill="#126d96"/>
-    <text x="34" y="22" fill="#073149" font-family="Arial, sans-serif" font-size="13.5" font-weight="700">Full Refresh (Daily)</text>
+  <!-- Crisp Flat Legend -->
+  <g transform="translate(1148 44)">
+    <rect x="0" y="0" width="188" height="34" rx="6" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/>
+    <rect x="14" y="11" width="12" height="12" rx="2" fill="#1E40AF"/>
+    <text x="34" y="22" fill="#1E40AF" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700">Full Refresh (Daily)</text>
 
-    <rect x="204" y="0" width="190" height="34" rx="17" fill="#fff2eb" stroke="#efb481" stroke-width="1.4"/>
-    <circle cx="224" cy="17" r="6" fill="#c76655"/>
-    <text x="238" y="22" fill="#7c4215" font-family="Arial, sans-serif" font-size="13.5" font-weight="700">Incremental / Monthly</text>
+    <rect x="200" y="0" width="196" height="34" rx="6" fill="#FEF3C7" stroke="#B45309" stroke-width="1.2"/>
+    <rect x="214" y="11" width="12" height="12" rx="2" fill="#B45309"/>
+    <text x="234" y="22" fill="#B45309" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700">Incremental / Monthly</text>
   </g>
+  <line x1="56" y1="114" x2="1544" y2="114" stroke="#E2E8F0" stroke-width="1.5"/>
 
-  <!-- ==================== COLUMN 1: RAW SOURCES (ODS) ==================== -->
-  <g transform="translate(56 132)" filter="url(#dfSh)">
-    <rect width="340" height="728" rx="22" fill="#ffffff" stroke="#b9dce6" stroke-width="2"/>
-    <rect width="340" height="58" rx="22" fill="#073149"/>
-    <rect y="36" width="340" height="22" fill="#073149"/>
-    <text x="22" y="38" fill="#ffe17a" font-family="Arial, sans-serif" font-size="13.5" font-weight="700" letter-spacing="1">01 · ODS</text>
-    <text x="112" y="38" fill="#ffffff" font-family="Arial, sans-serif" font-size="15" font-weight="600">Raw Source Tables</text>
+  <!-- ==================== COLUMN 1: 01 · ODS ==================== -->
+  <g transform="translate(56 134)">
+    <rect width="340" height="726" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect width="340" height="54" rx="10" fill="#0F172A"/>
+    <rect y="40" width="340" height="14" fill="#0F172A"/>
+    <text x="20" y="34" fill="#93C5FD" font-family="'SF Mono', 'Fira Code', Menlo, monospace" font-size="13" font-weight="700" letter-spacing="0.8">01 · ODS</text>
+    <text x="108" y="34" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600">Raw Source Tables</text>
 
     <!-- ERP Group -->
-    <rect x="20" y="78" width="300" height="248" rx="14" fill="#f3f9fb" stroke="#cde2ea" stroke-width="1.5"/>
-    <text x="36" y="106" fill="#0e5b7d" font-family="Arial, sans-serif" font-size="15.5" font-weight="700">ERP System (Full Sync)</text>
-    <text x="36" y="134" fill="#073149" font-family="Arial, sans-serif" font-size="14">• Workflow &amp; step templates</text>
-    <text x="36" y="160" fill="#073149" font-family="Arial, sans-serif" font-size="14">• Approval instances &amp; routing paths</text>
-    <text x="36" y="186" fill="#073149" font-family="Arial, sans-serif" font-size="14">• Individual approval step logs</text>
-    <text x="36" y="212" fill="#073149" font-family="Arial, sans-serif" font-size="14">• Users &amp; standard role assignments</text>
-    <text x="36" y="238" fill="#073149" font-family="Arial, sans-serif" font-size="14">• Business units &amp; app categories</text>
-    <rect x="36" y="262" width="268" height="44" rx="8" fill="#e6f4f8"/>
-    <text x="50" y="289" fill="#0e5b7d" font-family="Arial, sans-serif" font-size="13" font-weight="700">12 core ERP operational tables</text>
+    <rect x="18" y="74" width="304" height="248" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    <rect x="18" y="74" width="4" height="248" rx="2" fill="#1E40AF"/>
+    <text x="36" y="102" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700">ERP System (Full Sync)</text>
+    <text x="36" y="130" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5">• Workflow &amp; step templates</text>
+    <text x="36" y="156" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5">• Approval instances &amp; routing paths</text>
+    <text x="36" y="182" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5">• Individual approval step logs</text>
+    <text x="36" y="208" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5">• Users &amp; standard role assignments</text>
+    <text x="36" y="234" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5">• Business units &amp; app categories</text>
+    <rect x="36" y="260" width="270" height="42" rx="6" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1"/>
+    <text x="50" y="286" fill="#1E40AF" font-family="'SF Mono', 'Fira Code', Menlo, monospace" font-size="12.5" font-weight="700">12 core ERP operational tables</text>
 
     <!-- BPM Group -->
-    <rect x="20" y="344" width="300" height="224" rx="14" fill="#f3f9fb" stroke="#cde2ea" stroke-width="1.5"/>
-    <text x="36" y="372" fill="#0e5b7d" font-family="Arial, sans-serif" font-size="15.5" font-weight="700">BPM System (Full Sync)</text>
-    <text x="36" y="400" fill="#073149" font-family="Arial, sans-serif" font-size="14">• Approval history &amp; flow instances</text>
-    <text x="36" y="426" fill="#073149" font-family="Arial, sans-serif" font-size="14">• Process templates &amp; request data</text>
-    <text x="36" y="452" fill="#073149" font-family="Arial, sans-serif" font-size="14">• Authority rules &amp; permission details</text>
-    <text x="36" y="478" fill="#073149" font-family="Arial, sans-serif" font-size="14">• Role-to-organisation user links</text>
-    <rect x="36" y="502" width="268" height="44" rx="8" fill="#e6f4f8"/>
-    <text x="50" y="529" fill="#0e5b7d" font-family="Arial, sans-serif" font-size="13" font-weight="700">8 core BPM workflow &amp; auth tables</text>
+    <rect x="18" y="340" width="304" height="224" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    <rect x="18" y="340" width="4" height="224" rx="2" fill="#1E40AF"/>
+    <text x="36" y="368" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700">BPM System (Full Sync)</text>
+    <text x="36" y="396" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5">• Approval history &amp; flow instances</text>
+    <text x="36" y="422" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5">• Process templates &amp; request data</text>
+    <text x="36" y="448" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5">• Authority rules &amp; permission details</text>
+    <text x="36" y="474" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5">• Role-to-organisation user links</text>
+    <rect x="36" y="500" width="270" height="42" rx="6" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1"/>
+    <text x="50" y="526" fill="#1E40AF" font-family="'SF Mono', 'Fira Code', Menlo, monospace" font-size="12.5" font-weight="700">8 core BPM workflow &amp; auth tables</text>
 
     <!-- HR Org Directory -->
-    <rect x="20" y="586" width="300" height="122" rx="14" fill="#eef9f6" stroke="#85cbbd" stroke-width="1.6"/>
-    <text x="36" y="614" fill="#1f6d63" font-family="Arial, sans-serif" font-size="15.5" font-weight="700">HR Org Directory</text>
-    <text x="36" y="642" fill="#073149" font-family="Arial, sans-serif" font-size="14">• Official company org hierarchy</text>
-    <text x="36" y="668" fill="#073149" font-family="Arial, sans-serif" font-size="14">• Cross-level parent-child mapping</text>
-    <text x="36" y="694" fill="#1f6d63" font-family="Arial, sans-serif" font-size="13" font-weight="700">Reconciles ERP &amp; BPM unit codes</text>
+    <rect x="18" y="582" width="304" height="126" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+    <rect x="18" y="582" width="4" height="126" rx="2" fill="#0F172A"/>
+    <text x="36" y="610" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700">HR Org Directory</text>
+    <text x="36" y="638" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5">• Official company org hierarchy</text>
+    <text x="36" y="664" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5">• Cross-level parent-child mapping</text>
+    <text x="36" y="692" fill="#1E40AF" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700">Reconciles ERP &amp; BPM unit codes</text>
   </g>
 
-  <!-- Clean Horizontal Arrows Col 1 -> Col 2 -->
-  <line x1="402" y1="280" x2="448" y2="280" stroke="#126d96" stroke-width="3.2" marker-end="url(#arrR)"/>
-  <line x1="402" y1="490" x2="448" y2="490" stroke="#126d96" stroke-width="3.2" marker-end="url(#arrR)"/>
-  <line x1="402" y1="680" x2="448" y2="680" stroke="#126d96" stroke-width="3.2" marker-end="url(#arrR)"/>
+  <!-- Horizontal Connectors Col 1 -> Col 2 -->
+  <line x1="402" y1="280" x2="448" y2="280" stroke="#1E40AF" stroke-width="2.4" marker-end="url(#arrBlue)"/>
+  <line x1="402" y1="490" x2="448" y2="490" stroke="#1E40AF" stroke-width="2.4" marker-end="url(#arrBlue)"/>
+  <line x1="402" y1="680" x2="448" y2="680" stroke="#1E40AF" stroke-width="2.4" marker-end="url(#arrBlue)"/>
 
-  <!-- ==================== COLUMN 2: CLEANED & UNIFIED (DWD) ==================== -->
-  <g transform="translate(456 132)" filter="url(#dfSh)">
-    <rect width="366" height="728" rx="22" fill="#ffffff" stroke="#b9dce6" stroke-width="2"/>
-    <rect width="366" height="58" rx="22" fill="#0b4c76"/>
-    <rect y="36" width="366" height="22" fill="#0b4c76"/>
-    <text x="22" y="38" fill="#ffe17a" font-family="Arial, sans-serif" font-size="13.5" font-weight="700" letter-spacing="1">02 · DWD</text>
-    <text x="116" y="38" fill="#ffffff" font-family="Arial, sans-serif" font-size="15" font-weight="600">Cleaned &amp; Unified ETL</text>
+  <!-- ==================== COLUMN 2: 02 · DWD ==================== -->
+  <g transform="translate(456 134)">
+    <rect width="366" height="726" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect width="366" height="54" rx="10" fill="#0F172A"/>
+    <rect y="40" width="366" height="14" fill="#0F172A"/>
+    <text x="20" y="34" fill="#93C5FD" font-family="'SF Mono', 'Fira Code', Menlo, monospace" font-size="13" font-weight="700" letter-spacing="0.8">02 · DWD</text>
+    <text x="112" y="34" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600">Cleaned &amp; Unified ETL</text>
 
     <!-- Shared Dimensions -->
-    <rect x="20" y="78" width="326" height="234" rx="14" fill="#f3f9fb" stroke="#9bcad9" stroke-width="1.6"/>
-    <text x="36" y="106" fill="#0e5b7d" font-family="Arial, sans-serif" font-size="15.5" font-weight="700">Shared Dimensions (Full Load)</text>
-    <text x="36" y="136" fill="#073149" font-family="Arial, sans-serif" font-size="14">• Unified Org Tree &amp; Top-Level Units</text>
-    <text x="36" y="164" fill="#073149" font-family="Arial, sans-serif" font-size="14">• Employee User Directory</text>
-    <text x="36" y="192" fill="#073149" font-family="Arial, sans-serif" font-size="14">• ERP &amp; BPM Approval Roles</text>
-    <text x="36" y="220" fill="#073149" font-family="Arial, sans-serif" font-size="14">• ERP &amp; BPM Access Rights</text>
-    <text x="36" y="248" fill="#073149" font-family="Arial, sans-serif" font-size="14">• Business Module Classifications</text>
-    <text x="36" y="286" fill="#3f6673" font-family="Arial, sans-serif" font-size="13" font-style="italic">Resolves mismatched IDs across systems</text>
+    <rect x="18" y="74" width="330" height="236" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="34" y="102" fill="#1E40AF" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700">Shared Dimensions (Full Load)</text>
+    <text x="34" y="132" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5">• Unified Org Tree &amp; Top-Level Units</text>
+    <text x="34" y="160" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5">• Employee User Directory</text>
+    <text x="34" y="188" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5">• ERP &amp; BPM Approval Roles</text>
+    <text x="34" y="216" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5">• ERP &amp; BPM Access Rights</text>
+    <text x="34" y="244" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5">• Business Module Classifications</text>
+    <text x="34" y="284" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-style="italic">Resolves mismatched IDs across systems</text>
 
-    <!-- Fact Tables -->
-    <rect x="20" y="330" width="326" height="232" rx="14" fill="#fff7f2" stroke="#efb481" stroke-width="1.6"/>
-    <text x="36" y="358" fill="#8f3f2a" font-family="Arial, sans-serif" font-size="15.5" font-weight="700">Approval Fact Tables (Incremental)</text>
-    <text x="36" y="388" fill="#073149" font-family="Arial, sans-serif" font-size="14">• ERP &amp; BPM Approval Efficiency Facts</text>
-    <text x="36" y="416" fill="#073149" font-family="Arial, sans-serif" font-size="14">• ERP &amp; BPM Workflow Instances</text>
-    <text x="36" y="444" fill="#073149" font-family="Arial, sans-serif" font-size="14">• ERP &amp; BPM Step-Level Summaries</text>
-    <rect x="36" y="468" width="294" height="72" rx="10" fill="#ffffff" stroke="#e9c1a0" stroke-width="1.4"/>
-    <text x="50" y="494" fill="#8f3f2a" font-family="Arial, sans-serif" font-size="14" font-weight="700">Unified Approval Habits Fact</text>
-    <text x="50" y="518" fill="#3f6673" font-family="Arial, sans-serif" font-size="13">Merges 13 ERP + BPM tables into one</text>
-    <text x="50" y="534" fill="#3f6673" font-family="Arial, sans-serif" font-size="13">time-of-day &amp; approver activity log</text>
+    <!-- Approval Fact Tables (Incremental) -->
+    <rect x="18" y="328" width="330" height="234" rx="8" fill="#FEF3C7" stroke="#B45309" stroke-width="1.2"/>
+    <text x="34" y="356" fill="#B45309" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700">Approval Fact Tables (Incremental)</text>
+    <text x="34" y="386" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5">• ERP &amp; BPM Approval Efficiency Facts</text>
+    <text x="34" y="414" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5">• ERP &amp; BPM Workflow Instances</text>
+    <text x="34" y="442" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5">• ERP &amp; BPM Step-Level Summaries</text>
+    <rect x="34" y="466" width="298" height="76" rx="6" fill="#FFFFFF" stroke="#B45309" stroke-width="1"/>
+    <text x="48" y="492" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="700">Unified Approval Habits Fact</text>
+    <text x="48" y="514" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="12.5">Merges 13 ERP + BPM tables into one</text>
+    <text x="48" y="531" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="12.5">time-of-day &amp; approver activity log</text>
 
-    <!-- Reconciliation Note -->
-    <rect x="20" y="580" width="326" height="128" rx="14" fill="#073149"/>
-    <text x="38" y="610" fill="#ffe17a" font-family="Arial, sans-serif" font-size="15" font-weight="700">Shared Metric &amp; Audit Rules</text>
-    <text x="38" y="638" fill="#e4f3f7" font-family="Arial, sans-serif" font-size="13.5">• Unified start &amp; end time definitions</text>
-    <text x="38" y="662" fill="#e4f3f7" font-family="Arial, sans-serif" font-size="13.5">• Excluded test &amp; cancelled flows</text>
-    <text x="38" y="686" fill="#e4f3f7" font-family="Arial, sans-serif" font-size="13.5">• Reconciled to source logs &amp; Excel</text>
+    <!-- Audit Rules Card -->
+    <rect x="18" y="580" width="330" height="128" rx="8" fill="#0F172A"/>
+    <text x="36" y="610" fill="#FEF3C7" font-family="'SF Mono', 'Fira Code', Menlo, monospace" font-size="13" font-weight="700" letter-spacing="0.4">SHARED METRIC &amp; AUDIT RULES</text>
+    <text x="36" y="638" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5">• Unified start &amp; end time definitions</text>
+    <text x="36" y="662" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5">• Excluded test &amp; cancelled flows</text>
+    <text x="36" y="686" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5">• Reconciled to source logs &amp; Excel</text>
   </g>
 
-  <!-- Clean Horizontal Arrows Col 2 -> Col 3 -->
-  <line x1="828" y1="290" x2="874" y2="290" stroke="#126d96" stroke-width="3.2" marker-end="url(#arrR)"/>
-  <line x1="828" y1="490" x2="874" y2="490" stroke="#126d96" stroke-width="3.2" marker-end="url(#arrR)"/>
+  <!-- Horizontal Connectors Col 2 -> Col 3 -->
+  <line x1="828" y1="290" x2="874" y2="290" stroke="#1E40AF" stroke-width="2.4" marker-end="url(#arrBlue)"/>
+  <line x1="828" y1="490" x2="874" y2="490" stroke="#1E40AF" stroke-width="2.4" marker-end="url(#arrBlue)"/>
 
-  <!-- ==================== COLUMN 3: REPORTING TABLES & SCHEDULE (ADS) ==================== -->
-  <g transform="translate(882 132)" filter="url(#dfSh)">
-    <rect width="346" height="728" rx="22" fill="#ffffff" stroke="#b9dce6" stroke-width="2"/>
-    <rect width="346" height="58" rx="22" fill="#126d96"/>
-    <rect y="36" width="346" height="22" fill="#126d96"/>
-    <text x="22" y="38" fill="#ffe17a" font-family="Arial, sans-serif" font-size="13.5" font-weight="700" letter-spacing="1">03 · ADS</text>
-    <text x="114" y="38" fill="#ffffff" font-family="Arial, sans-serif" font-size="15" font-weight="600">Reporting &amp; Schedule</text>
+  <!-- ==================== COLUMN 3: 03 · ADS ==================== -->
+  <g transform="translate(882 134)">
+    <rect width="346" height="726" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect width="346" height="54" rx="10" fill="#1E40AF"/>
+    <rect y="40" width="346" height="14" fill="#1E40AF"/>
+    <text x="20" y="34" fill="#BFDBFE" font-family="'SF Mono', 'Fira Code', Menlo, monospace" font-size="13" font-weight="700" letter-spacing="0.8">03 · ADS</text>
+    <text x="110" y="34" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600">Reporting &amp; Schedule</text>
 
     <!-- 15 Daily Jobs -->
-    <rect x="20" y="78" width="306" height="398" rx="14" fill="#f3f9fb" stroke="#9bcad9" stroke-width="1.6"/>
-    <rect x="36" y="96" width="274" height="36" rx="8" fill="#126d96"/>
-    <text x="173" y="119" fill="#ffffff" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">15 Daily Jobs · 05:00 AM</text>
+    <rect x="18" y="74" width="310" height="400" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    <rect x="34" y="92" width="278" height="36" rx="6" fill="#1E40AF"/>
+    <text x="173" y="115" fill="#FFFFFF" font-family="'SF Mono', 'Fira Code', Menlo, monospace" font-size="13" font-weight="700" text-anchor="middle">15 DAILY JOBS · 05:00 AM</text>
 
-    <text x="36" y="160" fill="#073149" font-family="Arial, sans-serif" font-size="14" font-weight="700">ERP Reporting Tables (8)</text>
-    <text x="36" y="184" fill="#3f6673" font-family="Arial, sans-serif" font-size="13.5">• Efficiency, Instances, Step Summary</text>
-    <text x="36" y="206" fill="#3f6673" font-family="Arial, sans-serif" font-size="13.5">• Rights, Roles, Users &amp; Org Hierarchy</text>
+    <text x="34" y="158" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700">ERP Reporting Tables (8)</text>
+    <text x="34" y="182" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13">• Efficiency, Instances, Step Summary</text>
+    <text x="34" y="204" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13">• Rights, Roles, Users &amp; Org Hierarchy</text>
 
-    <text x="36" y="244" fill="#073149" font-family="Arial, sans-serif" font-size="14" font-weight="700">BPM Reporting Tables (5)</text>
-    <text x="36" y="268" fill="#3f6673" font-family="Arial, sans-serif" font-size="13.5">• Efficiency, Instances, Step Summary</text>
-    <text x="36" y="290" fill="#3f6673" font-family="Arial, sans-serif" font-size="13.5">• Access Rights &amp; Module Configs</text>
+    <line x1="34" y1="222" x2="312" y2="222" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="34" y="246" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700">BPM Reporting Tables (5)</text>
+    <text x="34" y="270" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13">• Efficiency, Instances, Step Summary</text>
+    <text x="34" y="292" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13">• Access Rights &amp; Module Configs</text>
 
-    <text x="36" y="328" fill="#073149" font-family="Arial, sans-serif" font-size="14" font-weight="700">Cross-System Tables (2)</text>
-    <text x="36" y="352" fill="#3f6673" font-family="Arial, sans-serif" font-size="13.5">• Unified Approver Habit Distribution</text>
-    <text x="36" y="374" fill="#3f6673" font-family="Arial, sans-serif" font-size="13.5">• Shared Business System Lookup</text>
+    <line x1="34" y1="310" x2="312" y2="310" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="34" y="334" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700">Cross-System Tables (2)</text>
+    <text x="34" y="358" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13">• Unified Approver Habit Distribution</text>
+    <text x="34" y="380" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13">• Shared Business System Lookup</text>
 
-    <rect x="36" y="402" width="274" height="54" rx="10" fill="#e6f4f8"/>
-    <text x="50" y="425" fill="#0e5b7d" font-family="Arial, sans-serif" font-size="13" font-weight="700">Ready before business hours</text>
-    <text x="50" y="445" fill="#3f6673" font-family="Arial, sans-serif" font-size="12.5">Powers next-morning desktop queries</text>
+    <rect x="34" y="404" width="278" height="52" rx="6" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1"/>
+    <text x="48" y="426" fill="#1E40AF" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700">Ready before business hours</text>
+    <text x="48" y="445" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="12.5">Powers next-morning desktop queries</text>
 
-    <!-- Downward Rollup Arrow inside ADS -->
-    <line x1="173" y1="482" x2="173" y2="506" stroke="#c76655" stroke-width="3.2" marker-end="url(#arrGold)"/>
+    <!-- Downward Rollup Arrow -->
+    <line x1="173" y1="480" x2="173" y2="506" stroke="#B45309" stroke-width="2.4" marker-end="url(#arrAmber)"/>
 
     <!-- 1 Monthly Rollup Job -->
-    <rect x="20" y="514" width="306" height="194" rx="14" fill="#fff5ee" stroke="#c76655" stroke-width="1.8"/>
-    <rect x="36" y="532" width="274" height="36" rx="8" fill="#c76655"/>
-    <text x="173" y="555" fill="#ffffff" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Monthly Rollup · 1st @ 05:15 AM</text>
+    <rect x="18" y="514" width="310" height="194" rx="8" fill="#FEF3C7" stroke="#B45309" stroke-width="1.4"/>
+    <rect x="34" y="532" width="278" height="36" rx="6" fill="#B45309"/>
+    <text x="173" y="555" fill="#FFFFFF" font-family="'SF Mono', 'Fira Code', Menlo, monospace" font-size="12.5" font-weight="700" text-anchor="middle">MONTHLY · 1ST @ 05:15 AM</text>
 
-    <text x="36" y="596" fill="#073149" font-family="Arial, sans-serif" font-size="15" font-weight="700">Monthly Approval Digest Table</text>
-    <text x="36" y="622" fill="#3f6673" font-family="Arial, sans-serif" font-size="13.5">Combines 5 upstream ADS tables:</text>
-    <text x="36" y="646" fill="#073149" font-family="Arial, sans-serif" font-size="13.5">Efficiency + Roles + Users +</text>
-    <text x="36" y="668" fill="#073149" font-family="Arial, sans-serif" font-size="13.5">Organisations + Business Modules</text>
-    <text x="36" y="694" fill="#8f3f2a" font-family="Arial, sans-serif" font-size="13" font-weight="700">Triggers automated leader push</text>
+    <text x="34" y="596" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700">Monthly Approval Digest Table</text>
+    <text x="34" y="622" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13">Combines 5 upstream ADS tables:</text>
+    <text x="34" y="644" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13">Efficiency + Roles + Users +</text>
+    <text x="34" y="666" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13">Organisations + Business Modules</text>
+    <text x="34" y="694" fill="#B45309" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700">Triggers automated leader push</text>
   </g>
 
-  <!-- Clean Horizontal Arrows Col 3 -> Col 4 -->
-  <line x1="1234" y1="320" x2="1280" y2="320" stroke="#126d96" stroke-width="3.2" marker-end="url(#arrR)"/>
-  <line x1="1234" y1="615" x2="1280" y2="615" stroke="#c76655" stroke-width="3.2" marker-end="url(#arrGold)"/>
+  <!-- Horizontal Connectors Col 3 -> Col 4 -->
+  <line x1="1234" y1="320" x2="1280" y2="320" stroke="#1E40AF" stroke-width="2.4" marker-end="url(#arrBlue)"/>
+  <line x1="1234" y1="615" x2="1280" y2="615" stroke="#B45309" stroke-width="2.4" marker-end="url(#arrAmber)"/>
 
-  <!-- ==================== COLUMN 4: USER-FACING APPS ==================== -->
-  <g transform="translate(1288 132)" filter="url(#dfSh)">
-    <rect width="256" height="728" rx="22" fill="#ffffff" stroke="#b9dce6" stroke-width="2"/>
-    <rect width="256" height="58" rx="22" fill="#1b8bb5"/>
-    <rect y="36" width="256" height="22" fill="#1b8bb5"/>
-    <text x="20" y="38" fill="#ffffff" font-family="Arial, sans-serif" font-size="15" font-weight="700">04 · USER APPS</text>
+  <!-- ==================== COLUMN 4: 04 · USER APPS ==================== -->
+  <g transform="translate(1288 134)">
+    <rect width="256" height="726" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect width="256" height="54" rx="10" fill="#1E40AF"/>
+    <rect y="40" width="256" height="14" fill="#1E40AF"/>
+    <text x="20" y="34" fill="#FFFFFF" font-family="'SF Mono', 'Fira Code', Menlo, monospace" font-size="14" font-weight="700" letter-spacing="0.6">04 · USER APPS</text>
 
     <!-- Desktop Apps -->
-    <rect x="18" y="78" width="220" height="398" rx="14" fill="#f3f9fb" stroke="#9bcad9" stroke-width="1.6"/>
-    <text x="34" y="108" fill="#0e5b7d" font-family="Arial, sans-serif" font-size="14.5" font-weight="700">Desktop Views (Daily)</text>
+    <rect x="16" y="74" width="224" height="400" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="30" y="102" fill="#1E40AF" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="700">Desktop Views (Daily)</text>
 
-    <rect x="32" y="124" width="192" height="52" rx="10" fill="#ffffff" stroke="#c3dbe4" stroke-width="1.4"/>
-    <text x="128" y="146" fill="#073149" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Org Efficiency</text>
-    <text x="128" y="165" fill="#3f6673" font-family="Arial, sans-serif" font-size="12.5" text-anchor="middle">HQ &amp; regional peers</text>
+    <rect x="28" y="118" width="200" height="52" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="128" y="140" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Org Efficiency</text>
+    <text x="128" y="159" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" text-anchor="middle">HQ &amp; regional peers</text>
 
-    <rect x="32" y="188" width="192" height="52" rx="10" fill="#ffffff" stroke="#c3dbe4" stroke-width="1.4"/>
-    <text x="128" y="210" fill="#073149" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Personal Efficiency</text>
-    <text x="128" y="229" fill="#3f6673" font-family="Arial, sans-serif" font-size="12.5" text-anchor="middle">Role &amp; workload lens</text>
+    <rect x="28" y="182" width="200" height="52" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="128" y="204" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Personal Efficiency</text>
+    <text x="128" y="223" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" text-anchor="middle">Role &amp; workload lens</text>
 
-    <rect x="32" y="252" width="192" height="52" rx="10" fill="#ffffff" stroke="#c3dbe4" stroke-width="1.4"/>
-    <text x="128" y="274" fill="#073149" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Approval Habits</text>
-    <text x="128" y="293" fill="#3f6673" font-family="Arial, sans-serif" font-size="12.5" text-anchor="middle">Peak hours &amp; timing</text>
+    <rect x="28" y="246" width="200" height="52" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="128" y="268" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Approval Habits</text>
+    <text x="128" y="287" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" text-anchor="middle">Peak hours &amp; timing</text>
 
-    <rect x="32" y="316" width="192" height="58" rx="10" fill="#073149"/>
-    <text x="128" y="341" fill="#ffffff" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Record Exports</text>
-    <text x="128" y="361" fill="#d7eef0" font-family="Arial, sans-serif" font-size="12.5" text-anchor="middle">Unit &amp; module tables</text>
+    <rect x="28" y="310" width="200" height="56" rx="6" fill="#0F172A"/>
+    <text x="128" y="334" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Record Exports</text>
+    <text x="128" y="354" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" text-anchor="middle">Unit &amp; module tables</text>
 
-    <text x="34" y="408" fill="#3f6673" font-family="Arial, sans-serif" font-size="12.5">5-level progressive drill-down:</text>
-    <text x="34" y="428" fill="#073149" font-family="Arial, sans-serif" font-size="12.5" font-weight="700">Group → Region → Dept</text>
-    <text x="34" y="448" fill="#073149" font-family="Arial, sans-serif" font-size="12.5" font-weight="700">→ Individual → Step</text>
+    <text x="30" y="402" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="12.5">5-level progressive drill-down:</text>
+    <text x="30" y="424" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700">Group → Region → Dept</text>
+    <text x="30" y="444" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700">→ Individual → Step</text>
 
     <!-- Mobile Push -->
-    <rect x="18" y="514" width="220" height="194" rx="14" fill="#eef9f6" stroke="#85cbbd" stroke-width="1.8"/>
-    <text x="34" y="546" fill="#1f6d63" font-family="Arial, sans-serif" font-size="14.5" font-weight="700">Mobile Monthly Digest</text>
-    <text x="34" y="576" fill="#073149" font-family="Arial, sans-serif" font-size="13.5">• Sent 1st of every month</text>
-    <text x="34" y="602" fill="#073149" font-family="Arial, sans-serif" font-size="13.5">• Total approvals handled</text>
-    <text x="34" y="628" fill="#073149" font-family="Arial, sans-serif" font-size="13.5">• Peak hours &amp; top role</text>
-    <text x="34" y="654" fill="#073149" font-family="Arial, sans-serif" font-size="13.5">• Top item &amp; source unit</text>
-    <text x="34" y="684" fill="#1f6d63" font-family="Arial, sans-serif" font-size="13" font-weight="700">Zero login friction</text>
+    <rect x="16" y="514" width="224" height="194" rx="8" fill="#FEF3C7" stroke="#B45309" stroke-width="1.4"/>
+    <text x="30" y="544" fill="#B45309" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="700">Mobile Monthly Digest</text>
+    <text x="30" y="574" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13">• Sent 1st of every month</text>
+    <text x="30" y="600" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13">• Total approvals handled</text>
+    <text x="30" y="626" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13">• Peak hours &amp; top role</text>
+    <text x="30" y="652" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13">• Top item &amp; source unit</text>
+    <text x="30" y="684" fill="#B45309" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700">Zero login friction</text>
   </g>
 </svg>

@@ -161,7 +161,7 @@ media:
     type: diagram
     src: /images/projects/workflow-intelligence/p01-ui-overall-efficiency.svg
     alt: Reconstructed English Organisation Efficiency Dashboard showing approval counts, average cycle times, trend lines and peer unit benchmarks (U01–U18).
-    caption: Organisation Efficiency Dashboard (NDA-safe English UI reconstruction with refreshed slate-teal palette preserving the original layout and metrics, click to open full size).
+    caption: Organisation Efficiency Dashboard (NDA-safe English UI reconstruction in a flat Swiss cobalt-and-amber analytics palette preserving the original layout and metrics, click to open full size).
     role: hero
   - id: architecture-diagram
     type: diagram

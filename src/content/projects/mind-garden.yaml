@@ -30,11 +30,11 @@ tools:
   - Figma
   - React Progressive Web App (local-first)
   - Quantitative SUS & UEQ analysis
-challenge: People value emotional reflection, yet blank-page pressure, disrupted routines, privacy fears and the emotional sting of re-reading raw negative entries cause most journaling habits to collapse quickly.
+challenge: People value emotional reflection, yet disrupted routines, commitment fatigue, privacy fears and the emotional sting of re-reading raw negative entries cause most journaling habits to collapse quickly.
 approach: We ran retrospective contextual interviews to respect emotional boundaries, tested two genuinely opposing mental models (mobile flower garden vs. tablet archive) in low fidelity, built and evaluated the winning mobile concept as a real local-first React PWA, and translated its diagnostic gaps into a follow-on Mini Program specification.
 outcome: Validated a calm, mobile-first reflection model achieving 100% task completion, SUS 90.9 (top 10% tier) and Excellent UEQ ratings across five dimensions, while pinpointing visible privacy cues and save-button clarity as the top v1 priorities.
 narrative:
-  hidden: Blank-page pressure, fragile habits and the "Cringe" barrier that makes people dread re-reading raw past notes.
+  hidden: Fragile routines, privacy anxiety that triggers self-censorship, and the "Cringe" barrier that makes people dread re-reading raw past notes.
   madeVisible: A symbolic wooden garden bed where every text, voice or photo entry grows into a distinct flower, softening emotional retrospection.
   decision: Drop the tablet archive after comparative testing exposed 6.7x more capture errors and a 22.5-point SUS drop, then focus v1 fixes on save clarity and visible local-first privacy.
 evidence:
@@ -53,7 +53,7 @@ evidence:
 sections:
   - id: problem
     eyebrow: The problem
-    title: Why reflection habits fail before the first sentence
+    title: Why reflection habits break down after people start
     summary: Most participants considered reflection a high priority, yet nearly four in five had started and abandoned a journal.
     paragraphs:
       - >-
@@ -61,10 +61,11 @@ sections:
       - >-
         The demand for reflection was unmistakable: 78% rated intentional reflection 4 out of 5 in importance, and 67% felt the urge to process thoughts at least once a week. Yet 78% had started a journaling habit and later quit. Four recurring friction points explained why:
     bullets:
-      - "Habit blockers and blank-page pressure: Life transitions such as moving, travel or heavy workload break routines quickly, and long empty text boxes feel exhausting when emotions are already high."
+      - "Fragile routines and commitment fatigue: Life transitions such as moving, travel or heavy workload break habits quickly, and journaling starts feeling like an obligation where lapses bring guilt."
       - "Simplicity over features: 55% prized speed and simplicity above all else. Multi-featured note apps felt cluttered; 44% already reached for their phone first to capture quick keywords or voice memos before thoughts faded."
       - "The 'Cringe' barrier: Re-reading raw, unfiltered past notes often felt awkward or emotionally 'horrible'. 22% refused to revisit past entries altogether to protect their current mood."
       - "Privacy anxiety: Any uncertainty about who might see an entry triggered self-censorship and performative writing, defeating the purpose of honest reflection."
+      - "What we expected versus what we found: we went in assuming blank-page anxiety would be the main barrier. It was not why most people quit, but a few still said getting started each time felt hard, so capture begins from a quick text, voice or photo bar instead of an empty page."
     evidence: []
     media: []
   - id: users
