@@ -57,6 +57,7 @@ const projectSchema = z
     subtitle: z.string(),
     eyebrow: z.string(),
     summary: z.string(),
+    teaser: z.string().optional(),
     capabilities: z.array(z.string()).min(1),
 
     period: z.string(),

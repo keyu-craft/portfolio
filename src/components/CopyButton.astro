@@ -1,0 +1,49 @@
+---
+interface Props {
+  value: string;
+  label: string;
+  copied: string;
+  /** light text on the deep-sea surface */
+  dark?: boolean;
+}
+const { value, label, copied, dark = false } = Astro.props;
+---
+
+<button type="button" class:list={["copy-button", { "is-dark": dark }]} data-copy={value} data-copied-label={copied} aria-label={label} title={label}>
+  <svg class="copy-glyph" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5" /><path d="M15.5 8.5v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2" /></svg>
+  <svg class="copy-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5.5 12.5 4 4 9-9" /></svg>
+  <span class="copy-tip" role="status" aria-live="polite"></span>
+</button>
+
+<script>
+  const fallbackCopy = (text: string) => {
+    const field = document.createElement("textarea");
+    field.value = text;
+    field.setAttribute("readonly", "");
+    field.style.cssText = "position:fixed;opacity:0;pointer-events:none";
+    document.body.append(field);
+    field.select();
+    document.execCommand("copy");
+    field.remove();
+  };
+
+  document.querySelectorAll<HTMLButtonElement>(".copy-button").forEach((button) => {
+    let timer: number | undefined;
+    const tip = button.querySelector<HTMLElement>(".copy-tip");
+    button.addEventListener("click", async () => {
+      const text = button.dataset.copy ?? "";
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        fallbackCopy(text);
+      }
+      button.classList.add("is-copied");
+      if (tip) tip.textContent = button.dataset.copiedLabel ?? "";
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        button.classList.remove("is-copied");
+        if (tip) tip.textContent = "";
+      }, 1800);
+    });
+  });
+</script>

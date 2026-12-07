@@ -30,3 +30,9 @@ skills/
 
 # jetbrains setting folder
 .idea/
+
+# raw personal photos (web copies live in public/images/about)
+photos/
+
+# local Claude settings and drafts
+.claude/

@@ -1,0 +1,70 @@
+/* Cross-document page transitions.
+   Browsers without support simply navigate as usual.
+   "dive": into a case study, the clicked cover morphs into the case hero.
+   "rise": back from a case study.
+   "surface": up to the About page, light arrives from above.
+   "sink": down from the About page back into the water. */
+
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.55s;
+  animation-timing-function: cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+/* dive into a case study */
+html:active-view-transition-type(dive)::view-transition-old(root) {
+  animation: vt-dive-out 0.5s cubic-bezier(0.4, 0, 0.6, 1) both;
+}
+html:active-view-transition-type(dive)::view-transition-new(root) {
+  animation: vt-fade-in 0.45s 0.1s ease-out both;
+}
+
+/* rise back out of a case study */
+html:active-view-transition-type(rise)::view-transition-old(root) {
+  animation: vt-fade-out 0.35s ease-in both;
+}
+html:active-view-transition-type(rise)::view-transition-new(root) {
+  animation: vt-rise-in 0.55s cubic-bezier(0.22, 0.8, 0.24, 1) both;
+}
+
+/* surface: the new page is revealed from the top, like light breaking through */
+html:active-view-transition-type(surface)::view-transition-old(root) {
+  animation: vt-sink-away 0.7s cubic-bezier(0.4, 0, 0.6, 1) both;
+}
+html:active-view-transition-type(surface)::view-transition-new(root) {
+  animation: vt-reveal-down 0.75s cubic-bezier(0.22, 0.8, 0.24, 1) both;
+}
+
+/* sink: back into the water, revealed from the bottom */
+html:active-view-transition-type(sink)::view-transition-old(root) {
+  animation: vt-float-away 0.7s cubic-bezier(0.4, 0, 0.6, 1) both;
+}
+html:active-view-transition-type(sink)::view-transition-new(root) {
+  animation: vt-reveal-up 0.75s cubic-bezier(0.22, 0.8, 0.24, 1) both;
+}
+
+@keyframes vt-fade-in { from { opacity: 0; } }
+@keyframes vt-fade-out { to { opacity: 0; } }
+@keyframes vt-dive-out { to { opacity: 0; transform: scale(1.06); filter: brightness(0.55) saturate(1.2); } }
+@keyframes vt-rise-in { from { opacity: 0; transform: scale(0.96) translateY(2%); } }
+@keyframes vt-sink-away { to { transform: translateY(18%); opacity: 0.2; filter: brightness(0.7); } }
+@keyframes vt-float-away { to { transform: translateY(-18%); opacity: 0.2; filter: brightness(1.15); } }
+@keyframes vt-reveal-down {
+  from { clip-path: inset(0 0 100% 0); filter: brightness(1.35); }
+  to { clip-path: inset(0 0 0 0); filter: brightness(1); }
+}
+@keyframes vt-reveal-up {
+  from { clip-path: inset(100% 0 0 0); filter: brightness(0.75); }
+  to { clip-path: inset(0 0 0 0); filter: brightness(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

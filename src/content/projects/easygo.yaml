@@ -6,10 +6,11 @@ title: EasyGO
 subtitle: Multimodal accessible public transit planning — from empathy to V2 iteration
 eyebrow: Accessibility · End-to-End UX Process
 summary: "An accessible urban transit planner documented across the full UX thinking chain: from pain-point discovery, persona journey mapping, dot-voted sketches and moodboard design systems to Figma prototyping, 21-participant UEQ plus 5-second testing, and an evidence-driven V2 overhaul."
+teaser: "An accessible transit planner weighing travel time against slopes, elevators, crowding, and wheelchair space."
 capabilities:
-  - End-to-end UX process
-  - Accessibility & visual systems
-  - Evaluation & iteration
+  - Accessibility
+  - Journey mapping
+  - Visual design
 period: September 2025 – January 2026
 context: M.Sc. HCID design project at UPM (Team 06)
 team: Four-person graduate team

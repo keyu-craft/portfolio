@@ -5,7 +5,8 @@ import "@fontsource-variable/nunito/wght.css";
 import "@fontsource-variable/noto-sans-sc/wght.css";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
-import type { Locale } from "../i18n/content";
+import PageTransitions from "../components/PageTransitions.astro";
+import { chineseEnabled, type Locale } from "../i18n/content";
 
 interface Props {
   title: string;
@@ -15,6 +16,7 @@ interface Props {
   projectTitle?: string;
   locale?: Locale;
   alternatePath?: string;
+  backToTop?: boolean;
 }
 
 const siteUrl = "https://keyuliu.me";
@@ -26,6 +28,7 @@ const {
   projectTitle,
   locale = "en",
   alternatePath,
+  backToTop = true,
 } = Astro.props;
 const canonicalUrl = new URL(canonicalPath, siteUrl).toString();
 const imageUrl = new URL(image, siteUrl).toString();
@@ -42,8 +45,9 @@ const alternateUrl = alternatePath ? new URL(alternatePath, siteUrl).toString() 
     <meta name="description" content={description} />
     <meta name="theme-color" content="#eef7f7" />
     <link rel="canonical" href={canonicalUrl} />
-    {alternateUrl && <link rel="alternate" hreflang={alternateLocale} href={alternateUrl} />}
-    <link rel="alternate" hreflang={languageTag} href={canonicalUrl} />
+    {!chineseEnabled && locale === "zh" && <meta name="robots" content="noindex,nofollow" />}
+    {chineseEnabled && alternateUrl && <link rel="alternate" hreflang={alternateLocale} href={alternateUrl} />}
+    {chineseEnabled && <link rel="alternate" hreflang={languageTag} href={canonicalUrl} />}
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -56,12 +60,13 @@ const alternateUrl = alternatePath ? new URL(alternatePath, siteUrl).toString() 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <title>{title}</title>
+    <PageTransitions />
   </head>
   <body id="top">
     <a class="skip-link" href="#main-content">{locale === "zh" ? "跳至主要内容" : "Skip to content"}</a>
     <SiteHeader projectTitle={projectTitle} locale={locale} currentPath={canonicalPath} alternatePath={alternatePath} />
     <slot />
-    <SiteFooter locale={locale} />
+    <SiteFooter locale={locale} backToTop={backToTop} />
 
     <script>
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

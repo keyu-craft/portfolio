@@ -1,0 +1,243 @@
+order: 6
+featured: true
+status: ready
+accent: orange
+title: Cheeky Chair
+subtitle: A hand-shaped chair that greets, protests and interrupts, making an everyday object playful
+eyebrow: Physical Interaction Design · Tangible Prototyping
+summary: "A team physical-interaction project that asked what happens when furniture stops cooperating. We moved from a World Café idea and bodystorming to three rough chair forms, chose a hand-shaped chair at critique, mapped its moods and scenarios, designed the sensors and motors behind each behaviour, and exhibited a full-scale cardboard chair people could sit in while its fingers moved."
+teaser: "A hand-shaped chair with moving mechanical fingers exploring playful physical interaction in everyday furniture."
+capabilities:
+  - Interaction design
+  - Physical prototyping
+  - Sensors and actuators
+period: September – October 2026
+context: "M.Sc. course project, Physical Interaction Design & Realization (DH2400), KTH"
+team: Group 6, graduate team
+role: Interaction designer leading user needs, the emotion journey, scenario storyboards and the sensor and motor design behind the chair's behaviour
+contribution:
+  - Led the early interaction design, from user needs and pain points to the emotion journey of a happy and an unhappy chair and the three scenario storyboards.
+  - Designed the hardware side of the interaction, deciding which sensors and motors each behaviour needed and how they connect to the microcontroller.
+  - Designed the microcontroller logic that turns servo motors on the finger cords, so the chair closes, dances or pushes depending on what the person does.
+  - Shaped the future design, including how sensing and conductive contacts could let the full-scale chair react on its own.
+methods:
+  - World Café and bodystorming
+  - Sketching and rough form prototypes
+  - Peer critique and dot voting
+  - Emotion journey mapping
+  - Scenario storyboards
+  - Sensor and actuator mapping
+  - Wizard of Oz exhibition
+tools:
+  - Arduino microcontroller and servo motors
+  - Motion, light and touch sensing
+  - Cardboard, springs, cord and fabric
+challenge: Furniture is expected to be passive and well behaved. The brief asked for a robot; we wanted an everyday object with a personality that people would have to notice, respond to and negotiate with, without it ever becoming harmful.
+approach: We explored ideas through a World Café and bodystorming, compared three rough chair forms at critique, mapped how the chair's mood should change with what people do, turned each behaviour into a sensor and a motor action, and iterated the finger mechanism from a miniature to a full-scale cardboard chair.
+outcome: A full-scale cardboard chair sturdy enough to sit in, with fingers that curl, push and tap, shown at the exhibition with a Wizard of Oz setup, alongside a microcontroller and servo prototype, a miniature living-room scene and a short film of the chair's behaviours.
+narrative:
+  hidden: Everyday furniture never reacts to how we treat it, so people rarely notice the objects they rely on.
+  madeVisible: A hand-shaped chair whose fingers greet you, push away a coat left on it, and ask to be comforted.
+  decision: Choose the hand chair for its expressive fingers despite the harder mechanism, and give every gesture a clear trigger a person can learn.
+evidence:
+  - id: forms
+    label: Rough forms compared
+    value: "3"
+    interpretation: A rocking chair, a flower chair and a hand chair, presented as rough prototypes at critique.
+  - id: behaviours
+    label: Sensor-triggered behaviours
+    value: "4"
+    interpretation: Close when approached, open when patted, dance when happy, and toss off anything left on the seat.
+  - id: scale
+    label: Final prototype
+    value: Full scale
+    interpretation: A cardboard chair with moving fingers that visitors could sit in at the exhibition.
+sections:
+  - id: brief
+    eyebrow: The question
+    title: What happens when furniture stops cooperating?
+    summary: The brief was robots. A misbehaving table from our World Café turned it into a question about everyday objects with attitude.
+    paragraphs:
+      - During the World Café, one idea stuck with the whole group, a table that would tease, resist or surprise the person using it. Chairs do not run away and drawers do not play games with you. We wanted an ordinary piece of furniture with a personality, one that people would have to interact and negotiate with.
+      - Stories where household objects come to life gave us a vocabulary for this. A candlestick can be charming, a clock anxious, a wardrobe dramatic. We asked what personality a chair would have if it came to life, and settled on a little mischievous.
+    media:
+      - film
+  - id: ideation
+    eyebrow: Ideation
+    title: Acting it out, then sketching three ways to misbehave
+    summary: Bodystorming helped us feel which interactions were funny and which were just annoying. Three chair forms came out of it.
+    paragraphs:
+      - We used bodystorming to act out possible interactions between a person and a reluctant chair, then sketched three directions. A rocking chair that moves when it should stay still, a flower chair whose petals open and close to block the seat, and a hand chair whose fingers move to welcome, refuse or push people away.
+    media:
+      - sketches
+  - id: critique
+    eyebrow: Critique
+    title: The hand chair won the vote, and raised the hardest question
+    summary: We showed three rough prototypes. Peers saw the most expressive potential in the fingers, and warned us about the mechanism.
+    bullets:
+      - "Expressive: fingers can show emotion, for example a middle finger when offended or a peace sign when happy."
+      - "Hard to build: the moving fingers would be the most complex part to make work."
+      - "Who is in control: an early idea of steering the chair with a wand could take away its own character, so we focused on the relationship between the person and the chair instead."
+    media:
+      - lofi-three
+  - id: behaviour
+    eyebrow: Journey and scenarios
+    title: Mapping the chair's mood before building any motion
+    summary: I mapped how a person's actions would change the chair's mood, then drew three scenarios where that mood becomes visible.
+    paragraphs:
+      - The emotion journey follows a person who sees the chair, approaches, sits or drops a jacket on it, and stays. A happy chair warms up as you come closer; an unhappy one dips when you sit or leave your jacket, and recovers once you interact with it. These curves told us which moments needed a reaction.
+    bullets:
+      - "Welcome home: the chair waits with curled fingers and opens them in a lively greeting as you approach."
+      - "Not a coat rack: leave a coat on it and the chair gets annoyed and pushes it off. Take the coat away and it calms down."
+      - "Take a break: after you have sat for a long time it taps your back. Stand up and stroke it, and it invites you back."
+    media:
+      - journey
+      - storyboard
+    mediaLayout: pair
+  - id: interaction
+    eyebrow: Sensors and motors
+    title: Giving every gesture a trigger people can learn
+    summary: I turned each behaviour into a sensor input and a motor action, and worked out how the parts connect to the microcontroller.
+    paragraphs:
+      - A microcontroller reads the sensors and turns servo motors that pull the cords inside the fingers. Each behaviour has one clear cause, so people can work out what the chair responds to and play with it.
+    table:
+      headers:
+        - What the person does
+        - Sensor
+        - How the chair responds
+      rows:
+        - - Walks up while the chair is unhappy
+          - Motion sensor
+          - Fingers curl closed to block the seat
+        - - Pats and comforts the chair
+          - Touch
+          - Fingers open again
+        - - Walks up while the chair is happy
+          - Motion sensor
+          - Fingers tap and dance
+        - - Leaves a coat or bag on the seat
+          - Light sensors covered
+          - Fingers toss it off
+      caption: The interaction map behind the short film and the prototypes.
+    media:
+      - electronics
+      - film-dance
+      - film-coat
+    mediaLayout: one-over-two
+  - id: mechanism
+    eyebrow: Mechanism
+    title: Pull to bend, release to return
+    summary: Each finger is a chain of cardboard segments. A cord runs through straw guides on the inner side, and springs on the outer side pull the finger back.
+    paragraphs:
+      - We started from robotic-hand references, then built a miniature to test the idea. Rubber bands acted as the first springs and sectioned straws made each joint bend in turn. The miniature then got its yellow checked fabric and a red middle finger, which became the chair's visual signature.
+    media:
+      - mechanism
+      - mini-progress
+    mediaLayout: one-over-two
+  - id: exhibition
+    eyebrow: Scale and exhibition
+    title: A full-scale chair you could sit in
+    summary: We scaled the mechanism up to a cardboard chair sturdy enough for visitors to sit in and interact with.
+    paragraphs:
+      - On exhibition day a team member moved the full-scale chair's fingers by pulling the cords from behind it, a Wizard of Oz setup that let visitors feel the behaviour at human scale. Next to it we showed the microcontroller and servo prototype, the miniature in a small living-room scene, a short film of the three acts, and posters of the process.
+    media:
+      - exhibition-chair
+      - exhibition-table
+    mediaLayout: pair
+media:
+  - id: film
+    type: video
+    src: https://www.youtube-nocookie.com/embed/3ZSY-VKzzm0?rel=0
+    alt: "Chi Chi the Cheeky Chair, a three-minute film in three acts followed by the design process"
+    caption: "Chi Chi the Cheeky Chair, the three-act film (3:22). Also on YouTube: youtu.be/3ZSY-VKzzm0"
+    role: outcome
+  - id: cover
+    type: image
+    src: /images/projects/cheeky-chair/cc-cover.jpg
+    alt: Miniature hand-shaped armchair in yellow checked fabric with a red middle finger, in a small living-room scene.
+    caption: The miniature Cheeky Chair, from our short film.
+    role: hero
+  - id: sketches
+    type: image
+    src: /images/projects/cheeky-chair/cc-sketches.jpg
+    alt: Sketches of three chair forms, a rocking chair, a flower chair and a hand-shaped finger chair.
+    caption: Three ways to misbehave, the rocking chair, the flower chair and the finger chair.
+    role: process
+  - id: lofi-three
+    type: image
+    src: /images/projects/cheeky-chair/cc-lofi-three.jpg
+    alt: Three rough prototypes on a table, a small cardboard chair, a paper flower chair and a cardboard hand with red fingers.
+    caption: Rough prototypes presented at critique.
+    role: process
+  - id: journey
+    type: image
+    src: /images/projects/cheeky-chair/cc-journey.jpg
+    alt: Hand-drawn emotion curves for a happy and an unhappy chair across seeing, approaching, sitting and staying, and a second curve for a jacket left on the chair.
+    caption: The emotion journey of a happy and an unhappy chair, and the jacket scenario.
+    role: process
+  - id: storyboard
+    type: image
+    src: /images/projects/cheeky-chair/cc-storyboard-sketch.jpg
+    alt: Three four-panel storyboards, welcome home, clothes and take a break, showing a person and the hand-shaped chair.
+    caption: Three scenario storyboards. Illustrations were made with AI assistance, as noted on the original board.
+    role: process
+  - id: electronics
+    type: image
+    src: /images/projects/cheeky-chair/cc-electronics.jpg
+    alt: Arduino board on a breadboard wired to two servo motors and a sensor on a cutting mat.
+    caption: The microcontroller and servo prototype.
+    role: process
+  - id: film-dance
+    type: image
+    src: /images/projects/cheeky-chair/cc-film-dance.jpg
+    alt: Film still of the miniature chair with its fingers raised as a cardboard figure approaches.
+    caption: Happy chair, fingers tap and dance as someone approaches.
+    role: process
+  - id: film-coat
+    type: image
+    src: /images/projects/cheeky-chair/cc-film-coat.jpg
+    alt: Film still of the miniature chair pushing a red patterned coat off its seat.
+    caption: Not a coat rack, the chair tosses off what is left on it.
+    role: process
+  - id: mechanism
+    type: diagram
+    src: /images/projects/cheeky-chair/cc-mechanism.jpg
+    alt: Diagram of one finger joint, with a cord through straw guides and a spring, shown released and pulled.
+    caption: One joint, released and pulled.
+    role: process
+  - id: mini-progress
+    type: image
+    src: /images/projects/cheeky-chair/cc-mini-progress.jpg
+    alt: Three photos of the miniature, exposed finger mechanism, cords and electronics, then the finished fabric version.
+    caption: The miniature, from mechanism to the fabric version.
+    role: process
+  - id: exhibition-chair
+    type: image
+    src: /images/projects/cheeky-chair/cc-exhibition-chair.jpg
+    alt: Full-scale cardboard chair with tall segmented fingers and a blue cushion on the seat.
+    caption: The full-scale chair on exhibition day.
+    role: outcome
+  - id: exhibition-table
+    type: image
+    src: /images/projects/cheeky-chair/cc-exhibition-table.jpg
+    alt: Exhibition table with the miniature living-room scene, the storyboard poster, earlier hand prototypes and electronics.
+    caption: The exhibition table, miniature scene, storyboard and electronics.
+    role: outcome
+limitations:
+  - The full-scale chair at the exhibition was moved by hand from behind; the sensor and servo control ran on a separate prototype and is not yet built into the full-scale chair.
+  - This is a team project. The page describes the group's process; my own part is listed under My role.
+  - We did not run a structured user study; feedback came from critique sessions and exhibition visitors.
+nextSteps:
+  - Build the sensor and servo control into the full-scale chair, starting with one gesture end to end, and check that it still reads as playful rather than mechanical.
+  - Test with visitors whether each gesture is understood as intended, for example whether the coat push reads as annoyance.
+  - Keep the ethical limits we set for ourselves, no personal data, no harmful force, and an easy way to stop the chair.
+links:
+  demo: https://youtu.be/3ZSY-VKzzm0
+publication:
+  visibility: public
+  permission: pending
+  notes:
+    - Team project, Group 6. No team member faces are shown.
+seo:
+  title: Cheeky Chair, Physical Interaction Design Case Study
+  description: A hand-shaped chair that greets, protests and interrupts. A KTH physical interaction design project, from emotion journeys and storyboards to sensors, servo motors and a full-scale prototype.

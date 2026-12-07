@@ -8,6 +8,8 @@ export interface OngoingProject {
   tag: Record<Locale, string>;
   title: Record<Locale, string>;
   subtitle: Record<Locale, string>;
+  teaser: Record<Locale, string>;
+  tags: Record<Locale, string[]>;
   summary: Record<Locale, string>;
   latest: Record<Locale, string>;
   context: Record<Locale, string>;
@@ -38,6 +40,14 @@ export const ongoingProjects: OngoingProject[] = [
     subtitle: {
       en: "Sketch-guided procedural road and building generation in Unity Web",
       zh: "融合手绘主干道控制与程序化生成的 Unity Web 交互原型",
+    },
+    teaser: {
+      en: "A Unity web tool where you sketch the main roads and the system grows streets and buildings around them.",
+      zh: "在 Unity 网页工具里手绘主干道，系统据此自动生成街道和建筑。",
+    },
+    tags: {
+      en: ["Interaction design", "Prototyping", "Usability study"],
+      zh: ["交互设计", "原型开发", "可用性对比"],
     },
     summary: {
       en: "Testing whether letting designers sketch primary roads and first-level branches improves perceived control over a parameter-only procedural baseline.",
@@ -113,6 +123,14 @@ export const ongoingProjects: OngoingProject[] = [
       en: "Comparing physical Furhat robot voice against screen avatar voice and text in tangible plant care",
       zh: "在实体植物养护任务中对比实体 Furhat 语音、屏幕角色语音与屏幕文字提示",
     },
+    teaser: {
+      en: "A study comparing a physical robot’s voice, an on-screen character and plain text as guides for caring for real plants.",
+      zh: "一项研究：照顾真实植物时，比较实体机器人语音、屏幕角色和文字提示三种引导方式。",
+    },
+    tags: {
+      en: ["Multimodal interaction", "Tangible UI", "Study design"],
+      zh: ["多模态交互", "实体交互", "实验设计"],
+    },
     summary: {
       en: "A multimodal tangible interaction study pairing physical resource blocks (water, light, fertiliser) with embodied vs. screen-based social cues.",
       zh: "结合实体水/光/肥方块与两盆感应植物的多模态实验，拆解具身形态与提示模态对用户决策和参与感的影响。",
@@ -174,7 +192,7 @@ export const ongoingProjects: OngoingProject[] = [
     slug: "personal-harness",
     accent: "violet",
     updated: { en: "Updated Dec 2026", zh: "2026 年 12 月更新" },
-    status: { en: "Active tool", zh: "持续演进" },
+    status: { en: "Active, still iterating", zh: "已在使用，持续迭代" },
     tag: { en: "Independent · AI Workflow", zh: "独立工具 · AI 协作系统" },
     title: {
       en: "Personal Harness",
@@ -183,6 +201,14 @@ export const ongoingProjects: OngoingProject[] = [
     subtitle: {
       en: "Vendor-neutral context memory, emergent ledger and session handoff across local & web AI tools",
       zh: "打通本地代码助手与网页大模型的个人长期规范、涌现式动态台账与无缝交接协议",
+    },
+    teaser: {
+      en: "A personal system that lets different AI tools share the same notes, rules and task history, so work carries over between them.",
+      zh: "一套个人系统，让不同的 AI 工具共享同一份笔记、规则和任务记录，工作可以在工具之间接续。",
+    },
+    tags: {
+      en: ["AI workflow", "Human-AI interaction", "Tool design"],
+      zh: ["AI 工作流", "人机协作", "工具设计"],
     },
     summary: {
       en: "A lightweight local-first knowledge harness keeping norms, active threads and structured handoffs synchronised across Claude Code, Codex, Copilot, Antigravity and Web LLMs.",

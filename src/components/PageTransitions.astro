@@ -1,0 +1,24 @@
+---
+// Labels each page-to-page navigation so transitions.css can pick a direction.
+import "../styles/transitions.css";
+---
+
+<script is:inline>
+  (() => {
+    const isAbout = (path) => /\/about\/?$/.test(path);
+    const isCase = (path) => /\/work\/[^/]+\/?$/.test(path);
+    window.addEventListener("pagereveal", (event) => {
+      const transition = event.viewTransition;
+      if (!transition || !transition.types || !window.navigation || !navigation.activation) return;
+      const fromEntry = navigation.activation.from;
+      if (!fromEntry || !fromEntry.url) return;
+      const from = new URL(fromEntry.url).pathname;
+      const to = location.pathname;
+      let type = "rise";
+      if (isAbout(to) && !isAbout(from)) type = "surface";
+      else if (isAbout(from) && !isAbout(to)) type = "sink";
+      else if (isCase(to)) type = "dive";
+      transition.types.add(type);
+    });
+  })();
+</script>

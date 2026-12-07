@@ -34,7 +34,7 @@ const reflectionTocLabel = locale === "zh" ? "复盘与思考" : "Reflection";
 
     <div class="editorial-shell">
       <aside class="editorial-sidebar" aria-label={copy.readingPath}>
-        <a class="editorial-back" href={`${homePath(locale)}#work`}>← {copy.back}</a>
+        <a class="editorial-back" href={`${homePath(locale)}#project-${project.id}`}>← {copy.back}</a>
         <p class="editorial-contents-label">{locale === "zh" ? "目录" : "Contents"}</p>
         <nav>
           <ol class="editorial-toc">
@@ -48,9 +48,9 @@ const reflectionTocLabel = locale === "zh" ? "复盘与思考" : "Reflection";
       </aside>
 
       <article class="editorial-article">
-        <a class="editorial-back editorial-back-mobile" href={`${homePath(locale)}#work`}>← {copy.back}</a>
+        <a class="editorial-back editorial-back-mobile" href={`${homePath(locale)}#project-${project.id}`}>← {copy.back}</a>
 
-        <ProjectHero data={data} locale={locale} />
+        <ProjectHero data={data} locale={locale} projectId={project.id} />
 
         <slot />
 

@@ -71,10 +71,23 @@ const resolvedMediaLayout =
     relatedMedia.length > 0 && (
       <div class:list={["editorial-media-stack", `layout-${resolvedMediaLayout}`]}>
         {relatedMedia.map((item) => (
-          <figure class="editorial-figure">
-            <a href={item.src} target="_blank" rel="noreferrer" class="zoom-link">
-              <img src={item.src} alt={item.alt} loading="lazy" />
-            </a>
+          <figure class:list={["editorial-figure", item.type === "video" && "editorial-video"]}>
+            {item.type === "video" ? (
+              <div class="video-frame">
+                <iframe
+                  src={item.src}
+                  title={item.alt}
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen
+                ></iframe>
+              </div>
+            ) : (
+              <a href={item.src} target="_blank" rel="noreferrer" class="zoom-link">
+                <img src={item.src} alt={item.alt} loading="lazy" />
+              </a>
+            )}
             {item.caption && <figcaption>{item.caption}</figcaption>}
           </figure>
         ))}

@@ -1,34 +1,38 @@
 ---
-import { homePath, ui, type Locale } from "../i18n/content";
+import { aboutPath, chineseEnabled, homePath, ui, type Locale } from "../i18n/content";
 
 interface Props {
   projectTitle?: string;
   locale?: Locale;
   currentPath?: string;
   alternatePath?: string;
+  /** transparent, absolutely placed over the home hero */
+  overlay?: boolean;
 }
 
-const { projectTitle, locale = "en", alternatePath } = Astro.props;
+const { projectTitle, locale = "en", alternatePath, currentPath, overlay = false } = Astro.props;
 const copy = ui[locale];
 const home = homePath(locale);
 const languageHref = alternatePath ?? (locale === "zh" ? "/" : "/zh/");
 ---
 
-<header class="site-header" aria-label={locale === "zh" ? "主导航" : "Primary navigation"}>
+<header class:list={["site-header", { "is-overlay": overlay }]} aria-label={locale === "zh" ? "主导航" : "Primary navigation"}>
   <a class="wordmark" href={home} aria-label={locale === "zh" ? "刘可钰，返回首页" : "Keyu Liu, home"}>
-    <span class="wordmark-mark">KL</span>
     <span class="wordmark-name">Keyu Liu</span>
   </a>
   <nav aria-label={locale === "zh" ? "网站导航" : "Main navigation"}>
     <a href={`${home}#work`}>{copy.nav.work}</a>
-    <a href={`${home}#about`}>{copy.nav.about}</a>
+    <a href={aboutPath(locale)} aria-current={currentPath === aboutPath(locale) ? "page" : undefined}>{copy.nav.about}</a>
     <a href={`${home}#contact`}>{copy.nav.contact}</a>
   </nav>
   <div class="header-end">
+    <slot name="actions" />
     {projectTitle && <span class="header-context" aria-label={locale === "zh" ? `当前项目：${projectTitle}` : `Current project: ${projectTitle}`}>{projectTitle}</span>}
-    <a class="language-switch" href={languageHref} hreflang={locale === "zh" ? "en" : "zh-CN"} lang={locale === "zh" ? "en" : "zh-CN"}>
-      {copy.switchLabel}
-    </a>
+    {chineseEnabled && (
+      <a class="language-switch" href={languageHref} hreflang={locale === "zh" ? "en" : "zh-CN"} lang={locale === "zh" ? "en" : "zh-CN"}>
+        {copy.switchLabel}
+      </a>
+    )}
   </div>
 </header>
 

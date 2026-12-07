@@ -6,6 +6,7 @@ title: Workflow Intelligence
 subtitle: Turning fragmented ERP and BPM approval logs into traceable workflow decisions
 eyebrow: Enterprise Data Product · PMP Delivery
 summary: An enterprise workflow analytics platform unifying approval records across ERP, BPM and the corporate HR directory. It connects online authority rules to daily desktop drill-down dashboards and automated monthly mobile digests, helping teams tell redundant process steps apart from overloaded approvers.
+teaser: "Analytics dashboards uniting scattered company approvals to trace delays to redundant steps or overloaded reviewers."
 capabilities:
   - Requirements research
   - Data product design

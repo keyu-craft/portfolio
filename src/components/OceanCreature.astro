@@ -10,7 +10,9 @@ export type CreatureKind =
   | "shark"
   | "squid"
   | "jellyfish"
-  | "crab";
+  | "crab"
+  | "seahorse"
+  | "shipwreck";
 
 interface Props {
   kind: CreatureKind;
@@ -264,6 +266,65 @@ const { kind, class: className = "" } = Astro.props;
       </g>
     </svg>
   )}
+  {kind === "seahorse" && (
+    <svg viewBox="0 0 110 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="c-bob">
+        <g class="c-fin-flutter">
+          <path d="M62 74C78 70 84 86 72 98C67 91 63 83 62 74Z" fill="#ffe17a" stroke="#073149" stroke-width="2.6" stroke-linejoin="round"/>
+        </g>
+        <path d="M58 42C48 56 44 72 50 88C56 102 66 104 66 118" stroke="#073149" stroke-width="27" stroke-linecap="round"/>
+        <path d="M58 42C48 56 44 72 50 88C56 102 66 104 66 118" stroke="#ff9e7a" stroke-width="21" stroke-linecap="round"/>
+        <path d="M66 118C66 134 58 142 50 140C42 138 42 128 50 126" stroke="#073149" stroke-width="13" stroke-linecap="round"/>
+        <path d="M66 118C66 134 58 142 50 140C42 138 42 128 50 126" stroke="#ff9e7a" stroke-width="7.5" stroke-linecap="round"/>
+        <path d="M44 66L56 63M44 77L56 76M48 88L59 90M54 99L64 102" stroke="#073149" stroke-width="2.4" stroke-opacity="0.3" stroke-linecap="round"/>
+        <path d="M44 37L22 41" stroke="#073149" stroke-width="10" stroke-linecap="round"/>
+        <path d="M44 37L22 41" stroke="#ff9e7a" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="56" cy="34" r="14" fill="#ff9e7a" stroke="#073149" stroke-width="3"/>
+        <path d="M52 21L56 12L61 21Z" fill="#ffe17a" stroke="#073149" stroke-width="2.4" stroke-linejoin="round"/>
+        <circle cx="52" cy="31" r="3.8" fill="#073149"/>
+        <circle cx="50.9" cy="29.9" r="1.2" fill="#f8fbf4"/>
+      </g>
+    </svg>
+  )}
+
+  {kind === "shipwreck" && (
+    <svg viewBox="0 0 420 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="wreck-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#fff3c4" stop-opacity="0.95"/>
+          <stop offset="0.45" stop-color="#ffd27a" stop-opacity="0.5"/>
+          <stop offset="1" stop-color="#ffd27a" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <path d="M0 240C40 214 110 186 210 194C300 200 370 196 420 240Z" fill="#d9c08c" fill-opacity="0.22"/>
+      <g class="c-coral-sway-a">
+        <path d="M34 210C24 184 48 170 36 144C26 122 44 106 38 86" stroke="#5fbf9f" stroke-width="6" stroke-linecap="round"/>
+        <path d="M50 212C46 194 60 184 54 166" stroke="#7fd3b4" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <g transform="rotate(-8 210 150)">
+        <path d="M222 112L236 34L246 46L240 112" fill="#7a4b2f" stroke="#f8fbf4" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M240 46L284 60L266 76L276 90L238 98Z" fill="#f1e6cc" fill-opacity="0.75" stroke="#f8fbf4" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M76 120V92L132 90L134 118Z" fill="#87553a" stroke="#f8fbf4" stroke-width="2.5" stroke-linejoin="round"/>
+        <rect x="92" y="98" width="14" height="11" rx="2" fill="#2d4c5e" stroke="#f8fbf4" stroke-width="2"/>
+        <path d="M58 120L342 108L378 88C372 140 332 168 296 176C262 184 200 186 160 184C96 182 66 170 58 150Z" fill="#9a6440" stroke="#f8fbf4" stroke-width="2.8" stroke-linejoin="round"/>
+        <path d="M64 140C150 150 270 146 364 124M76 162C170 172 270 166 340 150" stroke="#f8fbf4" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
+        <path d="M58 120L342 108M100 118V108M150 116V106M200 114V104M250 112V102M300 110V100" stroke="#f8fbf4" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="252" cy="140" r="7" fill="#2d4c5e" stroke="#f8fbf4" stroke-width="2"/>
+        <circle cx="292" cy="135" r="7" fill="#2d4c5e" stroke="#f8fbf4" stroke-width="2"/>
+        <circle cx="328" cy="128" r="6" fill="#2d4c5e" stroke="#f8fbf4" stroke-width="2"/>
+        <circle class="c-wreck-glow" cx="178" cy="150" r="46" fill="url(#wreck-glow)"/>
+        <path d="M150 142L168 132L182 142L196 132L208 148L196 168L178 160L160 170Z" fill="#1d2f3a" stroke="#f8fbf4" stroke-width="2.4" stroke-linejoin="round"/>
+        <circle cx="178" cy="151" r="7" fill="#ffe7a3"/>
+      </g>
+      <path d="M14 240C70 206 150 190 240 200C320 208 380 214 410 240Z" fill="#e2c995" fill-opacity="0.4"/>
+      <g class="c-coral-sway-b">
+        <path d="M388 206C398 180 380 164 392 140C400 120 386 108 390 92" stroke="#5fbf9f" stroke-width="6" stroke-linecap="round"/>
+      </g>
+      <path d="M332 214V190M322 196H342M318 210C322 220 342 220 346 210" stroke="#f8fbf4" stroke-opacity="0.7" stroke-width="3" stroke-linecap="round"/>
+      <circle class="c-bubble c-b1" cx="184" cy="108" r="4" stroke="#f8fbf4" stroke-width="2" fill="#f8fbf4" fill-opacity="0.35"/>
+      <circle class="c-bubble c-b2" cx="196" cy="84" r="3" stroke="#f8fbf4" stroke-width="1.8" fill="#f8fbf4" fill-opacity="0.35"/>
+    </svg>
+  )}
 </span>
 
 <style is:global>
@@ -304,6 +365,8 @@ const { kind, class: className = "" } = Astro.props;
   .c-coral-sway-a { transform-origin: 50% 100%; animation: coral-sway 5.5s ease-in-out infinite alternate; }
   .c-coral-sway-b { transform-origin: 50% 100%; animation: coral-sway 4.4s ease-in-out -1.5s infinite alternate; }
   .c-bubble { animation: bubble-rise 4.8s ease-in infinite; }
+  .c-wreck-glow { transform-box: fill-box; transform-origin: 50% 50%; animation: wreck-glow 4.2s ease-in-out infinite alternate; }
+  @keyframes wreck-glow { from { opacity: .55; scale: .92; } to { opacity: 1; scale: 1.06; } }
   .c-b2 { animation-delay: -2.2s; animation-duration: 5.6s; }
 
   .c-bob { transform-origin: 50% 50%; animation: gentle-bob 3.6s ease-in-out infinite alternate; }
