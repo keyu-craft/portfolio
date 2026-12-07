@@ -71,6 +71,7 @@ The action word ("Download", "Open") appears beside the icon only when there is 
 - **Link cards**: one row: icon, label (+ detail), action on the right. Files (CV, Portfolio) are grouped apart from contact (Email, LinkedIn). CV is the emphasised card.
 - **Logo tiles**: 44px, radius 12px, real organisation logo.
 - **Radius**: 10px small, 16px cards, pill for buttons and chips.
+- **Case study images**: clicking one opens it in the in-page viewer (`ImageViewer.astro`) over the deep-sea colour, with its caption; Esc, the close button or a click closes it. Images never open a new tab, and captions carry no "Click to zoom" hint.
 - **Touch targets**: 44px minimum.
 
 ## 7. Words

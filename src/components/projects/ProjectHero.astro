@@ -21,7 +21,7 @@ const hero = data.media.find(({ role, status }) => role === "hero" && status ===
   {
     hero && (
       <figure class="editorial-figure editorial-hero-figure">
-        <a href={hero.src} target="_blank" rel="noreferrer" class="zoom-link" title={locale === "zh" ? "点击查看原图" : "Click to open full size"}>
+        <a href={hero.src} class="zoom-link">
           <img src={hero.src} alt={hero.alt} style={projectId ? `view-transition-name: cover-${projectId}` : undefined} />
         </a>
         {hero.caption && <figcaption>{hero.caption}</figcaption>}

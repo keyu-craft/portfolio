@@ -231,61 +231,61 @@ media:
     type: image
     src: /images/projects/mind-garden/p02-hero-evolution.webp
     alt: Side-by-side evolution from the low-fidelity Mind Garden wireframe to the running local-first React Progressive Web App showing blooming flowers in a wooden garden bed.
-    caption: From low-fidelity concept (SUS 91.1) to a running, local-first React PWA (SUS 90.9). Click to zoom.
+    caption: From low-fidelity concept (SUS 91.1) to a running, local-first React PWA (SUS 90.9).
     role: hero
   - id: journey-map
     type: image
     src: /images/projects/mind-garden/p02-journey-map.webp
     alt: User Journey Map for Alex tracing four stages from Emotional Trigger and Gathering Thoughts to Expression and Visual Retrospection, with an emotional curve rising from Overwhelmed to Reflective and Safe.
-    caption: User Journey Map for Alex showing how creative expression shifts users from overwhelmed to reflective and safe. Click to zoom.
+    caption: User Journey Map for Alex showing how creative expression shifts users from overwhelmed to reflective and safe.
     role: process
   - id: task-models
     type: image
     src: /images/projects/mind-garden/p02-task-models.webp
     alt: Hierarchical task models for Task 1 (Journaling and Reflection across physical notebook and digital paths) and Task 2 (Review and Retrospection by date or keyword).
-    caption: Hierarchical task models authored from the contextual inquiry covering daily capture and later retrospection. Click to zoom.
+    caption: Hierarchical task models authored from the contextual inquiry covering daily capture and later retrospection.
     role: process
   - id: lofi-phone
     type: image
     src: /images/projects/mind-garden/p02-lofi-phone.webp
     alt: Four low-fidelity wireframes for Prototype 1 (Phone Mind Garden) showing quick text capture with Plant button, monthly calendar picker, symbolic garden view and full day entry screen.
-    caption: Prototype 1 (Phone · Mind Garden) low-fidelity wireframes prioritising one-handed capture and symbolic reflection. Click to zoom.
+    caption: Prototype 1 (Phone · Mind Garden) low-fidelity wireframes prioritising one-handed capture and symbolic reflection.
     role: process
   - id: lofi-tablet
     type: image
     src: /images/projects/mind-garden/p02-lofi-tablet.webp
     alt: Low-fidelity wireframe for Prototype 2 (Tablet Multimedia Archive) showing a split-screen calendar, rich-text editor toolbar, Save button and separate Media tab.
-    caption: Prototype 2 (Tablet · Multimedia Archive), designed to test whether structured desktop-style organising outperformed mobile immediacy. Click to zoom.
+    caption: Prototype 2 (Tablet · Multimedia Archive), designed to test whether structured desktop-style organising outperformed mobile immediacy.
     role: process
   - id: lofi-mistakes
     type: image
     src: /images/projects/mind-garden/p02-lofi-mistakes.webp
     alt: Side-by-side bar charts comparing mistakes per participant on Task 1 and Task 2 for Prototype 1 (0 to 6 mistakes) versus Prototype 2 (up to 26 mistakes on Task 1).
-    caption: Per-participant mistake counts across both tasks in lo-fi testing (n = 7), showing the 6.7x error gap caused by the tablet's two-step media upload. Click to zoom.
+    caption: Per-participant mistake counts across both tasks in lo-fi testing (n = 7), showing the 6.7x error gap caused by the tablet's two-step media upload.
     role: evidence
   - id: navigation-map
     type: image
     src: /images/projects/mind-garden/p02-navigation-map.webp
     alt: Flat hub-and-spoke navigation map showing Garden View branching directly to All entries, Individual entry, Calendar and Photo details.
-    caption: Flat one-level navigation map keeping the Garden View as the calm anchor for every action. Click to zoom.
+    caption: Flat one-level navigation map keeping the Garden View as the calm anchor for every action.
     role: process
   - id: hifi-capture
     type: image
     src: /images/projects/mind-garden/p02-hifi-capture.webp
     alt: Four high-fidelity screenshots of Mind Garden Task 1 showing voice recording with the Plant button, text entry, native camera capture and three planted flowers in the wooden bed.
-    caption: High-fidelity Task 1 capture flow in the live React PWA across voice, text and photo inputs. Click to zoom.
+    caption: High-fidelity Task 1 capture flow in the live React PWA across voice, text and photo inputs.
     role: outcome
   - id: hifi-reflection
     type: image
     src: /images/projects/mind-garden/p02-hifi-reflection.webp
     alt: Four high-fidelity screenshots of Mind Garden Task 2 showing today's garden, the January 2026 calendar picker, a past day's garden and the All entries sheet listing Thistle, Bluebell and Forget-me-not entries.
-    caption: High-fidelity Task 2 retrospection flow moving gently from calendar dots to past flowers and optional raw text. Click to zoom.
+    caption: High-fidelity Task 2 retrospection flow moving gently from calendar dots to past flowers and optional raw text.
     role: outcome
   - id: ueq-benchmark
     type: image
     src: /images/projects/mind-garden/p02-ueq-benchmark.webp
     alt: UEQ results table and benchmark chart showing Excellent scores on Perspicuity (2.50), Attractiveness (2.44), Efficiency (1.97), Stimulation (1.94) and Novelty (1.69), and Good on Dependability (1.56).
-    caption: Official UEQ benchmark profile (n = 8) highlighting five Excellent scales alongside the Dependability dip tied to perceived security. Click to zoom.
+    caption: Official UEQ benchmark profile (n = 8) highlighting five Excellent scales alongside the Dependability dip tied to perceived security.
     role: evidence
 limitations:
   - Short moderated test sessions validated immediate learnability, usability and emotional appeal rather than multi-week habit retention or clinical wellbeing outcomes.

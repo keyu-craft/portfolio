@@ -2,6 +2,7 @@
 import type { CollectionEntry } from "astro:content";
 import BaseLayout from "./BaseLayout.astro";
 import ProjectHero from "../components/projects/ProjectHero.astro";
+import ImageViewer from "../components/projects/ImageViewer.astro";
 import { homePath, projectPath, ui, type Locale, type ProjectData } from "../i18n/content";
 import "../styles/project.css";
 
@@ -72,6 +73,8 @@ const reflectionTocLabel = locale === "zh" ? "复盘与思考" : "Reflection";
       </article>
     </div>
   </main>
+
+  <ImageViewer locale={locale} />
 
   <script>
     const tocLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-toc-link]"));

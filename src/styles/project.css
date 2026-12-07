@@ -438,3 +438,18 @@ html[data-locale="zh"] .editorial-section h2 {
     grid-template-columns: 1fr;
   }
 }
+
+/* In-page image viewer (ImageViewer.astro): the image fills the screen over a deep-sea backdrop; Esc, the close button or a click closes it */
+html:has(dialog.image-viewer[open]) { overflow: hidden; }
+.image-viewer { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: clamp(3.5rem, 6vw, 4.5rem) clamp(1rem, 4vw, 3rem) clamp(1rem, 3vw, 2rem); border: 0; background: rgba(2, 13, 38, 0.97); color: var(--foam); cursor: zoom-out; }
+.image-viewer[open] { display: grid; place-items: center; animation: viewer-in 0.22s ease-out; }
+.image-viewer::backdrop { background: transparent; }
+.image-viewer-figure { display: grid; gap: 0.85rem; justify-items: center; max-width: min(100%, 1400px); max-height: 100%; margin: 0; }
+.image-viewer-figure img { display: block; max-width: 100%; max-height: calc(100dvh - 9rem); width: auto; height: auto; border-radius: 12px; background: var(--paper-bright); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); object-fit: contain; }
+.image-viewer-figure figcaption { max-width: 70ch; color: var(--foam-2); font-family: var(--font-body); font-size: var(--text-small); line-height: 1.5; text-align: center; }
+.image-viewer-close { position: fixed; top: 0.9rem; right: 1rem; margin: 0; color: var(--foam); cursor: pointer; }
+.image-viewer-close svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.image-viewer-close:focus-visible { outline: 3px solid var(--signal); outline-offset: -2px; border-radius: 50%; }
+.zoom-link:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+@keyframes viewer-in { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .image-viewer[open] { animation: none; } }

@@ -1,0 +1,50 @@
+---
+// In-page image viewer for case studies: a .zoom-link opens its image in a modal instead of a new tab.
+// Without JavaScript the link still goes to the image file.
+import type { Locale } from "../../i18n/content";
+
+interface Props { locale?: Locale }
+const { locale = "en" } = Astro.props;
+const closeLabel = locale === "zh" ? "关闭图片" : "Close image";
+---
+
+<dialog class="image-viewer" aria-label={locale === "zh" ? "放大的图片" : "Enlarged image"} data-image-viewer>
+  <button type="button" class="icon-button image-viewer-close" aria-label={closeLabel} title={closeLabel} data-image-viewer-close>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+  </button>
+  <figure class="image-viewer-figure">
+    <img alt="" data-image-viewer-img />
+    <figcaption data-image-viewer-caption></figcaption>
+  </figure>
+</dialog>
+
+<script>
+  const viewer = document.querySelector<HTMLDialogElement>("[data-image-viewer]");
+  const viewerImg = viewer?.querySelector<HTMLImageElement>("[data-image-viewer-img]");
+  const viewerCaption = viewer?.querySelector<HTMLElement>("[data-image-viewer-caption]");
+
+  if (viewer && viewerImg && viewerCaption && typeof viewer.showModal === "function") {
+    document.querySelectorAll<HTMLAnchorElement>("a.zoom-link").forEach((link) => {
+      link.addEventListener("click", (event) => {
+        // let people still open the file in a new tab on purpose (cmd/ctrl/shift/middle click)
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        event.preventDefault();
+        const source = link.querySelector("img");
+        viewerImg.src = link.href;
+        viewerImg.alt = source?.alt ?? "";
+        const caption = link.closest("figure")?.querySelector("figcaption")?.textContent?.trim() ?? "";
+        viewerCaption.textContent = caption;
+        viewerCaption.hidden = caption === "";
+        viewer.showModal();
+      });
+    });
+
+    const close = () => viewer.close();
+    viewer.querySelector("[data-image-viewer-close]")?.addEventListener("click", close);
+    // a click anywhere outside the close button (backdrop or the image) closes it
+    viewer.addEventListener("click", (event) => {
+      if (!(event.target as Element).closest("[data-image-viewer-close]")) close();
+    });
+    viewer.addEventListener("close", () => viewerImg.removeAttribute("src"));
+  }
+</script>

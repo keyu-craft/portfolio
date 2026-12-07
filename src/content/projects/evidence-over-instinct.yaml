@@ -188,25 +188,25 @@ media:
     type: image
     src: /images/projects/evidence-over-instinct/p04-hero-comparison.webp
     alt: Side-by-side smartphone comparison of ShopLab Condition A (One-Page Scroll with all 10 fields) versus Condition B (Three-Step Progressive Disclosure across Shipping, Payment and Review & Confirm).
-    caption: ShopLab controlled mobile checkout testbed comparing Condition A (One-Page, 10 min taps) against Condition B (Three-Step, 12 min taps) with identical product, styling and tap-to-fill controls. Click to zoom.
+    caption: ShopLab controlled mobile checkout testbed comparing Condition A (One-Page, 10 min taps) against Condition B (Three-Step, 12 min taps) with identical product, styling and tap-to-fill controls.
     role: hero
   - id: protocol-diagram
     type: diagram
     src: /images/projects/evidence-over-instinct/p04-protocol-diagram.svg
     alt: Four-stage experimental workflow diagram from consent and confound isolation through balanced random assignment (N=66) to five Python analysis sets.
-    caption: End-to-end controlled experiment protocol, confound isolation and five-set Python analysis pipeline. Click to zoom.
+    caption: End-to-end controlled experiment protocol, confound isolation and five-set Python analysis pipeline.
     role: process
   - id: fig1-distributions
     type: image
     src: /images/projects/evidence-over-instinct/p04-fig1-distributions.webp
     alt: Publication boxplot and jitter distributions of (a) log-scale task completion time marking the 100 s threshold and four long-tail sessions, and (b) recorded taps marking structural minimums (10 vs. 12) and six subminimum anomalies.
-    caption: Figure 1 from the final report — completion-time distributions on a log scale (left) and recorded taps against structural minimums (right) across all 60 completed sessions. Click to zoom.
+    caption: Figure 1 from the final report — completion-time distributions on a log scale (left) and recorded taps against structural minimums (right) across all 60 completed sessions.
     role: evidence
   - id: fig2-ols-power
     type: image
     src: /images/projects/evidence-over-instinct/p04-fig2-ols-power.webp
     alt: Two-panel statistical plot showing (a) common-slope OLS regression of taps versus completion time (n=51, R²=0.542) and (b) reference t-test power curves for small, medium and large effect sizes.
-    caption: Figure 2 from the final report — exploratory tap-time OLS association on the 51 doubly cleaned sessions (left) and reference statistical power curves (right). Click to zoom.
+    caption: Figure 2 from the final report — exploratory tap-time OLS association on the 51 doubly cleaned sessions (left) and reference statistical power curves (right).
     role: evidence
 limitations:
   - Tap-to-fill inputs cleanly isolated layout navigation from typing speed, but intentionally removed real mobile keyboard entry, inline validation errors, address lookup and financial commitment risk.

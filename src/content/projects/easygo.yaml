@@ -178,49 +178,49 @@ media:
     type: image
     src: /images/projects/easygo/p03-hero-process.webp
     alt: Four framed high-fidelity EasyGO smartphone screens illustrating the complete user flow from Accessible Search and Constraint Filters to Multi-Factor Route Comparison and Step-by-Step Elevation Detail.
-    caption: EasyGO high-fidelity Figma flow across four core screens — Search, Accessibility Filters, Multi-Factor Route Comparison and Step & Elevation Detail. Click to zoom.
+    caption: EasyGO high-fidelity Figma flow across four core screens — Search, Accessibility Filters, Multi-Factor Route Comparison and Step & Elevation Detail.
     role: hero
   - id: design-chain
     type: diagram
     src: /images/projects/easygo/p03-design-chain.svg
     alt: Six-stage EasyGO UX thinking chain diagram connecting Value Proposition Canvas, Fran's 7-Stage Journey Map, Dot-Voted Sketches and Storyboard, Moodboard Visual System, Figma Component Prototyping, and Triangulated Evaluation to V2 Refinement.
-    caption: End-to-end six-stage UX thinking chain showing how every design decision traced back to user insights or evaluation data. Click to zoom.
+    caption: End-to-end six-stage UX thinking chain showing how every design decision traced back to user insights or evaluation data.
     role: process
   - id: journey-map
     type: image
     src: /images/projects/easygo/p03-journey-map.webp
     alt: Seven-stage Customer Journey Map for wheelchair commuter Fran Costa spanning Plan, Get to stop, Wait, Board, Ride, Exit and Reach destination, highlighting emotional dips, pain points and two Moments of Truth.
-    caption: Fran Costa's 7-stage Customer Journey Map revealing peak stress during waiting and noisy crowded bus rides. Click to zoom.
+    caption: Fran Costa's 7-stage Customer Journey Map revealing peak stress during waiting and noisy crowded bus rides.
     role: process
   - id: sketches-voting
     type: image
     src: /images/projects/easygo/p03-sketches-voting.webp
     alt: Two paper ideation sketches taped to a studio window with sticky-dot votes highlighting Easiest Route with elevation gain and Smart Alerts for obstacles and approaching stops.
-    caption: Paper concept sketches and team dot-voting selecting elevation-aware routing and one-stop-early Smart Alerts. Click to zoom.
+    caption: Paper concept sketches and team dot-voting selecting elevation-aware routing and one-stop-early Smart Alerts.
     role: process
   - id: storyboard
     type: image
     src: /images/projects/easygo/p03-storyboard.webp
     alt: Six-panel hand-drawn storyboard showing a wheelchair commuter comparing stair-free routes, boarding a ramp-equipped bus, receiving a destination alert on a crowded ride and arriving on time.
-    caption: Six-panel key storyboard grounding our winning features in one concrete end-to-end commuting scenario. Click to zoom.
+    caption: Six-panel key storyboard grounding our winning features in one concrete end-to-end commuting scenario.
     role: process
   - id: visual-system
     type: diagram
     src: /images/projects/easygo/p03-visual-system.svg
     alt: EasyGO Moodboard-to-Visual-System specification presenting five accessible colour tokens (#03588C, #D74A49, #F4F4F4, #2E2E2E, #F4C542), Saira and Lato typography, filled iconography, rounded shapes and Figma component groups.
-    caption: Visual design system translated directly from our moodboard research and documented Figma component library. Click to zoom.
+    caption: Visual design system translated directly from our moodboard research and documented Figma component library.
     role: process
   - id: ueq-benchmark
     type: image
     src: /images/projects/easygo/p03-ueq-benchmark.webp
     alt: Official UEQ benchmark bar chart for 21 EasyGO evaluations showing Excellent (top 10%) scores on Attractiveness, Perspicuity, Efficiency, Dependability and Stimulation, and Above Average on Novelty.
-    caption: Official UEQ benchmark profile (n = 21, KPI 1.95) confirming Top-10% pragmatic quality alongside the intentional Novelty trade-off. Click to zoom.
+    caption: Official UEQ benchmark profile (n = 21, KPI 1.95) confirming Top-10% pragmatic quality alongside the intentional Novelty trade-off.
     role: evidence
   - id: before-after
     type: image
     src: /images/projects/easygo/p03-before-after.webp
     alt: Side-by-side Before (V1) and After (V2) comparison of the EasyGO Accessibility Filters screen showing unified blue icons, removed secondary text clutter, progressive info cue and larger Apply Filters CTA.
-    caption: Evidence-driven V1 → V2 filter redesign directly resolving the visual clutter and low detail recall uncovered by 5-second testing. Click to zoom.
+    caption: Evidence-driven V1 → V2 filter redesign directly resolving the visual clutter and low detail recall uncovered by 5-second testing.
     role: outcome
 limitations:
   - Evaluation relied on a convenience sample of 21 classmates, friends and family who skew younger and more tech-savvy than the broader commuter population.
