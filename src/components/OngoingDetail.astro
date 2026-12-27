@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import ImageViewer from "./projects/ImageViewer.astro";
 import { homePath, type Locale } from "../i18n/content";
 import { ongoingPath, ongoingProjects, type OngoingProject } from "../data/ongoing";
 import "../styles/project.css";
@@ -60,6 +61,7 @@ const labels =
   description={item.summary[locale]}
   canonicalPath={ongoingPath(item.slug, locale)}
   alternatePath={ongoingPath(item.slug, alternateLocale)}
+  image={item.hero?.src}
   projectTitle={item.title[locale]}
   locale={locale}
 >
@@ -74,6 +76,7 @@ const labels =
           <ol class="editorial-toc">
             <li><a href="#overview" data-toc-link="overview">{labels.overview}</a></li>
             <li><a href="#exploring" data-toc-link="exploring">{labels.exploring}</a></li>
+            {item.route && <li><a href="#route" data-toc-link="route">{item.route.title[locale]}</a></li>}
             <li><a href="#progress" data-toc-link="progress">{labels.progress}</a></li>
             <li><a href="#up-next" data-toc-link="up-next">{labels.upNext}</a></li>
           </ol>
@@ -90,6 +93,13 @@ const labels =
           </div>
           <h1>{item.title[locale]}</h1>
           <p class="editorial-subtitle">{item.subtitle[locale]}</p>
+
+          {item.hero && (
+            <figure class="editorial-figure editorial-hero-figure">
+              <a href={item.hero.src} class="zoom-link"><img src={item.hero.src} alt={item.hero.alt[locale]} /></a>
+              <figcaption>{item.hero.caption[locale]}</figcaption>
+            </figure>
+          )}
 
           <dl class="editorial-meta">
             <div><dt>{labels.context}</dt><dd>{item.context[locale]}</dd></div>
@@ -120,13 +130,47 @@ const labels =
         <section class="editorial-section" id="exploring">
           <h2>{labels.exploring}</h2>
           {item.exploring[locale].map((p) => <p>{p}</p>)}
+          {item.exploringMedia && (
+            <div class="editorial-media-stack">
+              {item.exploringMedia.map((media) => (
+                <figure class="editorial-figure">
+                  <a href={media.src} class="zoom-link"><img src={media.src} alt={media.alt[locale]} loading="lazy" /></a>
+                  <figcaption>{media.caption[locale]}</figcaption>
+                </figure>
+              ))}
+            </div>
+          )}
         </section>
+
+        {item.route && (
+          <section class="editorial-section" id="route">
+            <h2>{item.route.title[locale]}</h2>
+            <ol class="ongoing-route">
+              {item.route.steps[locale].map((step) => (
+                <li>
+                  <h3>{step.label}</h3>
+                  <p>{step.body}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
 
         <section class="editorial-section" id="progress">
           <h2>{labels.progress}</h2>
           <ul class="editorial-bullets">
             {item.progress[locale].map((bullet) => <li>{bullet}</li>)}
           </ul>
+          {item.progressMedia && (
+            <div class="editorial-media-stack">
+              {item.progressMedia.map((media) => (
+                <figure class="editorial-figure">
+                  <a href={media.src} class="zoom-link"><img src={media.src} alt={media.alt[locale]} loading="lazy" /></a>
+                  <figcaption>{media.caption[locale]}</figcaption>
+                </figure>
+              ))}
+            </div>
+          )}
         </section>
 
         <section class="editorial-section" id="up-next">
@@ -167,6 +211,8 @@ const labels =
       </article>
     </div>
   </main>
+
+  <ImageViewer locale={locale} />
 
   <script>
     const tocLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-toc-link]"));
@@ -245,6 +291,45 @@ const labels =
     color: var(--paper-bright);
     background: var(--ink);
   }
+  .ongoing-route {
+    margin: 1.75rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ongoing-route li {
+    position: relative;
+    padding: 0 0 1.5rem 2rem;
+  }
+  .ongoing-route li::before {
+    content: "";
+    position: absolute;
+    top: 0.5rem;
+    left: 0;
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--project-accent);
+    border-radius: 50%;
+    background: var(--paper);
+  }
+  .ongoing-route li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: calc(0.5rem + 16px);
+    bottom: -0.25rem;
+    left: 5px;
+    width: 2px;
+    background: var(--line);
+  }
+  .ongoing-route li:last-child { padding-bottom: 0; }
+  .ongoing-route li:last-child::before { background: var(--project-accent); }
+  .ongoing-route h3 {
+    margin: 0 0 0.25rem;
+    font-family: var(--font-body);
+    font-size: var(--text-title);
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .ongoing-route p { margin: 0; }
   .ongoing-wip-note {
     margin: 1.5rem 0 0;
     padding: 0.9rem 1.15rem;

@@ -1,5 +1,11 @@
 import type { Locale } from "../i18n/content";
 
+export interface OngoingMedia {
+  src: string;
+  alt: Record<Locale, string>;
+  caption: Record<Locale, string>;
+}
+
 export interface OngoingProject {
   slug: string;
   accent: "blue" | "green" | "violet";
@@ -20,6 +26,11 @@ export interface OngoingProject {
   exploring: Record<Locale, string[]>;
   progress: Record<Locale, string[]>;
   upNext: Record<Locale, string[]>;
+  /** Optional visuals and story; pages without them keep the plain layout. */
+  hero?: OngoingMedia;
+  route?: { title: Record<Locale, string>; steps: Record<Locale, { label: string; body: string }[]> };
+  exploringMedia?: OngoingMedia[];
+  progressMedia?: OngoingMedia[];
   links?: {
     repository?: string;
     demo?: string;
@@ -112,80 +123,139 @@ export const ongoingProjects: OngoingProject[] = [
   {
     slug: "houseplant-lab",
     accent: "green",
-    updated: { en: "Updated Nov 2026", zh: "2026 年 11 月更新" },
-    status: { en: "Pre-study", zh: "预研中" },
+    updated: { en: "Updated Dec 2026", zh: "2026 年 12 月更新" },
+    status: { en: "Testing with users", zh: "用户测试中" },
     tag: { en: "KTH · DT2140", zh: "KTH · DT2140 多模态交互" },
     title: {
       en: "Houseplant Lab",
-      zh: "Houseplant Lab 多模态实体交互研究",
+      zh: "Houseplant Lab 多模态植物养护实验",
     },
     subtitle: {
-      en: "Comparing physical Furhat robot voice against screen avatar voice and text in tangible plant care",
-      zh: "在实体植物养护任务中对比实体 Furhat 语音、屏幕角色语音与屏幕文字提示",
+      en: "Mr. Basil is a talking basil plant. We use him to compare spoken and written guidance.",
+      zh: "会说话的罗勒 Mr. Basil：比较语音提示和文字提示",
     },
     teaser: {
-      en: "A study comparing a physical robot’s voice, an on-screen character and plain text as guides for caring for real plants.",
-      zh: "一项研究：照顾真实植物时，比较实体机器人语音、屏幕角色和文字提示三种引导方式。",
+      en: "A tabletop game where you grow a basil plant with real cubes. It tests whether people do better when the plant speaks or when they read.",
+      zh: "一个用实体方块养罗勒的桌面游戏，用来比较听植物说话和看文字提示哪种更好。",
     },
     tags: {
-      en: ["Multimodal interaction", "Tangible UI", "Study design"],
-      zh: ["多模态交互", "实体交互", "实验设计"],
+      en: ["Multimodal interaction", "Tangible interaction", "User study"],
+      zh: ["多模态交互", "实体交互", "用户实验"],
     },
     summary: {
-      en: "A multimodal tangible interaction study pairing physical resource blocks (water, light, fertiliser) with embodied vs. screen-based social cues.",
-      zh: "结合实体水/光/肥方块与两盆感应植物的多模态实验，拆解具身形态与提示模态对用户决策和参与感的影响。",
+      en: "Mr. Basil is a 3D basil plant that asks for water, light and nutrients. People answer by placing real cubes on a box. The study compares two ways of asking: voice and text.",
+      zh: "Mr. Basil 是一株 3D 罗勒，会提出对水、光照和养分的需要，参与者把实体方块放到盒子上来回应。实验比较语音和文字两种提示方式。",
     },
     latest: {
-      en: "English pre-study protocol & within-subjects evaluation design drafted; awaiting lab hardware and Furhat booking confirmation.",
-      zh: "已拟定英文 pre-study 方案与组内测试指标；待导师确认 Furhat 硬件借用与感应方案。",
+      en: "The prototype works across three devices and user sessions are running.",
+      zh: "原型已在三台设备上联动运行，用户实验进行中。",
     },
     context: {
-      en: "M.Sc. Multimodal Interaction project at KTH (DT2140)",
+      en: "M.Sc. course project, Multimodal Interaction (DT2140), KTH",
       zh: "KTH 皇家理工学院多模态交互课程项目（DT2140）",
     },
-    period: { en: "November – December 2026", zh: "2026 年 11–12 月" },
-    team: { en: "KTH graduate research team", zh: "KTH 研究生项目团队" },
+    period: { en: "November 2026 – January 2027", zh: "2026 年 11 月至 2027 年 1 月" },
+    team: { en: "Four graduate students", zh: "四人研究生团队" },
     role: {
-      en: "Experimental protocol designer defining condition structure, tangible interaction loop and behavioural/subjective metrics",
-      zh: "负责预研方案撰写、三条件实验设计、实体交互闭环与主客观评估指标定义",
+      en: "I designed and built the plant display, the voice and text prompts, and the tools the team uses to run each session",
+      zh: "设计并实现植物画面、语音与文字提示，以及团队主持实验用的工具",
     },
     stack: {
-      en: ["Furhat Social Robot", "Tangible UI (RFID / Vision)", "Multimodal Study Design", "Within-Subjects Evaluation"],
-      zh: ["Furhat 社交机器人", "实体交互 (RFID / 视觉标记)", "多模态实验设计", "平衡顺序组内测试"],
+      en: ["Three.js", "AI generated voice", "Wizard of Oz", "NASA-TLX and UEQ-S surveys"],
+      zh: ["Three.js", "AI 生成语音", "绿野仙踪法", "NASA-TLX 与 UEQ-S 问卷"],
+    },
+    hero: {
+      src: "/images/projects/houseplant-lab/hl-hero.webp",
+      alt: {
+        en: "Mr. Basil, a smiling 3D basil plant, on a phone, next to a second screen that shows his request as text",
+        zh: "手机上的 3D 罗勒 Mr. Basil，旁边的副屏用文字显示它的需要",
+      },
+      caption: {
+        en: "The plant looks the same in both versions. Only the way he asks changes.",
+        zh: "两个版本里植物完全一样，只有提示方式不同。",
+      },
     },
     exploring: {
       en: [
-        "When an interactive system guides physical actions — such as allocating scarce water, light or fertiliser blocks between two potted plants — how much does physical robot embodiment matter compared with an on-screen agent, and how does spoken guidance compare with text?",
-        "Houseplant Lab separates those two questions cleanly across three conditions: (A) physical Furhat robot voice, (B) screen virtual character voice, and (C) the same screen character using text. Comparing A vs. B isolates physical embodiment, while B vs. C isolates cue modality, with resource-scarcity rounds preserving genuine player choice.",
+        "When your hands are busy, is it easier to listen or to read? Voice leaves your eyes free, but it is gone once it is spoken. Text stays, but it pulls your eyes away from the plant.",
+        "Each person plays the game twice, once with voice and once with text. Half of them start with voice and half start with text. The two rounds ask for the same number of cubes in a different order, so people cannot rely on memory.",
       ],
       zh: [
-        "当交互系统引导用户完成实体操作（例如在资源短缺轮次中为两盆植物分配有限的水、光照或肥料实体方块）时，实体机器人的具身存在感相比屏幕虚拟角色有多大差异？语音提示又比文字提示带来了什么变化？",
-        "Houseplant Lab 通过三个清晰条件解耦这两个问题：条件 A（实体 Furhat 机器人语音）、条件 B（屏幕虚拟角色语音）、条件 C（同一屏幕角色文字）。A/B 对比隔离具身形态，B/C 对比隔离提示模态，并在资源竞争轮次保留用户自主决策空间。",
+        "手上正忙的时候，听提示更容易，还是看提示更容易？语音不占用眼睛，但说完就没了；文字一直都在，却会把视线从植物上拉走。",
+        "每位参与者玩两轮，一轮语音，一轮文字，一半人先听，一半人先看。两轮需要的方块数量相同、顺序不同，避免靠记忆作答。",
       ],
+    },
+    exploringMedia: [
+      {
+        src: "/images/projects/houseplant-lab/hl-growth.webp",
+        alt: {
+          en: "Mr. Basil on five days, growing from a seed to a full basil plant",
+          zh: "Mr. Basil 五天的变化，从种子长成茂盛的罗勒",
+        },
+        caption: {
+          en: "Good care makes Mr. Basil grow. One round covers five days, from seed to full plant.",
+          zh: "照顾得当，Mr. Basil 就会长大。一轮包含五天，从种子到成株。",
+        },
+      },
+    ],
+    route: {
+      title: { en: "How the design changed", zh: "设计是怎么改变的" },
+      steps: {
+        en: [
+          { label: "First plan", body: "Compare a physical robot, a character on a screen and plain text." },
+          { label: "One clear question", body: "We kept one plant and one set of words, and compared only voice and text." },
+          { label: "A camera reads the cubes", body: "A camera under a clear box recognised a marker on each cube." },
+          { label: "Pilot sessions", body: "Changing light made the camera miss cubes. One participant became anxious and kept moving them. The phrase “a single light drink of water” was also confused with the Light cube." },
+          { label: "The current version", body: "A team member confirms each cube by hand, so a camera error no longer affects the results. We rewrote the unclear sentences and added a short practice round." },
+        ],
+        zh: [
+          { label: "最初方案", body: "比较实体机器人、屏幕角色和纯文字三种提示。" },
+          { label: "聚焦一个问题", body: "只保留一株植物、同一套台词，单纯比较语音和文字。" },
+          { label: "用摄像头识别方块", body: "透明盒子下方的摄像头识别每个方块上的标记。" },
+          { label: "预实验", body: "光线变化让摄像头漏识别，一位参与者变得紧张，反复挪动方块。“a single light drink of water” 这句话也容易和 Light 方块混淆。" },
+          { label: "现在的版本", body: "由组员手动确认每个方块，摄像头误差不再影响结果；同时改写了有歧义的句子，并加入简短的练习。" },
+        ],
+      },
     },
     progress: {
       en: [
-        "Completed the English pre-study draft grounding the experiment in foundational tangible UI and social robotics work (Ishii & Ullmer, Underkoffler & Ishii, Bainbridge et al., Moreno & Mayer).",
-        "Defined the minimal hardware verification milestone: reliably detect a single physical block across two sensing zones, update plant state, trigger a Furhat or screen prompt, and write clean event logs.",
-        "Structured a counterbalanced small-sample within-subjects pilot tracking first-placement accuracy, response time, clarity and engagement ratings, plus open-ended trade-off rationales during scarcity rounds.",
+        "Mr. Basil works on a phone, a second screen and a laptop at the same time.",
+        "If someone places the wrong cube, he gives a hint, and the first request can be heard or read again. This works the same way in both versions.",
+        "The laptop console saves response time, wrong cubes and replays for every round. The study guide keeps the script and the survey codes in one place, so any team member can run a session the same way.",
       ],
       zh: [
-        "已完稿英文 pre-study 方案，立题衔接实体交互与社交机器人经典文献（Ishii & Ullmer、Underkoffler & Ishii、Bainbridge et al.、Moreno & Mayer）。",
-        "明确最小可行硬件验证链路：先验证单个实体方块在两个感应区的位置识别稳定性，再打通状态更新、Furhat/屏幕提示触发与事件日志记录。",
-        "规划平衡顺序的小样本组内试测，追踪明确指令下的首次放置正确率、响应时间、清晰度与参与感评分，并收集资源竞争轮次的决策理由。",
+        "Mr. Basil 可以在手机、副屏和笔记本电脑上同步运行。",
+        "放错方块时会给出提示，并且可以重听或重看原来的要求，两个版本的处理方式一致。",
+        "控制台会保存每一轮的反应时间、放错次数和重播次数；实验指南把台词和问卷二维码放在一处，任何组员都能用同样的方式主持。",
       ],
     },
+    progressMedia: [
+      {
+        src: "/images/projects/houseplant-lab/hl-console.webp",
+        alt: {
+          en: "The console shows Mr. Basil's current request and three buttons for the blue water, yellow light and brown nutrients cubes",
+          zh: "控制台显示 Mr. Basil 当前的需要，以及蓝色水、黄色光照、棕色养分三个方块按钮",
+        },
+        caption: {
+          en: "The console: a team member clicks the button that matches the cube on the table.",
+          zh: "控制台：组员点击与桌上方块对应的按钮。",
+        },
+      },
+    ],
     upNext: {
       en: [
-        "Confirm Furhat robot availability, lab booking, network setup and sensing hardware (RFID/NFC vs. top-down marker camera) with course instructors.",
-        "Run bench reliability tests on sensing accuracy and event logging before recruiting pilot participants.",
-        "Execute pilot sessions across conditions (falling back cleanly to B vs. C if physical Furhat access is constrained).",
+        "Finish the remaining sessions.",
+        "Compare voice and text on response time, mistakes, effort and enjoyment.",
+        "Write up what this means for designing guidance when people work with their hands.",
       ],
       zh: [
-        "向导师确认 Furhat 机器人版本、借用权限、实验室预约与感应硬件方案（RFID/NFC 或俯视标记相机）。",
-        "在招募试测参与者前完成感应识别与日志稳定性压测。",
-        "按平衡顺序开展预实验采集与分析（若实体机器人受限，则按预案聚焦 B vs. C 模态对照）。",
+        "完成剩余的用户实验。",
+        "从反应时间、错误、费力程度和愉悦感比较语音与文字。",
+        "总结对“动手任务中的提示设计”有什么启发。",
       ],
+    },
+    links: {
+      repository: "https://github.com/keyu-craft/DT2140-Houseplant-MR.Basil",
     },
   },
   {
